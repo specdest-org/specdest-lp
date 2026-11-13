@@ -4,10 +4,12 @@
 
 ## State — read this before doing anything
 
-- **Prepared in repository; NOT deployed or scheduled.** No Apps Script project ID, script trigger or successful API run has been verified. Never call the reporting automation live until those checks pass.
+- **Prepared in repository; NOT deployed or scheduled.** User created the Apps Script project [Specdest SEO Reporter](https://script.google.com/home/projects/14QTElWAoWoi_I4SuloLd_fVqHR-Jhp3EB6Ytxo0WaaW0Hhro_UOCCBCb/edit) (script ID `14QTElWAoWoi_I4SuloLd_fVqHR-Jhp3EB6Ytxo0WaaW0Hhro_UOCCBCb`), but it initially contained only the default `myFunction`. No script update, trigger or successful API run has been verified. Never call the reporting automation live until those checks pass.
 - The GSC and GA4 APIs are enabled in Google Cloud project `base-dashboard-508001` (a new Apps Script project may use another Cloud project; verify API enablement for its linked Cloud project if requests fail); service account `specdest-seo-reporter@base-dashboard-508001.iam.gserviceaccount.com` was granted GSC/GA4 access, but **GAS uses the executing Google user's permissions**, not that service account.
 - Output folder **already exists and was verified writable via the connected Drive MCP**: [SEO Reporting — Specdest](https://drive.google.com/drive/folders/1LLQpR-5L-9nIIQNCy1N5s8kuyxhowGKb), inside [the owner's requested folder](https://drive.google.com/drive/folders/1xVOiVPjUqQTkEuSTqdQf55c0gZnXkpRq).
 - GA4 measurement ID `G-CH9NXJH2NW` is **not** the numeric GA4 Property ID required by the Data API. Obtain the numeric Property ID from GA4 Admin; don't guess it.
+
+**Automation access check (2026-11-13):** `gog` v0.48.0 was installed and authenticated by privately importing the existing GWS OAuth token. That token has Gmail, Drive and Calendar read scopes but **not** Apps Script or Analytics scopes: direct `gog appscript get` and `gog analytics accounts` returned HTTP 403 `insufficientPermissions`. `gog appscript` can read project content and run deployed functions but does **not** expose code upload/update; `gog api call` provides Google Discovery methods with explicit `--allow-write` and a request body. Additional Google consent is required before deployment. The native `gog mcp` exposes only 11 read-only tools and cannot deploy Apps Script. No credentials should be pasted into chat or committed.
 
 ## Activate (once)
 
