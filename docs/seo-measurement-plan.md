@@ -21,7 +21,7 @@ The second window shows +4 clicks (+30.8%), -10 impressions (-10.3%), +6.14 perc
 
 ## Minimum missing evidence (prioritized)
 
-1. **GA4 verification:** Check Realtime/DebugView and collected events. Confirm `contact_submit` fires only after successful server response, deduplicate repeats, mark only successful inquiry submission as a key event. Treat `email_click`, `phone_click` and `contact_view` as micro-conversions, not verified leads.
+1. **GA4 attribution/quality:** Realtime event receipt and key-event designation verified 2026-11-13; verify organic-source attribution and exclude testing from qualified-lead reporting. Confirm successful Web3Forms response precedes event (source audit passed). Treat `email_click`, `phone_click` and `contact_view` as micro-conversions.
 2. **Qualified inquiries:** Once per month manually record count of genuine inquiries, lead source when known, relevant service, and qualified/unqualified decision. Do not put names, emails, inquiry text, or other personal data into SEO reports.
 3. **GSC page × query:** Obtain a query-plus-landing-page export/API report (prefer Japanese market, web). The current separate Queries and Pages tabs cannot reliably attribute a query to a particular page.
 4. **Index coverage:** Obtain Search Console page indexing counts and sampled inspection results for the two core service pages, priority Insights pages, and case studies. Search performance data is not an indexing report.
@@ -34,6 +34,19 @@ The second window shows +4 clicks (+30.8%), -10 impressions (-10.3%), +6.14 perc
 - **Every 90 days:** Evaluate qualified organic inquiries and whether AI consulting/business-system opportunities justify more content or authority work.
 - **Action triggers:** index missing → investigate indexing; meaningful, repeated queries at positions 5–20 with weak CTR → review snippet/intent; relevant queries at positions 20–50 → review page depth/links; traffic without qualified inquiries → review conversion proposition. Avoid automatic edits based on small thresholds.
 
+## Evidence verification — 2026-11-13
+
+- **GA4:** Owner demonstrated `contact_submit` in Realtime (one event) and confirmed it appears under Key events. Event receipt/configuration verified; no organic-source attribution or qualified inquiry demonstrated. The single test must not be counted as a sales lead.
+- **Available GSC:** Drive search found only the November 6 and November 13 performance exports; both contain separate Queries and Pages tabs, but neither includes combined query × page rows or indexing reports.
+- **Technical crawl readiness:** `npm run seo:audit` passed on 50 pages with zero issues; live robots.txt and sitemap.xml returned HTTP 200; sitemap contains 50 URLs including both priority services. Those services and the pre-development article returned HTTP 200 with canonical tags. **This does not prove Google indexed any given URL.**
+- **Not yet available:** query × page rankings, Google indexing coverage and reasons, GA4 organic sessions by landing page, organic key events, qualified lead counts.
+
+### Next exports needed
+
+1. **Page-specific queries:** In Search Console → Performance → Search results, choose Web, Japan, last complete 28 days; apply an exact Page filter for `/services/ai-automation-development`, export Queries. Repeat for `/services/business-system-development`. Record date range and filters. These are page-associated queries, not a global query-by-page table.
+2. **Index coverage:** Search Console → Indexing → Pages → Export, including indexed/not-indexed totals and exclusion reasons. URL Inspection of the two service URLs gives supplemental per-page evidence.
+3. **Organic leads:** In GA4, collect Google organic landing-page sessions and `contact_submit` key events for the same full 28 days, excluding known test submissions when evaluating sales leads.
+
 ## Status as of baseline
 
-Two comparable GSC 28-day periods recorded; GA4 event code audited (successful Web3Forms response precedes `contact_submit`) but collection/key-event configuration unverified; query × page, index-coverage, organic conversion and qualified-lead reports not yet available. No additional analytics vendor is required. Do not infer GA4 access from the Google Drive connection.
+Two comparable GSC 28-day periods recorded; GA4 `contact_submit` received and designated a key event (user screenshot confirmation), with source attribution/qualified lead count still unverified; query × page, index-coverage, organic conversion and qualified-lead reports not yet available. No additional analytics vendor is required. Do not infer GA4 access from the Google Drive connection.
