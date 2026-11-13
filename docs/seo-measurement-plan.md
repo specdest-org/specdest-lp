@@ -1,0 +1,39 @@
+# SEO measurement baseline and decision rules
+
+Baseline checked: 2026-11-13. Scope: `https://specdest.com`; Japanese B2B AI consulting and business system development. No production changes are authorized by this plan.
+
+## First comparable 28-day baseline
+
+Source exports: [2026-11-06 (last 3 months)](https://docs.google.com/spreadsheets/d/1btFi7TFuFfec5qhYcXe3h9OoH_b60SbIkBT0q1vCugc/edit) and [2026-11-13 (last 7 days)](https://docs.google.com/spreadsheets/d/1x8pYEWmrFkaNzXGgK2EHHnphlmDVSEDa-Evv9dYIEh8/edit). Full 28-day windows assembled from their daily `Chart` tabs; no dates overlap. See `seo-performance-baseline.csv` for repeatable period-level records. All metrics refer to Web search, across countries and devices.
+
+| Window (inclusive) | Clicks | Impressions | CTR | Impression-weighted average position |
+| --- | ---: | ---: | ---: | ---: |
+| 2026-09-16 to 2026-10-13 | 13 | 97 | 13.40% | 26.51 |
+| 2026-10-14 to 2026-11-10 | 17 | 87 | 19.54% | 25.51 |
+
+The second window shows +4 clicks (+30.8%), -10 impressions (-10.3%), +6.14 percentage points CTR, and ~1 position better. At these volumes, do **not** infer a durable ranking gain or causal effect from site changes. These are descriptive baselines, not controlled experiments.
+
+## Currently available
+
+- **GSC exports:** Web search daily clicks/impressions/CTR/average position, query, landing page, country, device. The 2026-11-13 export covers November 4–10 (6 clicks, 26 impressions, CTR 23.08%). The November 6 export's last seven complete dates are October 28–November 3 (0 clicks, 15 impressions). These are tiny samples and do not establish causation.
+- **GA4 frontend instrumentation:** `src/analytics.ts` sends `page_view`, `contact_view`, `contact_submit`, `email_click`, `phone_click`, `cta_click`, `case_view`, `insight_view`, and `ai_referral` to measurement ID `G-CH9NXJH2NW`. This confirms code paths, **not** GA4 receipt or accurate conversion reporting.
+- **SEO change log/source:** Git history plus `docs/seo-status-and-todo.md`. Preserve deployment dates separately when evaluating any experiment.
+
+## Minimum missing evidence (prioritized)
+
+1. **GA4 verification:** Check Realtime/DebugView and collected events. Confirm `contact_submit` fires only after successful server response, deduplicate repeats, mark only successful inquiry submission as a key event. Treat `email_click`, `phone_click` and `contact_view` as micro-conversions, not verified leads.
+2. **Qualified inquiries:** Once per month manually record count of genuine inquiries, lead source when known, relevant service, and qualified/unqualified decision. Do not put names, emails, inquiry text, or other personal data into SEO reports.
+3. **GSC page × query:** Obtain a query-plus-landing-page export/API report (prefer Japanese market, web). The current separate Queries and Pages tabs cannot reliably attribute a query to a particular page.
+4. **Index coverage:** Obtain Search Console page indexing counts and sampled inspection results for the two core service pages, priority Insights pages, and case studies. Search performance data is not an indexing report.
+5. **GA4 organic acquisition:** By landing page, record organic sessions, engaged sessions, and successful contact submissions/key events; compare with GSC but do not equate clicks to sessions.
+
+## Cadence and decisions
+
+- **Weekly (15 minutes):** Save daily GSC observations, check tracking/technical anomalies, note deployments and unusual events. Do not rewrite commercial pages based on 7-day volatility.
+- **Every 28 days:** Compare adjacent, non-overlapping 28-day periods with complete dates. Segment by branded/non-branded, commercial/informational, country, and landing page. Review search exposure, position distributions, and valid contact outcomes; interpret low volumes cautiously.
+- **Every 90 days:** Evaluate qualified organic inquiries and whether AI consulting/business-system opportunities justify more content or authority work.
+- **Action triggers:** index missing → investigate indexing; meaningful, repeated queries at positions 5–20 with weak CTR → review snippet/intent; relevant queries at positions 20–50 → review page depth/links; traffic without qualified inquiries → review conversion proposition. Avoid automatic edits based on small thresholds.
+
+## Status as of baseline
+
+Two comparable GSC 28-day periods recorded; GA4 event code audited (successful Web3Forms response precedes `contact_submit`) but collection/key-event configuration unverified; query × page, index-coverage, organic conversion and qualified-lead reports not yet available. No additional analytics vendor is required. Do not infer GA4 access from the Google Drive connection.
