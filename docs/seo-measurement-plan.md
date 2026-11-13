@@ -50,3 +50,9 @@ The second window shows +4 clicks (+30.8%), -10 impressions (-10.3%), +6.14 perc
 ## Status as of baseline
 
 Two comparable GSC 28-day periods recorded; GA4 `contact_submit` received and designated a key event (user screenshot confirmation), with source attribution/qualified lead count still unverified; query × page, index-coverage, organic conversion and qualified-lead reports not yet available. No additional analytics vendor is required. Do not infer GA4 access from the Google Drive connection.
+
+## GSC follow-up exports — 2026-11-13
+
+- [Page indexing coverage](https://docs.google.com/spreadsheets/d/1jiyN94FQrQYeGaEgVod4f518ozTnx_2UOFjgWR7Bteg/edit): latest chart date 2026-11-09 shows **47 indexed, 11 not indexed** out of 58 known URLs. Reasons: **6 Page with redirect** (normally expected if intentional), **5 Discovered – currently not indexed** (needs URLs/inspection). The export lists reason counts, not the affected URLs. The 50 URLs in our live sitemap are not directly comparable to all 58 Google-known URLs.
+- [Page-filtered AI service performance](https://docs.google.com/spreadsheets/d/1bE0eSJYfd79td3N14mNG9m13087EEALK9FE-WAiMPkg/edit): last 3 months, Web, filtered exact `/services/ai-automation-development`; **82 impressions, 1 click, CTR 1.22%, average position 62.22** (page total). High-volume relevant query: `ai 導入 支援 業務自動化` (43 impressions, 62.6 position); promising long-tail query: `ai開発 依頼 業務改善 効率化` (7 impressions, 16.86 position). No page edit justified by this sample alone. Query rows need not sum to page totals due to anonymization/privacy and dimension/report differences.
+- **Next evidence:** list of five not-indexed URLs (inspect for important commercial content); exact page-filtered **28-day** export for AI service and business-system service; Google organic sessions and qualified `contact_submit` events in GA4. Do not treat indexed URL count as proof that every URL in the sitemap is indexed.
