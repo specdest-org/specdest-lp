@@ -1,6 +1,8 @@
 # SEO and external presence — status and recurring TODO
 
-Last reviewed: 2026-11-07. **This is the single source of truth for current SEO execution status**; the other SEO documents provide evidence, rules and candidate details. This is an occasional workstream, **not** an automatically scheduled task.
+Last reviewed: 2026-11-13. **This is the single source of truth for current SEO execution status**; the other SEO documents provide evidence, rules and candidate details. SEO decisions/outreach remain occasional work; a separate daily metrics collector is planned.
+
+**Reporting automation:** Google Apps Script selected; code prepared at `automation/seo-reporter/`, but **not deployed, authorized, or scheduled**. The target [Drive folder](https://drive.google.com/drive/folders/1LLQpR-5L-9nIIQNCy1N5s8kuyxhowGKb) exists and write access was verified via Base Google Drive MCP. Do not confuse Drive MCP OAuth or the GSC/GA4 service account with Apps Script authorization. **Next step:** activate and verify the single daily trigger using [`seo-reporting-automation.md`](seo-reporting-automation.md), then check 28-day SEO results manually.
 
 ## Current status
 

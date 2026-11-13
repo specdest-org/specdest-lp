@@ -2,6 +2,8 @@
 
 Baseline checked: 2026-11-13. Scope: `https://specdest.com`; Japanese B2B AI consulting and business system development. No production changes are authorized by this plan.
 
+**Automation decision (2026-11-13):** Use the minimal Google Apps Script collector documented in [`seo-reporting-automation.md`](seo-reporting-automation.md). Its source is prepared but **no live trigger or successful production run is verified**. Daily raw data collection is separate from 28-day SEO decisions.
+
 ## First comparable 28-day baseline
 
 Source exports: [2026-11-06 (last 3 months)](https://docs.google.com/spreadsheets/d/1btFi7TFuFfec5qhYcXe3h9OoH_b60SbIkBT0q1vCugc/edit) and [2026-11-13 (last 7 days)](https://docs.google.com/spreadsheets/d/1x8pYEWmrFkaNzXGgK2EHHnphlmDVSEDa-Evv9dYIEh8/edit). Full 28-day windows assembled from their daily `Chart` tabs; no dates overlap. See `seo-performance-baseline.csv` for repeatable period-level records. All metrics refer to Web search, across countries and devices.
