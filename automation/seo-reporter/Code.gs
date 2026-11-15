@@ -57,7 +57,12 @@ function googlePost(url, body) {
     muteHttpExceptions: true
   });
   if (response.getResponseCode() !== 200) {
-    throw new Error('Google reporting API returned HTTP ' + response.getResponseCode() + ' for ' + url.split('?')[0]);
+    let detail = response.getContentText().slice(0, 1200);
+    try {
+      const error = JSON.parse(detail).error;
+      if (error) detail = [error.status, error.message].filter(Boolean).join(': ');
+    } catch (_) { /* Preserve non-JSON API error detail. */ }
+    throw new Error('Google reporting API returned HTTP ' + response.getResponseCode() + ' for ' + url.split('?')[0] + ': ' + detail);
   }
   return JSON.parse(response.getContentText());
 }
