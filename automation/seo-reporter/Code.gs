@@ -1,11 +1,11 @@
 /** Specdest SEO collector. Run as a Google user authorized for GSC, GA4 and the target Drive folder. */
 const SEO_FOLDER_ID = '1LLQpR-5L-9nIIQNCy1N5s8kuyxhowGKb';
 const GSC_SITE = 'sc-domain:specdest.com';
+const GA4_PROPERTY_ID = '535665181';
 const SEO_TZ = 'Asia/Tokyo';
 
 function collectSeoDaily() {
-  const propertyId = PropertiesService.getScriptProperties().getProperty('GA4_PROPERTY_ID');
-  if (!/^\d+$/.test(propertyId || '')) throw new Error('Set GA4_PROPERTY_ID in Script Properties.');
+  const propertyId = GA4_PROPERTY_ID;
 
   // Both providers can revise recent data. Retrieve the same completed days on reruns.
   // Three-day delay avoids using most provisional Google Search Console figures.
