@@ -62,6 +62,13 @@ function googlePost(url, body) {
   return JSON.parse(response.getContentText());
 }
 
+/** One-time editor setup: validate data collection before scheduling daily execution. */
+function setupSeoReporting() {
+  collectSeoDaily();
+  installDailyTrigger();
+  console.log('SEO reporting initialized; daily trigger installed.');
+}
+
 function installDailyTrigger() {
   ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'collectSeoDaily')
     .forEach(t => ScriptApp.deleteTrigger(t));
