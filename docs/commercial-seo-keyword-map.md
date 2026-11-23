@@ -46,3 +46,13 @@ Relevant query signals: `ai 導入 支援 業務自動化` (42 impressions; avg.
 3. Measure **query × page** after indexing using a GSC query filter and Pages breakdown (or Search Console API dimensions `query,page`) for the same date range; two separate tabs do not establish a join. This export is an aggregate baseline, not proof of which URL ranks for each query.
 4. Compare 28-day and 90-day windows for target commercial queries; prioritize growing impressions and improved average position and qualified contact conversions, rather than raw blog clicks.
 5. Next candidates only after page-level evidence: clarify internal links from buyer-intent articles and evaluate whether the development/AI pages need more proof (approved project screenshots, verified case outcomes, detailed engagement process). Do not publish speculative case metrics.
+
+## Verified query-to-page signals — November 23, 2026
+
+Direct Search Console API data for October 25–November 21, 2026 (Web, worldwide) now resolves the November 6 export's missing query × page attribution. See `seo-measurement-plan.md` for the adjacent 28-day comparison and conversion caveats.
+
+- `/services/ai-automation-development`: 29 impressions, 1 click, average position 68.41. `ai開発 依頼 業務改善 効率化`: 6 impressions, position 16.50; `ai 業務自動化`: 9 impressions, position 87.22.
+- `/services/business-system-development`: 7 impressions, 0 clicks, average position 41.86. `業務システム 受託開発 事例`: 3 impressions, position 46.00; `システム 受託開発`: 1 impression, position 20.00.
+- Both pages already have targeted metadata, H1, related articles, case links and CTAs. Reassess after qualified-lead reconciliation and another complete 28-day period; avoid page cloning, unverified case claims or speculative copy rewrites.
+
+Privacy-filtered query rows may not add to page totals.

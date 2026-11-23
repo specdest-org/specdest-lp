@@ -1,8 +1,8 @@
 # SEO measurement baseline and decision rules
 
-Baseline checked: 2026-11-13. Scope: `https://specdest.com`; Japanese B2B AI consulting and business system development. No production changes are authorized by this plan.
+Baseline first checked: 2026-11-13; latest comparison: 2026-11-23. Scope: `https://specdest.com`; Japanese B2B AI consulting and business system development. No production changes are authorized by this plan. Historical missing-evidence lists below reflect their dated checkpoints; see the latest findings at the end.
 
-**Automation decision (2026-11-13):** Use the minimal Google Apps Script collector documented in [`seo-reporting-automation.md`](seo-reporting-automation.md). Its source is prepared but **no live trigger or successful production run is verified**. Daily raw data collection is separate from 28-day SEO decisions.
+**Automation decision (2026-11-13; activation update 2026-11-15):** Use the minimal Google Apps Script collector documented in [`seo-reporting-automation.md`](seo-reporting-automation.md). Setup completed with the first report verified and trigger installation logged; the first unattended scheduled run was not independently verified at that checkpoint. Daily collection is separate from 28-day SEO decisions.
 
 ## First comparable 28-day baseline
 
@@ -58,3 +58,34 @@ Two comparable GSC 28-day periods recorded; GA4 `contact_submit` received and de
 - [Page indexing coverage](https://docs.google.com/spreadsheets/d/1jiyN94FQrQYeGaEgVod4f518ozTnx_2UOFjgWR7Bteg/edit): latest chart date 2026-11-09 shows **47 indexed, 11 not indexed** out of 58 known URLs. Reasons: **6 Page with redirect** (normally expected if intentional), **5 Discovered – currently not indexed** (needs URLs/inspection). The export lists reason counts, not the affected URLs. The 50 URLs in our live sitemap are not directly comparable to all 58 Google-known URLs.
 - [Page-filtered AI service performance](https://docs.google.com/spreadsheets/d/1bE0eSJYfd79td3N14mNG9m13087EEALK9FE-WAiMPkg/edit): last 3 months, Web, filtered exact `/services/ai-automation-development`; **82 impressions, 1 click, CTR 1.22%, average position 62.22** (page total). High-volume relevant query: `ai 導入 支援 業務自動化` (43 impressions, 62.6 position); promising long-tail query: `ai開発 依頼 業務改善 効率化` (7 impressions, 16.86 position). No page edit justified by this sample alone. Query rows need not sum to page totals due to anonymization/privacy and dimension/report differences.
 - **Next evidence:** list of five not-indexed URLs (inspect for important commercial content); exact page-filtered **28-day** export for AI service and business-system service; Google organic sessions and qualified `contact_submit` events in GA4. Do not treat indexed URL count as proof that every URL in the sitemap is indexed.
+
+## Direct GSC and GA4 comparison — 2026-11-23
+
+**Source:** Authenticated Search Console Search Analytics API (property `sc-domain:specdest.com`, Web, dimensions `DATE`, `PAGE`, `QUERY,PAGE`); GA4 Data API (property `535665181`, landing page/source and event/source). The [November 23 GSC spreadsheet](https://docs.google.com/spreadsheets/d/1LgKNMts61rzV98QS3W88bkxgq4q_eyZ3o8qTT-AJ4UE/edit) is a 7-day export, not the source of the 28-day figures. Both API periods are complete, worldwide, all devices.
+
+| Period (inclusive) | GSC clicks | Impressions | CTR | Impression-weighted avg. position | GA4 Google organic sessions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2026-09-27 to 2026-10-24 | 17 | 99 | 17.17% | 19.98 | 26 |
+| 2026-10-25 to 2026-11-21 | 17 | 89 | 19.10% | 29.84 | 18 |
+
+GSC clicks are flat, impressions decreased 10.1%, GA4 Google organic sessions decreased 30.8%. Different measurement systems and small samples preclude causal conclusions about November's changes.
+
+| Commercial URL | Previous clicks / impressions / position | Latest clicks / impressions / position | Latest GA4 Google organic landing sessions |
+| --- | --- | --- | ---: |
+| `/services/ai-automation-development` | 0 / 18 / 37.67 | 1 / 29 / 68.41 | 1 (0 engaged) |
+| `/services/business-system-development` | 0 / 1 / 7.00 | 0 / 7 / 41.86 | 1 (1 engaged) |
+
+**Latest verified query × page matches** (query rows can omit anonymized data and need not sum to page totals):
+
+| Query | Matching service URL suffix | Impressions | Avg. position |
+| --- | --- | ---: | ---: |
+| `ai開発 依頼 業務改善 効率化` | `ai-automation-development` | 6 | 16.50 |
+| `ai 業務自動化` | `ai-automation-development` | 9 | 87.22 |
+| `ai 導入 支援 業務自動化` | `ai-automation-development` | 1 | 45.00 |
+| `業務システム 受託開発 事例` | `business-system-development` | 3 | 46.00 |
+| `システム 受託開発` | `business-system-development` | 1 | 20.00 |
+| `業務システム 開発` | `business-system-development` | 1 | 54.00 |
+
+**Conversion and AI-referral signals:** GA4 recorded `contact_submit` events attributed to `google / organic` rising from 0 to **5** across the periods. Site code fires that event only after Web3Forms returns success, but events are **not verified qualified inquiries**. Reconcile with the inbox, spam and known tests before claiming conversions. GA4 also recorded **2 sessions** attributed to `chatgpt.com / ai-assistant` in the latest period; this is traffic attribution, not proof of inclusion in AI answers.
+
+**On-page evaluation and decision:** Both service pages already have relevant Japanese metadata/H1, supporting insight links, related case-study links and contact CTAs. `npm run seo:audit` checked **50 pages, zero issues** on November 23. Do not rewrite public copy from these tiny samples. First validate the 5 submission events and identify which of the five historically `Discovered – currently not indexed` URLs matter; then review targeted commercial queries and verified case evidence after the next complete 28-day window.
