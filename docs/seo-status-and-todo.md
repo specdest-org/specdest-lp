@@ -1,25 +1,25 @@
 # SEO and external presence — status and recurring TODO
 
-Last reviewed: 2026-11-07. **This is the single source of truth for current SEO execution status**; the other SEO documents provide evidence, rules and candidate details. This is an occasional workstream, **not** an automatically scheduled task.
+Last reviewed: 2026-12-04, 22:30 JST. **This is the single source of truth for current Specdest organic SEO execution status.** The temporary Dec 4–7 sprint runs hourly at :30 JST, with the last check Monday at 08:30 JST. Outside the sprint, resume this workstream when requested.
 
 ## Current status
 
 | Workstream | Status | Evidence / note |
 | --- | --- | --- |
-| Technical SEO | **Done — baseline** | 50 static prerendered pages; valid canonical tags, metadata, sitemap, robots and JSON-LD; `npm run seo:audit` has passed 50/50. Continue maintaining as the site changes. |
+| Technical SEO | **Baseline verified** | The live sitemap has 65 URLs. A Dec 4 crawl verified all 65 URLs return HTTP 200 with exact canonicals and inbound internal links. The local sprint branch adds regression checks. |
 | AI and system development pages | **Done — initial optimization** | Commercial descriptions, service content and related links implemented; search ranking/lead impact remains unproven. |
 | Supporting articles | **Done — initial optimization** | Distinct snippets and contextual links from buyer-intent articles to services. |
 | Case-study linkage | **Done** | 12 case detail pages link to their relevant service; the `/cases` index states some clients are confidential. |
 | Google indexing requests | **Requested by user** | Both core service pages requested; Google indexing outcome **not verified**. |
-| Production site | **Deployed** | Latest content change before this status-only update: `5956d48`, November 2026. SEO/documentation-only commits after that do not require hosting deployment. |
-| Google Search Console analysis | **Baseline captured; refresh pending** | 2026-11-06 export (`Last 3 months`, Web); 67 impressions on AI service, 1 on business-system service. See `commercial-seo-keyword-map.md`. |
+| Production site | **Deployed** | Last verified live release: `3ffff1b`, Dec 4 JST. Later image and buyer-link improvements passed local checks but are not live. Documentation-only changes do not require deployment. |
+| Google Search Console analysis | **Baseline captured; refresh blocked** | The Dec 4, 22:30 JST retry returned a CLI error, not an empty report. Historical commercial query/page evidence is in `commercial-seo-keyword-map.md`; do not treat it as a current trend. |
 | GitHub corporate presence | **Done** | Website repository and `specdest-org` organization have Japanese descriptions and point to `https://specdest.com`; updates verified by GitHub API. |
 | Japanese external profiles | **TODO / not submitted** | Qiita and Zenn are candidates, subject to authorized company accounts. No new public listing was registered. |
 | International external profiles | **TODO / conditional** | Clutch and GoodFirms need verification of mandatory profile fields and company-only disclosures. |
 | Third-party client proof | **TODO / approval dependent** | No new client names, logos, outcome numbers or testimonials published. |
 | 比較ビズ old listing | **User-owned — out of scope** | User will contact 比較ビズ. Do not duplicate, contact or monitor as part of assistant's outreach unless asked. |
 
-## Backlog (resume occasionally, in priority order)
+## Backlog (in priority order)
 
 | ID | Priority | Owner | Action | Prerequisite / completion condition |
 | --- | --- | --- | --- | --- |
@@ -41,7 +41,7 @@ Last reviewed: 2026-11-07. **This is the single source of truth for current SEO 
 - **Existing site disclosure:** `company/profile` and Organization JSON-LD display a company office address. Do not assert it is a home address; confirm suitability if the company wishes to change it. Separate MyCone legal disclosures may be mandatory and require legal review before editing.
 - SEO improvements do not guarantee backlinks, Google indexing or rankings. No fabricated testimonials, rankings, citations or SEO metrics.
 
-## Recurring checkpoint — only when the user resumes this workstream
+## Checkpoint during the sprint or when this workstream resumes
 
 1. Read this file first and verify Git, website deployment, GSC data date, and live listing URLs.
 2. Pick **one actionable TODO**; check published platform policy/privacy requirements as of the work date.
@@ -66,3 +66,5 @@ Last reviewed: 2026-11-07. **This is the single source of truth for current SEO 
 - Dec 4, 20:30 JST: the existing Drive reporting output remains unverified (authenticated read not available), and the Search Console tool did not appear in discovery. Using the historical commercial keyword map as a prioritization prior, audited nine live business-system routes. Four relevant solution/challenge pages had no body links to the primary business-system service or an implementation guide. Added eight contextual links on those pages only, preferring the confirmed buyer-path gap to further speculative metadata or asset changes. All 65 routes and the 8 exact links passed locally; not deployed. Historical impressions are not a new trend.
 
 - Dec 4, 21:30 JST: fresh commercial query-by-page data still unavailable via the Search Console connector. Checked the live baseline (65 sitemap URLs, representative 200/404 responses) and verified the source branches could be tested together. Compared additional edits against checking release regressions; prioritized a reproducible check of the already-tested buyer links, image changes and instrumentation instead of making unsupported copy edits. Tested an exported candidate from SEO 44a6f99 and AI EO 46a767f, tree 9a68d100b193fa5ab9871495cfdfb93f9c65576f, based on live 3ffff1b. Combined check: 65 pages, six redirects, two real 404s, 16 contextual links, three image variants, structured breadcrumbs and 14 referral tests. No branches were merged and nothing was pushed or deployed. Recheck upstream and test the candidate again if either branch changes before any authorized release.
+
+- Dec 4, 22:30 JST: the Search Console tool reappeared in Base discovery, but the minimal request, final Web totals, and Japan query/page requests all failed with CLI exit 2 (`INVALID_ARGUMENT`). Verified 65 live sitemap URLs. With no new ranking data, reconciled the status summary with the production release, local-only changes and actual sprint schedule rather than editing commercial pages. Restore read access and rerun comparable Web windows before using rankings to prioritize copy changes.
