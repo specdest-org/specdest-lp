@@ -1,0 +1,38 @@
+# Specdest AI search: problem-led buyer baseline
+
+Measured 2026-12-04 JST. Scope: Specdest only. The dedicated AI-search resource-center release is still unpublished; these observations reflect the public website with its updated cases and service answers, not the draft hub.
+
+## 1. Natural Japanese prompts
+
+One fresh guest conversation per question per engine. Web Search was selected in ChatGPT, Gemini used its guest default. Japan locale was not verified. No brand name, request for suppliers, prescribed number of results, or instruction to provide citations was included. Counting is based on visible answers and links. Mention and citation are separate measures.
+
+| ID | Exact prompt | ChatGPT Search | Gemini |
+| --- | --- | --- | --- |
+| SD-E01 | 毎月、取引先から届くメールやPDFの内容をExcelに転記していて時間がかかる。何から自動化したらいい？ | no mention / no link | no mention / no link |
+| SD-E02 | うちみたいな小さい会社でも生成AIって役に立つ？何から始めればいいか分からない。 | no / no | no / no |
+| SD-E03 | 受発注 エクセル 限界 システム化 | no / no | no / no |
+| SD-E04 | 社内マニュアルがバラバラで、同じ質問が何度も来る。少ない予算で何とかできないかな？ | no / no | no / no |
+
+Problem-led result: 0/8 mentions and 0/8 official-domain links. Keep separate from the earlier Specdest supplier-seeking sample (0/6). Do not call this an overall visibility rate or a comparison with MyCone.
+
+## 2. What the answers contained
+
+- Email/PDF to Excel: prioritize and separate inputs; compare ordinary rules and tools, OCR, and human review; give an implementable workflow.
+- AI for a small company: lead with concrete tasks, how to choose the first one, and how to limit risk.
+- Excel order processing: describe symptoms, realistic alternatives, and stages of migration. One observed answer linked to the SME Agency's order data integration material. That does not establish why it was chosen.
+- Scattered manuals: start with organizing documents and a small FAQ before buying or building a chatbot. A practical guide should compare these paths, not imply RAG is always the best answer.
+
+These are answer patterns, not observed search demand. Some answers offered advice without a vendor shortlist; for this cohort a useful source citation is as relevant as a provider recommendation.
+
+## 3. Measurement, separately from content decisions
+
+- Google Search Console final Web daily rows: Oct 7–Nov 3 (28 days): 14 clicks / 89 impressions; Nov 4–Dec 1 (28 days): 16 / 100. These are all ordinary Web, not an AI-only result.
+- GA4, session source chatgpt.com, Nov 4–Dec 1: 2 sessions, 0 recorded key events. This is referral traffic, not answer mentions or qualified inquiries.
+- Use the dedicated Search Console Generative AI report for Google AI features and Bing Webmaster Tools AI Performance for supported Bing/Copilot citations when property data is available. No property-level AI-only report was verified in this run.
+- Keep the Jan 5 check independent for Specdest. In future runs track problem-led prompts and supplier-seeking prompts separately; where practical repeat changes before acting. No paid monitoring subscription is needed yet.
+
+## 4. Next useful Specdest asset
+
+Start with the email/PDF-to-Excel workflow. Produce a worked guide using a clearly labeled fictional input: separate predictable CSV, text PDFs and scanned PDFs; define required fields and the export format; show which rows go to manual review; demonstrate rerun handling; compare rules, OCR, and optional AI at each stage. Do not claim this exact workflow is a completed client project. Link to the real LINE integration case only for the related principle of keeping an intake channel and moving downstream work into a separate system.
+
+Keep the AI/automation FAQ, implementation flow, and reviewable resource hub as the publishing foundation. Prioritize Specdest; the separate MyCone experiment is not a substitute.
