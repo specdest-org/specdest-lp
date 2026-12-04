@@ -2,6 +2,37 @@ const measurementId = 'G-CH9NXJH2NW';
 const trackingParams = ['utm_source', 'utm_medium', 'utm_campaign', 'source'] as const;
 let initialReferralTracked = false;
 
+const aiReferrerHosts = new Map([
+  ['chatgpt.com', 'chatgpt'],
+  ['chat.openai.com', 'chatgpt'],
+  ['gemini.google.com', 'gemini'],
+  ['perplexity.ai', 'perplexity'],
+  ['www.perplexity.ai', 'perplexity'],
+  ['copilot.microsoft.com', 'copilot'],
+  ['claude.ai', 'claude'],
+]);
+const aiSourceTags = new Map([
+  ...aiReferrerHosts,
+  ...['chatgpt', 'gemini', 'perplexity', 'copilot', 'claude'].map((name): [string, string] => [name, name]),
+]);
+
+function aiReferral(params: URLSearchParams, referrer: string) {
+  for (const key of ['utm_source', 'source']) {
+    const source = aiSourceTags.get(params.get(key)?.toLowerCase() ?? '');
+    if (source) return { referral_source: source, attribution_method: 'url_parameter' };
+  }
+  try {
+    const url = new URL(referrer);
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return;
+    const source = aiReferrerHosts.get(url.hostname)
+      ?? (url.hostname.endsWith('.chatgpt.com') ? 'chatgpt' : undefined);
+    if (source) return { referral_source: source, attribution_method: 'referrer' };
+  } catch {
+    // Direct visits or clients that strip referrers have no parseable hostname.
+  }
+}
+
+
 type AnalyticsParams = Record<string, string | number | boolean | undefined>;
 
 declare global {
@@ -66,21 +97,8 @@ export function trackPageView(path: string, title: string) {
 
   if (!initialReferralTracked) {
     initialReferralTracked = true;
-    const hasChatgptSource = ['utm_source', 'source'].some((key) => currentParams.get(key)?.toLowerCase() === 'chatgpt');
-    let chatgptReferrer = false;
-    try {
-      const host = new URL(document.referrer).hostname.toLowerCase();
-      chatgptReferrer = host === 'chatgpt.com' || host.endsWith('.chatgpt.com') || host === 'chat.openai.com';
-    } catch {
-      // Direct visits and stripped referrers have no parseable referrer.
-    }
-    if (hasChatgptSource || chatgptReferrer) {
-      trackEvent('ai_referral', {
-        referral_source: 'chatgpt',
-        attribution_method: hasChatgptSource ? 'url_parameter' : 'referrer',
-        landing_page: path,
-      });
-    }
+    const referral = aiReferral(currentParams, document.referrer);
+    if (referral) trackEvent('ai_referral', { ...referral, landing_page: path });
   }
 
   if (path === '/contact') trackEvent('contact_view');

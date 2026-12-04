@@ -19,12 +19,13 @@ Tracked events:
 - `cta_click`
 - `case_view`
 - `insight_view`
-- `ai_referral` (once per browser page load when the landing URL has `utm_source=chatgpt` or `source=chatgpt`, or the browser referrer is ChatGPT)
+- `ai_referral` (once per browser page load for a recognized AI source tag or referrer)
 
 Referral attribution:
 - `page_view.page_location` preserves only `utm_source`, `utm_medium`, `utm_campaign`, and `source` with simple alphanumeric, underscore, or hyphen values (max 80 characters). Other URL parameters are not sent.
-- `ai_referral` reports `referral_source=chatgpt`, `attribution_method` (`url_parameter` or `referrer`), and `landing_page`; it does not send the raw referrer or other query parameters.
-- ChatGPT does not always attach URL parameters or provide a referrer, so attribution will be incomplete. GA4 event parameters may need custom dimensions registered to appear in standard reports.
+- The existing event categorizes explicit tags or recognized hosts as chatgpt, gemini, perplexity, copilot, or claude. Recognized tags take precedence; referrer matches use the product-specific host, never broad Google or Bing domains. No raw referrer or other query values are added to the event.
+- Untagged or stripped referrals remain unclassified. These are observable referred visits, not all AI visibility, AI citations, sessions, or qualified leads. Read query-by-page Search Console metrics and dedicated AI product metrics separately. GA4 may require custom dimensions before these parameters appear in standard reports. No GA4 account settings were changed.
+
 
 ## Performance and SEO
 - Do not place a synchronous Google Analytics script in `index.html`.
