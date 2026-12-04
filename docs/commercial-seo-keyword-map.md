@@ -46,3 +46,7 @@ Relevant query signals: `ai 導入 支援 業務自動化` (42 impressions; avg.
 3. Measure **query × page** after indexing using a GSC query filter and Pages breakdown (or Search Console API dimensions `query,page`) for the same date range; two separate tabs do not establish a join. This export is an aggregate baseline, not proof of which URL ranks for each query.
 4. Compare 28-day and 90-day windows for target commercial queries; prioritize growing impressions and improved average position and qualified contact conversions, rather than raw blog clicks.
 5. Next candidates only after page-level evidence: clarify internal links from buyer-intent articles and evaluate whether the development/AI pages need more proof (approved project screenshots, verified case outcomes, detailed engagement process). Do not publish speculative case metrics.
+
+## 2026-12-04 business-system discovery check
+
+Live body-link audit: effective links from the three existing buyer articles and the workflow case already point to the business-system service. Four distinct solution/challenge pages did not. The local candidate fills those four links to the existing commercial owner (/services/business-system-development) and points each page to a relevant existing procurement, modernization or Excel guide. No primary URL, keyword ownership, title, or Search Console baseline was changed.

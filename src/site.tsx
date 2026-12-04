@@ -808,7 +808,27 @@ function SubContact() {
   return <section className="sub-contact"><div className="shell sub-contact-inner"><div><div className="eyebrow blue">Contact</div><h2>課題がまだ整理されていなくても、<br/>そこから一緒に考えます。</h2></div><Link to="/contact">無料相談 ↗</Link></div></section>;
 }
 
+const businessDetailLinks: Partial<Record<string, {to:string;label:string}[]>> = {
+  'business-systems': [
+    {to:'/services/business-system-development',label:'業務システムの要件整理・受託開発'},
+    {to:'/insights/how-to-choose-system-development-company',label:'システム開発会社を選ぶときの確認項目'},
+  ],
+  'system-improvement': [
+    {to:'/services/business-system-development',label:'既存業務システムの改修・連携を相談する'},
+    {to:'/insights/legacy-system-modernization',label:'既存システムを残す範囲と刷新する範囲の決め方'},
+  ],
+  'improve-existing-system': [
+    {to:'/services/business-system-development',label:'既存業務システムの改修・連携を相談する'},
+    {to:'/insights/legacy-system-modernization',label:'既存システムを段階的に改善する方法'},
+  ],
+  'reduce-manual-work': [
+    {to:'/services/business-system-development',label:'手作業を減らす業務システム開発'},
+    {to:'/insights/excel-to-business-system',label:'Excelで続ける業務とシステム化する業務の見分け方'},
+  ],
+};
+
 function StructuredDetailPage({ eyebrow, title, parentPath, parentLabel, detail, imageKey, relatedGuides, buyerAnswers }: { eyebrow:string; title:string; parentPath:string; parentLabel:string; detail:ServiceDetail; imageKey:string; relatedGuides?: {to:string;label:string}[]; buyerAnswers?: BuyerAnswer[] }) {
+  const guides = relatedGuides ?? businessDetailLinks[imageKey];
   return <main className="subpage">
     <section className="subhero detail-hero"><div className="shell"><div className="breadcrumb"><Link to={parentPath}>{parentLabel}</Link><span>/</span><span>{title}</span></div><div className="eyebrow">{eyebrow}</div><h1>{title}</h1><p>{detail.intro}</p></div></section>
     <section className="detail-overview section"><div className="shell detail-visual-grid"><div className="detail-visual-copy"><div className="eyebrow">Why It Matters</div><h2>{(detail.perspectiveTitle ?? '技術の前に、\n目的と使い方を決める。').split('\n').map((line,i)=><span key={line}>{i>0&&<br/>}{line}</span>)}</h2><p className="lead">{detail.context}</p></div><div className="detail-visual-image"><img loading="lazy" decoding="async" src={siteImages[imageKey] ?? siteImages.challenges} alt={`${title}のサンプルイメージ`} /></div></div></section>
@@ -824,7 +844,7 @@ function StructuredDetailPage({ eyebrow, title, parentPath, parentLabel, detail,
     </div></section>}
     <ProcessSection />
     <RelatedCases slugs={detail.related}/>
-    {relatedGuides && <section className="service-guides section"><div className="shell"><div className="eyebrow">Further Reading</div><h2>関連するサービス・実務記事</h2><div className="service-guide-links">{relatedGuides.map(link=><Link key={link.to} to={link.to}>{link.label}<span>↗</span></Link>)}</div></div></section>}
+    {guides && <section className="service-guides section"><div className="shell"><div className="eyebrow">Further Reading</div><h2>関連するサービス・実務記事</h2><div className="service-guide-links">{guides.map(link=><Link key={link.to} to={link.to}>{link.label}<span>↗</span></Link>)}</div></div></section>}
     <SubContact />
   </main>;
 }
