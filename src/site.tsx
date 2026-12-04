@@ -535,7 +535,7 @@ type InsightDetail = {
   target: string;
   updatedAt?: string;
   lead?: string;
-  sections: { heading: string; body: string; points?: string[] }[];
+  sections: { heading: string; body: string; points?: string[]; reference?: { href: string; label: string } }[];
   cta: string;
 };
 
@@ -833,7 +833,7 @@ function InsightDetailPage({ item }: { item:{slug:string;title:string} }) {
   const detail = insightDetails[item.slug];
   return <main className="subpage insight-detail-page">
     <section className="subhero detail-hero"><div className="shell"><div className="breadcrumb"><Link to="/insights">お役立ち記事</Link><span>/</span><span>{item.title}</span></div><div className="eyebrow">実務ガイド</div><h1>{item.title}</h1><p>{detail.summary}</p><div className="case-facts"><span>{detail.target}</span><span>発行：<Link to="/company/profile">Specdest株式会社</Link></span>{detail.updatedAt && <span>更新日 <time dateTime={detail.updatedAt}>{detail.updatedAt.replace(/-/g,'.')}</time></span>}</div></div></section>
-    <section className="article-body section"><div className="shell article-layout"><aside><div className="eyebrow">Contents</div><nav className="article-toc" aria-label="この記事の目次">{detail.sections.map((section,index)=><a key={section.heading} href={`#section-${index+1}`}><span>{String(index+1).padStart(2,'0')}</span>{section.heading}</a>)}</nav><p>この記事は一般的な判断材料です。実際の進め方は、要件・業務内容・運用条件によって変わります。</p></aside><article>{detail.lead&&<p className="article-lead">{detail.lead}</p>}{detail.sections.map((section,index)=><section id={`section-${index+1}`} key={section.heading}><span>{String(index+1).padStart(2,'0')}</span><h2>{section.heading}</h2><p>{section.body}</p>{section.points && <ul>{section.points.map(point=><li key={point}>{point}</li>)}</ul>}</section>)}<div className="article-related"><strong>関連するページ</strong><div>{insightServiceLinks[item.slug]?.map(link=><Link key={link.to} to={link.to}>{link.label} ↗</Link>)}<Link to="/approach">ご支援の進め方 ↗</Link><Link to="/cases">導入事例 ↗</Link></div></div><div className="article-cta"><h2>要件が固まっていなくても相談できます。</h2><p>現状の業務・課題を伺い、システム化すべき部分、SaaSで足りる部分、AIや自動化が使える部分を整理します。</p><Link to="/contact">{detail.cta} ↗</Link></div></article></div></section>
+    <section className="article-body section"><div className="shell article-layout"><aside><div className="eyebrow">Contents</div><nav className="article-toc" aria-label="この記事の目次">{detail.sections.map((section,index)=><a key={section.heading} href={`#section-${index+1}`}><span>{String(index+1).padStart(2,'0')}</span>{section.heading}</a>)}</nav><p>この記事は一般的な判断材料です。実際の進め方は、要件・業務内容・運用条件によって変わります。</p></aside><article>{detail.lead&&<p className="article-lead">{detail.lead}</p>}{detail.sections.map((section,index)=><section id={`section-${index+1}`} key={section.heading}><span>{String(index+1).padStart(2,'0')}</span><h2>{section.heading}</h2><p>{section.body}</p>{section.points && <ul>{section.points.map(point=><li key={point}>{point}</li>)}</ul>}{section.reference && <p>参考：<a className="text-link" href={section.reference.href}>{section.reference.label}</a></p>}</section>)}<div className="article-related"><strong>関連するページ</strong><div>{insightServiceLinks[item.slug]?.map(link=><Link key={link.to} to={link.to}>{link.label} ↗</Link>)}<Link to="/approach">ご支援の進め方 ↗</Link><Link to="/cases">導入事例 ↗</Link></div></div><div className="article-cta"><h2>要件が固まっていなくても相談できます。</h2><p>現状の業務・課題を伺い、システム化すべき部分、SaaSで足りる部分、AIや自動化が使える部分を整理します。</p><Link to="/contact">{detail.cta} ↗</Link></div></article></div></section>
   </main>;
 }
 
