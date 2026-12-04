@@ -56,7 +56,7 @@ function auditHtml(route, html) {
   if (missingAlt.length) issues.push(`images missing alt ${missingAlt.length}`);
 
   const links = [...html.matchAll(/<a\b[^>]*\shref="([^"]+)"/gi)].map(([, href]) => href);
-  return { route, title, canonical, links, issues };
+  return { route, title, description, canonical, links, issues };
 }
 await walk(dist);
 const reports = [];
@@ -104,6 +104,23 @@ for (const report of reports) {
 }
 for (const report of reports) {
   if (report.route !== '/' && !incoming.has(report.route)) report.issues.push('no inbound internal links');
+}
+
+for (const [field, label] of [['title', 'title'], ['description', 'meta description']]) {
+  const byValue = new Map();
+  for (const report of reports) {
+    const value = report[field].normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase();
+    if (!value) continue;
+    if (!byValue.has(value)) byValue.set(value, []);
+    byValue.get(value).push(report);
+  }
+  for (const group of byValue.values()) {
+    if (group.length < 2) continue;
+    for (const report of group) {
+      const otherRoutes = group.filter((other) => other !== report).map((other) => other.route);
+      report.issues.push('duplicate ' + label + ' also on ' + otherRoutes.join(', '));
+    }
+  }
 }
 
 const issueReports = reports.filter((report) => report.issues.length > 0);

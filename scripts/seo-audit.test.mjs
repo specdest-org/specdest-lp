@@ -8,18 +8,18 @@ import test from 'node:test';
 
 const script = fileURLToPath(new URL('./seo-audit.mjs', import.meta.url));
 const origin = 'https://specdest.com';
-const page = (canonical, links) => '<title>Test page</title>' +
-  '<meta name="description" content="' + 'Japanese buyer description. '.repeat(3) + '" />' +
+const page = (canonical, links, title) => '<title>' + title + '</title>' +
+  '<meta name="description" content="' + title + ': ' + 'Japanese buyer description. '.repeat(3) + '" />' +
   '<link rel="canonical" href="' + canonical + '" />' + '<h1>Test page</h1>' + links;
 
-async function audit(t, { homeLinks, guideCanonical = origin + '/guide', sitemapEntries = ['/', '/guide'], guideMeta = '', robots = 'User-agent: *\nAllow: /\nSitemap: ' + origin + '/sitemap.xml\n' }) {
+async function audit(t, { homeLinks, guideCanonical = origin + '/guide', sitemapEntries = ['/', '/guide'], guideMeta = '', guideTitle = 'Guide page', robots = 'User-agent: *\nAllow: /\nSitemap: ' + origin + '/sitemap.xml\n' }) {
   const root = await mkdtemp(path.join(os.tmpdir(), 'specdest-seo-audit-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const dist = path.join(root, 'dist');
   await mkdir(path.join(dist, 'guide'), { recursive: true });
   await Promise.all([
-    writeFile(path.join(dist, 'index.html'), page(origin + '/', homeLinks)),
-    writeFile(path.join(dist, 'guide', 'index.html'), guideMeta + page(guideCanonical, '<a href="/">Home</a>')),
+    writeFile(path.join(dist, 'index.html'), page(origin + '/', homeLinks, 'Home page')),
+    writeFile(path.join(dist, 'guide', 'index.html'), guideMeta + page(guideCanonical, '<a href="/">Home</a>', guideTitle)),
     writeFile(path.join(dist, 'sitemap.xml'), '<urlset>' + sitemapEntries.map((p) => '<url><loc>' + origin + p + '</loc></url>').join('') + '</urlset>'),
     writeFile(path.join(dist, 'robots.txt'), robots),
   ]);
@@ -60,4 +60,14 @@ test('allows snippet restrictions that do not prohibit indexing', async (t) => {
     guideMeta: '<meta name="robots" content="index, nosnippet" />',
   });
   assert.equal(run.status, 0, run.stdout + run.stderr);
+});
+
+test('reports duplicate descriptions and titles after whitespace normalization', async (t) => {
+  const run = await audit(t, {
+    homeLinks: '<a href="/guide">Guide</a>',
+    guideTitle: '  Home  page',
+  });
+  assert.equal(run.status, 1, run.stdout + run.stderr);
+  assert.match(run.stdout, /ISSUE \/ \| duplicate title also on \/guide; duplicate meta description also on \/guide/);
+  assert.match(run.stdout, /ISSUE \/guide \| duplicate title also on \/; duplicate meta description also on \//);
 });
