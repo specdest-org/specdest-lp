@@ -305,5 +305,41 @@
     "file": "images/company/company-overview.jpg",
     "source": "https://unsplash.com/photos/LdLxQxpU6k8",
     "description": "Modern glass office building; no people. Used for company overview."
+  },
+  {
+    "file": "images/cases/advanced-rd-poc.webp",
+    "source": "https://unsplash.com/photos/macro-photography-of-black-circuit-board-FO7JIlwjOtU",
+    "description": "Circuit board macro; no people",
+    "derivedFrom": "images/cases/advanced-rd-poc.jpg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 89084
+  },
+  {
+    "file": "images/cases/ios-search-ads-optimization.webp",
+    "source": "https://unsplash.com/photos/laptop-with-charts-on-a-desk-by-a-sunny-window-8OYcY9CRP_0",
+    "description": "Analytics dashboard on laptop; no person",
+    "derivedFrom": "images/cases/ios-search-ads-optimization.jpg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 76980
+  },
+  {
+    "file": "images/cases/video-cv-platform.webp",
+    "source": "https://unsplash.com/photos/camera-microphone-and-monitor-on-a-desk-HENZpJ-KWg0",
+    "description": "Camera, microphone and monitor; no people",
+    "derivedFrom": "images/cases/video-cv-platform.jpg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 74294
+  },
+  {
+    "file": "images/cases/stroller-sharing.webp",
+    "source": "https://unsplash.com/photos/red-parcel-lockers-with-a-digital-screen-and-keypad-iaqq_y8M4gw",
+    "description": "Smart parcel lockers; no people",
+    "derivedFrom": "images/cases/stroller-sharing.jpg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 69774
   }
 ]
