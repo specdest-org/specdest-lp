@@ -773,13 +773,26 @@ function SeoServicePage({ slug }: { slug:string }) {
   return <StructuredDetailPage eyebrow={page.eyebrow} title={page.title} parentPath="/solutions" parentLabel="ソリューション" detail={page.detail} imageKey={page.imageKey} relatedGuides={relatedGuides[slug]} buyerAnswers={serviceBuyerAnswers[slug]} />;
 }
 
+// These are starting points, not simply the four most recently inserted guides.
+const insightStartSlugs = [
+  'ai-implementation-faq',
+  'business-automation-faq',
+  'ai-automation-implementation-flow',
+  'ai-poc-evaluation-scorecard',
+];
+
 function InsightsPage() {
+  const startArticles = insightStartSlugs.map((slug) => {
+    const article = resourceArticles.find((item) => item.slug === slug);
+    if (!article) throw new Error(`Missing starter guide: ${slug}`);
+    return article;
+  });
   const categories = Array.from(new Set(insightItems.map((item) => item.category)));
   return <main className="subpage insights-page">
     <section className="subhero menu-hero"><div className="shell"><div className="eyebrow">実務ガイド・導入事例</div><h1>AI・業務自動化の実務ガイド</h1><p>生成AIの導入、手作業の自動化、業務システム開発。よくある質問から、進め方と実際の取り組みまで探せます。</p></div></section>
     <section className="related-cases section"><div className="shell">
       <div className="section-head"><div><div className="eyebrow">Start Here</div><h2>AI・業務自動化を検討する方へ</h2></div><Link className="text-link" to="/cases">公開されている導入事例 ↗</Link></div>
-      <div className="related-grid resource-grid">{resourceArticles.slice(0,4).map(({slug,title,kind,summary})=><Link key={slug} to={'/insights/'+slug}><span>{kind}</span><h3>{title}</h3><p>{summary}</p><b>↗</b></Link>)}</div>
+      <div className="related-grid resource-grid">{startArticles.map(({slug,title,kind,summary})=><Link key={slug} to={'/insights/'+slug}><span>{kind}</span><h3>{title}</h3><p>{summary}</p><b>↗</b></Link>)}</div>
     </div></section>
     <section className="insight-index section"><div className="shell"><div className="section-head"><div><div className="eyebrow">お役立ち記事</div><h2>実務記事</h2></div><p>発注前の検討から導入・運用まで、今の課題に合った記事をお選びください。</p></div><div className="insight-category-nav">{categories.map((category)=><a key={category} href={`#${category}`}>{category}</a>)}</div>{categories.map((category)=><div className="insight-category-block" id={category} key={category}><h3>{category}</h3><div className="insight-list">{insightItems.filter((item)=>item.category===category).map((item,index)=><Link className="insight-row" key={item.slug} to={`/insights/${item.slug}`}><span>{String(index+1).padStart(2,'0')}</span><div><small>{item.category}</small><h3>{item.title}</h3><p>{insightDetails[item.slug].summary}</p></div><b>↗</b></Link>)}</div></div>)}</div></section>
     <SubContact />
