@@ -704,6 +704,35 @@ const seoServicePages: Record<string, { title: string; eyebrow: string; detail: 
   },
 };
 
+type BuyerAnswer = { question: string; answer: string; link: { to: string; label: string } };
+
+const serviceBuyerAnswers: Record<string, BuyerAnswer[]> = {
+  'ai-automation-development': [
+    {
+      question: '業務自動化で、どこに生成AIを使うべきですか？',
+      answer: '転記、通知、承認などのルールが決まっている作業は、まず既存ツールやシステム連携で自動化できるかを確認します。文書の読み取りや要約のように入力が一定でない工程は、生成AIの候補です。最初は一つの業務に絞り、AIの誤りを人が確認する工程と、処理を止める条件も決めます。',
+      link: { to: '/cases/line-chat-automation', label: 'LINEの受付と後続処理を連携した開発事例' },
+    },
+    {
+      question: '社内マニュアルを検索する生成AIチャットボットは、PoCから相談できますか？',
+      answer: 'はい。まず一部の文書とよくある質問を使い、社内文書を探して回答に使う方式（RAG）を検証できます。回答の正しさ、参照元を示せるか、閲覧権限を守れるか、根拠がない質問に回答を控えられるかを評価してから、本開発の範囲を判断します。',
+      link: { to: '/insights/ai-poc-before-development', label: 'AI PoCの評価条件と本開発への進め方' },
+    },
+  ],
+  'business-system-development': [
+    {
+      question: 'Excelで管理している受発注・在庫業務を、どこからWeb化すべきですか？',
+      answer: 'すべての表を一度に置き換える必要はありません。受注と在庫の二重入力など、一番困っている工程を一つ選び、商品コードや数量の基準を揃えます。最初の移行範囲を決め、現行の表と件数・在庫残数を照合してから、対象を広げる方法があります。',
+      link: { to: '/insights/excel-to-business-system', label: 'Excelを残す範囲とシステム化の判断基準' },
+    },
+    {
+      question: '要件が固まっていなくても開発の相談はできますか？',
+      answer: 'はい。最初の相談では、今の業務の流れ、困っている作業、例外対応が分かる資料があれば十分です。業務の目的を確認したうえで、既存ツールで対応する範囲と、新しく開発する範囲を切り分けます。',
+      link: { to: '/insights/system-development-before-starting', label: 'システム開発の相談前に整理すること' },
+    },
+  ],
+};
+
 function SeoServicePage({ slug }: { slug:string }) {
   const page = seoServicePages[slug];
   const relatedGuides: Record<string,{to:string;label:string}[]> = {
@@ -718,7 +747,7 @@ function SeoServicePage({ slug }: { slug:string }) {
       { to: '/services/business-system-development', label: 'システム開発・業務システム受託開発' },
     ],
   };
-  return <StructuredDetailPage eyebrow={page.eyebrow} title={page.title} parentPath="/solutions" parentLabel="ソリューション" detail={page.detail} imageKey={page.imageKey} relatedGuides={relatedGuides[slug]} />;
+  return <StructuredDetailPage eyebrow={page.eyebrow} title={page.title} parentPath="/solutions" parentLabel="ソリューション" detail={page.detail} imageKey={page.imageKey} relatedGuides={relatedGuides[slug]} buyerAnswers={serviceBuyerAnswers[slug]} />;
 }
 
 function InsightsPage() {
@@ -766,12 +795,20 @@ function SubContact() {
   return <section className="sub-contact"><div className="shell sub-contact-inner"><div><div className="eyebrow blue">Contact</div><h2>課題がまだ整理されていなくても、<br/>そこから一緒に考えます。</h2></div><Link to="/contact">無料相談 ↗</Link></div></section>;
 }
 
-function StructuredDetailPage({ eyebrow, title, parentPath, parentLabel, detail, imageKey, relatedGuides }: { eyebrow:string; title:string; parentPath:string; parentLabel:string; detail:ServiceDetail; imageKey:string; relatedGuides?: {to:string;label:string}[] }) {
+function StructuredDetailPage({ eyebrow, title, parentPath, parentLabel, detail, imageKey, relatedGuides, buyerAnswers }: { eyebrow:string; title:string; parentPath:string; parentLabel:string; detail:ServiceDetail; imageKey:string; relatedGuides?: {to:string;label:string}[]; buyerAnswers?: BuyerAnswer[] }) {
   return <main className="subpage">
     <section className="subhero detail-hero"><div className="shell"><div className="breadcrumb"><Link to={parentPath}>{parentLabel}</Link><span>/</span><span>{title}</span></div><div className="eyebrow">{eyebrow}</div><h1>{title}</h1><p>{detail.intro}</p></div></section>
     <section className="detail-overview section"><div className="shell detail-visual-grid"><div className="detail-visual-copy"><div className="eyebrow">Why It Matters</div><h2>{(detail.perspectiveTitle ?? '技術の前に、\n目的と使い方を決める。').split('\n').map((line,i)=><span key={line}>{i>0&&<br/>}{line}</span>)}</h2><p className="lead">{detail.context}</p></div><div className="detail-visual-image"><img loading="lazy" decoding="async" src={siteImages[imageKey] ?? siteImages.challenges} alt={`${title}のサンプルイメージ`} /></div></div></section>
     <section className="detail-approach section"><div className="shell"><div className="section-head"><div><div className="eyebrow">What We Do</div><h2>支援内容</h2></div><p>必要な部分だけを切り出すことも、設計から実装まで一貫して進めることも可能です。</p></div><div className="detail-point-grid">{detail.points.map((point,index)=><article key={point}><span>{String(index+1).padStart(2,'0')}</span><h3>{point}</h3></article>)}</div></div></section>
     <section className="deliverables section"><div className="shell"><div className="sub-intro-grid"><div><div className="eyebrow">Deliverables</div><h2>プロジェクトに応じて、<br/>必要な形まで。</h2></div><div className="deliverable-list">{detail.deliverables.map(item=><p key={item}><span>→</span>{item}</p>)}</div></div></div></section>
+    {buyerAnswers && <section className="service-guides service-buyer-answers section"><div className="shell">
+      <h2>ご相談前によくある質問</h2>
+      {buyerAnswers.map(({question,answer,link})=><article key={question}>
+        <h3>{question}</h3>
+        <p>{answer}</p>
+        <Link className="text-link" to={link.to}>{link.label} ↗</Link>
+      </article>)}
+    </div></section>}
     <ProcessSection />
     <RelatedCases slugs={detail.related}/>
     {relatedGuides && <section className="service-guides section"><div className="shell"><div className="eyebrow">Further Reading</div><h2>関連するサービス・実務記事</h2><div className="service-guide-links">{relatedGuides.map(link=><Link key={link.to} to={link.to}>{link.label}<span>↗</span></Link>)}</div></div></section>}

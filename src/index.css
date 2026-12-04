@@ -142,6 +142,7 @@
 
 /* Commercial service pages: minimal editorial links to existing guidance. */
 .service-guides{background:#fff}.service-guides h2{font-size:clamp(30px,3vw,44px);line-height:1.2;color:var(--navy);margin:0 0 30px}.service-guide-links{border-top:1px solid var(--line)}.service-guide-links a{display:flex;justify-content:space-between;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);color:var(--navy);font-weight:650}.service-guide-links a span{color:#176b99}
+.service-buyer-answers article{max-width:760px;border-top:1px solid var(--line);padding:24px 0}.service-buyer-answers h3{margin:0 0 10px;color:var(--navy);font-size:clamp(19px,2vw,25px);line-height:1.45}.service-buyer-answers article p{margin:0 0 12px;line-height:1.8}
 
 /* Case studies: concise paths from project evidence to relevant services. */
 .case-service-paths{background:#fff}.case-service-paths h2{font-size:clamp(30px,3vw,44px);line-height:1.2;color:var(--navy);margin:0 0 30px}
