@@ -288,6 +288,15 @@
     "license": "CC BY-SA"
   },
   {
+    "file": "images/solutions/ai-technology-960.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Chip_on_board.jpg",
+    "description": "960 px responsive derivative of the same ai-technology.jpg photograph",
+    "license": "CC BY-SA",
+    "width": 960,
+    "height": 720,
+    "bytes": 116790
+  },
+  {
     "file": "images/company/company-overview.webp",
     "source": "https://unsplash.com/photos/LdLxQxpU6k8",
     "description": "Modern glass office building; no people. Used for company overview.; same photo re-encoded to WebP at original displayed dimensions."
