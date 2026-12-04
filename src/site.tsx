@@ -751,6 +751,21 @@ const serviceBuyerAnswers: Record<string, BuyerAnswer[]> = {
   ],
 };
 
+const challengeBuyerAnswers: Partial<Record<string, BuyerAnswer[]>> = {
+  'ai-adoption': [
+    {
+      question: '社内資料がバラバラで、同じ質問が何度も来ます',
+      answer: 'いきなりチャットボットを作るより、よく来る質問を一つ選び、答えの根拠になる最新版の資料と閲覧できる担当を確かめます。資料の置き場所や版が問題なら、先にそれを整理するだけで改善できる場合があります。',
+      link: {to:'/insights/internal-manual-search-guide',label:'社内資料が探しづらいときの確認手順'},
+    },
+    {
+      question: '生成AIを試したけれど、本当に仕事が楽になるか分かりません',
+      answer: 'よくある作業を一つ選び、同じ入力を現行手順とAIを使う手順の両方で試します。作業時間だけでなく、回答を確かめる時間、修正回数、誤りの影響も記録します。確認や修正の負担が増えるなら、対象を絞るか見送ります。',
+      link: {to:'/insights/ai-poc-evaluation-scorecard',label:'AIを続けるか見送るか判断する評価例'},
+    },
+  ],
+};
+
 function SeoServicePage({ slug }: { slug:string }) {
   const page = seoServicePages[slug];
   const relatedGuides: Record<string,{to:string;label:string}[]> = {
@@ -843,7 +858,7 @@ function StructuredDetailPage({ eyebrow, title, parentPath, parentLabel, detail,
     <section className="detail-approach section"><div className="shell"><div className="section-head"><div><div className="eyebrow">What We Do</div><h2>支援内容</h2></div><p>必要な部分だけを切り出すことも、設計から実装まで一貫して進めることも可能です。</p></div><div className="detail-point-grid">{detail.points.map((point,index)=><article key={point}><span>{String(index+1).padStart(2,'0')}</span><h3>{point}</h3></article>)}</div></div></section>
     <section className="deliverables section"><div className="shell"><div className="sub-intro-grid"><div><div className="eyebrow">Deliverables</div><h2>プロジェクトに応じて、<br/>必要な形まで。</h2></div><div className="deliverable-list">{detail.deliverables.map(item=><p key={item}><span>→</span>{item}</p>)}</div></div></div></section>
     {buyerAnswers && <section className="service-guides service-buyer-answers section"><div className="shell">
-      <h2>ご相談前によくある質問</h2>
+      <h2>{parentPath === '/challenges' ? '困っている状況から考える' : 'ご相談前によくある質問'}</h2>
       {buyerAnswers.map(({question,answer,link})=><article key={question}>
         <h3>{question}</h3>
         <p>{answer}</p>
@@ -1013,7 +1028,7 @@ export function App() {
     <Route path="/solutions" element={<SolutionsPage />} />
     {solutionItems.map((item)=><Route key={item.slug} path={`/solutions/${item.slug}`} element={<StructuredDetailPage eyebrow="Solution" title={item.title} parentPath="/solutions" parentLabel="ソリューション" detail={solutionDetails[item.slug]} imageKey={item.slug} relatedGuides={solutionGuideLinks[item.slug]} />} />)}
     <Route path="/challenges" element={<ChallengesPage />} />
-    {challengeItems.map((item)=><Route key={item.slug} path={`/challenges/${item.slug}`} element={<StructuredDetailPage eyebrow="Challenge" title={item.title} parentPath="/challenges" parentLabel="課題から探す" detail={challengeDetails[item.slug]} imageKey={item.slug} />} />)}
+    {challengeItems.map((item)=><Route key={item.slug} path={`/challenges/${item.slug}`} element={<StructuredDetailPage eyebrow="Challenge" title={item.title} parentPath="/challenges" parentLabel="課題から探す" detail={challengeDetails[item.slug]} imageKey={item.slug} buyerAnswers={challengeBuyerAnswers[item.slug]} />} />)}
     <Route path="/approach" element={<ApproachPage />} />
     <Route path="/cases" element={<CasesPage />} />
     {caseItems.map((item)=><Route key={item.slug} path={`/cases/${item.slug}`} element={<CaseDetailPage item={item} />} />)}
