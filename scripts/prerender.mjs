@@ -14,10 +14,33 @@ const stylesheetPath = stylesheetLink.match(/href="([^"]+)"/)?.[1];
 if (!stylesheetPath) throw new Error('Unable to locate Vite stylesheet path');
 const homeCss = await fs.readFile(path.join(dist, stylesheetPath.slice(1)), 'utf8');
 const baseUrl = 'https://specdest.com';
+const routeByPath = new Map(siteRoutes.map((route) => [route.path, route]));
+const sectionLabels = new Map([
+  ['/insights', 'お役立ち記事'],
+  ['/cases', '導入事例'],
+  ['/solutions', 'ソリューション'],
+  ['/challenges', '課題から探す'],
+  ['/company', '会社情報'],
+]);
+
+function breadcrumbsFor(route) {
+  const segments = route.path.split('/').filter(Boolean);
+  if (!segments.length) return [];
+  // Service pages visibly link back to Solutions. There is no /services index.
+  const ancestors = segments[0] === 'services'
+    ? ['/solutions']
+    : segments.slice(0, -1).map((_, index) => '/' + segments.slice(0, index + 1).join('/'));
+  return ['/', ...ancestors.filter((path) => routeByPath.has(path)), route.path].map((path, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: path === '/' ? 'Specdest' : sectionLabels.get(path) ?? routeByPath.get(path).title.split('|')[0].trim(),
+    item: baseUrl + path,
+  }));
+}
 
 function jsonLdFor(route) {
   const url = `${baseUrl}${route.path === '/' ? '/' : route.path}`;
-  const breadcrumbParts = route.path === '/' ? [] : route.path.split('/').filter(Boolean);
+  const breadcrumbs = breadcrumbsFor(route);
   const graph = [
     {
       '@type': 'Organization',
@@ -37,17 +60,11 @@ function jsonLdFor(route) {
     },
   ];
 
-  if (breadcrumbParts.length) {
+  if (breadcrumbs.length) {
     graph.push({
       '@type': 'BreadcrumbList',
-      '@id': `${url}#breadcrumb`,
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Specdest', item: `${baseUrl}/` },
-        ...breadcrumbParts.map((part, index) => {
-          const path = `/${breadcrumbParts.slice(0, index + 1).join('/')}`;
-          return { '@type': 'ListItem', position: index + 2, name: route.title.split('|')[0].trim(), item: `${baseUrl}${path}` };
-        }),
-      ],
+      '@id': url + '#breadcrumb',
+      itemListElement: breadcrumbs,
     });
   }
 
