@@ -149,3 +149,6 @@
 
 /* Set confidentiality expectations without presenting anonymous cases as named endorsements. */
 .cases-hero .case-privacy-note{font-size:13px;line-height:1.7;opacity:.75;margin-top:16px}
+
+.related-grid.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:640px){.related-grid.resource-grid{grid-template-columns:1fr}}

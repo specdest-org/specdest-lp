@@ -1,6 +1,7 @@
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useEffect, useMemo, useState } from 'react';
 import { trackEvent, trackPageView } from './analytics';
+import { resourceArticles } from './content/resourceArticles';
 
 export const solutionItems = [
   { slug: 'ai-technology', title: 'AI・テクノロジー活用支援' },
@@ -64,6 +65,7 @@ export const companyItems = [
 ];
 
 export const insightItems = [
+  ...resourceArticles.map(({slug,title,category})=>({slug,title,category})),
   { slug: 'how-to-choose-system-development-company', title: 'システム開発会社の選び方', category: '発注準備' },
   { slug: 'system-development-before-starting', title: 'システム開発を始める前に考えること', category: '発注準備' },
   { slug: 'business-system-failure-reasons', title: '業務システム開発で失敗する理由', category: '業務システム' },
@@ -120,7 +122,7 @@ const baseRoutes = [
   { path: '/solutions', title: 'ソリューション | Specdest', description: 'Specdestのソリューション一覧です。AI活用、業務改善・自動化、業務システム開発、Webシステム開発、MVP開発、PoC・R&D、既存システム改善を、課題整理から実装・継続改善まで支援します。' },
   { path: '/challenges', title: '課題から探す | Specdest', description: 'AIを業務に活用したい、手作業を減らしたい、新規サービスを立ち上げたい、既存システムを改善したいなど、日本企業の課題から必要な技術、開発方法、進め方を整理します。' },
   { path: '/cases', title: '導入事例 | Specdest', description: 'AI開発、業務プラットフォーム、Webシステム、アプリ、EC、R&Dなど、Specdestが支援した開発・技術支援事例を紹介します。課題、取り組み、開発内容を整理しています。' },
-  { path: '/insights', title: 'システム開発・AI活用の実務記事 | Specdest', description: 'システム開発会社の選び方、開発前の整理、業務システム、Excel管理のシステム化、生成AI導入について、日本企業が発注前に確認したい実務ポイントを整理した記事一覧です。' },
+  { path: '/insights', title: '企業のAI導入・業務自動化の実務ガイド | Specdest', description: '企業向けの生成AI導入FAQ、業務自動化FAQ、導入フロー、LINE連携の設計ノート。システム開発やExcel業務改善の記事とあわせて、導入前の判断材料を探せます。' },
   { path: '/approach', title: 'ご支援の進め方 | Specdest', description: '課題整理、技術選定、PoC・技術検証、設計・開発、運用・継続改善まで、Specdestのプロジェクトの進め方をご紹介します。要件が固まる前の相談から支援できます。' },
   { path: '/company', title: '会社情報 | Specdest', description: 'Specdest株式会社は、事業課題の整理、技術選定、AI活用、業務改善、システム開発、継続改善まで支援する日本のテクノロジーパートナーです。会社概要と考え方をご紹介します。' },
   { path: '/contact', title: '無料相談・お問い合わせ | Specdest', description: '業務システム開発、AI業務自動化、Webシステム開発、MVP開発、PoC・R&D、既存システム改善についてSpecdestへ無料相談できます。要件が固まっていない段階でもご相談ください。' },
@@ -172,6 +174,7 @@ const companySeoDescriptions: Record<string,string> = {
 
 // GSC-informed snippets for existing articles with meaningful search impressions.
 const insightSeoDescriptions: Record<string,string> = {
+  ...Object.fromEntries(resourceArticles.map(({slug,summary})=>[slug,summary])),
   'how-to-choose-system-development-company': 'システム開発会社の選び方を企業の発注担当者向けに解説。要件が未確定でも相談できるか、SaaSとの比較、見積もりの前提、開発後の保守・改善体制など、依頼前に確認すべきポイントを整理します。',
   'excel-to-business-system': 'Excel業務をシステム化するタイミングとは。複数人での更新、集計・転記、権限管理、データの一元化など、Excelを残す範囲と業務システムに移す範囲を考える判断基準を紹介します。',
   'generative-ai-business-introduction': '企業の生成AI導入を、対象業務の選定からPoC、精度評価、データ管理、既存システム連携まで解説。ツール導入だけで終わらず、実際の業務で活用するための進め方を整理します。',
@@ -517,12 +520,14 @@ const caseDetails: Record<string,CaseDetail> = {
 type InsightDetail = {
   summary: string;
   target: string;
+  updatedAt?: string;
   lead?: string;
   sections: { heading: string; body: string; points?: string[] }[];
   cta: string;
 };
 
 const insightDetails: Record<string, InsightDetail> = {
+  ...Object.fromEntries(resourceArticles.map(article=>[article.slug,article])),
   'how-to-choose-system-development-company': {
     summary: 'システム開発会社を選ぶ時は、技術スタックよりも、課題整理・見積もりの透明性・運用後の改善責任を確認することが重要です。',
     target: 'システム開発会社を比較している企業担当者',
@@ -743,6 +748,9 @@ function SeoServicePage({ slug }: { slug:string }) {
     ],
     'ai-automation-development': [
       { to: '/insights/generative-ai-business-introduction', label: '生成AIを業務に導入する方法' },
+      { to: '/insights/ai-implementation-faq', label: '企業の生成AI導入FAQ' },
+      { to: '/insights/business-automation-faq', label: '業務自動化FAQ' },
+      { to: '/insights/ai-automation-implementation-flow', label: 'AI・業務自動化の導入フロー' },
       { to: '/insights/ai-poc-before-development', label: 'AI PoCを本開発につなげる進め方' },
       { to: '/services/business-system-development', label: 'システム開発・業務システム受託開発' },
     ],
@@ -753,14 +761,19 @@ function SeoServicePage({ slug }: { slug:string }) {
 function InsightsPage() {
   const categories = Array.from(new Set(insightItems.map((item) => item.category)));
   return <main className="subpage insights-page">
-    <section className="subhero menu-hero"><div className="shell"><div className="eyebrow">お役立ち記事</div><h1>発注前に、<br/>判断材料を整理する。</h1><p>システム開発、AI活用、業務改善について、発注前の整理・進め方・失敗回避の観点から整理します。</p></div></section>
-    <section className="insight-index section"><div className="shell"><div className="section-head"><div><div className="eyebrow">お役立ち記事</div><h2>実務記事</h2></div><p>検索流入と相談前の理解を増やすための、Specdest公式記事です。</p></div><div className="insight-category-nav">{categories.map((category)=><a key={category} href={`#${category}`}>{category}</a>)}</div>{categories.map((category)=><div className="insight-category-block" id={category} key={category}><h3>{category}</h3><div className="insight-list">{insightItems.filter((item)=>item.category===category).map((item,index)=><Link className="insight-row" key={item.slug} to={`/insights/${item.slug}`}><span>{String(index+1).padStart(2,'0')}</span><div><small>{item.category}</small><h3>{item.title}</h3><p>{insightDetails[item.slug].summary}</p></div><b>↗</b></Link>)}</div></div>)}</div></section>
+    <section className="subhero menu-hero"><div className="shell"><div className="eyebrow">実務ガイド・導入事例</div><h1>AI・業務自動化の実務ガイド</h1><p>生成AIの導入、手作業の自動化、業務システム開発。よくある質問から、進め方と実際の取り組みまで探せます。</p></div></section>
+    <section className="related-cases section"><div className="shell">
+      <div className="section-head"><div><div className="eyebrow">Start Here</div><h2>AI・業務自動化を検討する方へ</h2></div><Link className="text-link" to="/cases">公開されている導入事例 ↗</Link></div>
+      <div className="related-grid resource-grid">{resourceArticles.map(({slug,title,kind,summary})=><Link key={slug} to={'/insights/'+slug}><span>{kind}</span><h3>{title}</h3><p>{summary}</p><b>↗</b></Link>)}</div>
+    </div></section>
+    <section className="insight-index section"><div className="shell"><div className="section-head"><div><div className="eyebrow">お役立ち記事</div><h2>実務記事</h2></div><p>発注前の検討から導入・運用まで、今の課題に合った記事をお選びください。</p></div><div className="insight-category-nav">{categories.map((category)=><a key={category} href={`#${category}`}>{category}</a>)}</div>{categories.map((category)=><div className="insight-category-block" id={category} key={category}><h3>{category}</h3><div className="insight-list">{insightItems.filter((item)=>item.category===category).map((item,index)=><Link className="insight-row" key={item.slug} to={`/insights/${item.slug}`}><span>{String(index+1).padStart(2,'0')}</span><div><small>{item.category}</small><h3>{item.title}</h3><p>{insightDetails[item.slug].summary}</p></div><b>↗</b></Link>)}</div></div>)}</div></section>
     <SubContact />
   </main>;
 }
 
 // Point high-intent readers to the matching service rather than generic index pages.
 const insightServiceLinks: Record<string,{to:string;label:string}[]> = {
+  ...Object.fromEntries(resourceArticles.map(({slug,links})=>[slug,links])),
   'how-to-choose-system-development-company': [{ to:'/services/business-system-development', label:'業務システム開発・受託開発' },{ to:'/cases/medical-shift-management', label:'業務システムの開発事例' }],
   'system-development-before-starting': [{ to:'/services/business-system-development', label:'業務システム開発・受託開発' }],
   'business-system-failure-reasons': [{ to:'/services/business-system-development', label:'業務システム開発・受託開発' }],
@@ -776,7 +789,7 @@ const insightServiceLinks: Record<string,{to:string;label:string}[]> = {
 function InsightDetailPage({ item }: { item:{slug:string;title:string} }) {
   const detail = insightDetails[item.slug];
   return <main className="subpage insight-detail-page">
-    <section className="subhero detail-hero"><div className="shell"><div className="breadcrumb"><Link to="/insights">お役立ち記事</Link><span>/</span><span>{item.title}</span></div><div className="eyebrow">実務ガイド</div><h1>{item.title}</h1><p>{detail.summary}</p><div className="case-facts"><span>{detail.target}</span><span>更新日 2026.08.21</span></div></div></section>
+    <section className="subhero detail-hero"><div className="shell"><div className="breadcrumb"><Link to="/insights">お役立ち記事</Link><span>/</span><span>{item.title}</span></div><div className="eyebrow">実務ガイド</div><h1>{item.title}</h1><p>{detail.summary}</p><div className="case-facts"><span>{detail.target}</span><span>更新日 <time dateTime={detail.updatedAt ?? '2026-08-21'}>{(detail.updatedAt ?? '2026-08-21').replace(/-/g,'.')}</time></span></div></div></section>
     <section className="article-body section"><div className="shell article-layout"><aside><div className="eyebrow">Contents</div><nav className="article-toc" aria-label="この記事の目次">{detail.sections.map((section,index)=><a key={section.heading} href={`#section-${index+1}`}><span>{String(index+1).padStart(2,'0')}</span>{section.heading}</a>)}</nav><p>この記事は一般的な判断材料です。実際の進め方は、要件・業務内容・運用条件によって変わります。</p></aside><article>{detail.lead&&<p className="article-lead">{detail.lead}</p>}{detail.sections.map((section,index)=><section id={`section-${index+1}`} key={section.heading}><span>{String(index+1).padStart(2,'0')}</span><h2>{section.heading}</h2><p>{section.body}</p>{section.points && <ul>{section.points.map(point=><li key={point}>{point}</li>)}</ul>}</section>)}<div className="article-related"><strong>関連するページ</strong><div>{insightServiceLinks[item.slug]?.map(link=><Link key={link.to} to={link.to}>{link.label} ↗</Link>)}<Link to="/approach">ご支援の進め方 ↗</Link><Link to="/cases">導入事例 ↗</Link></div></div><div className="article-cta"><h2>要件が固まっていなくても相談できます。</h2><p>現状の業務・課題を伺い、システム化すべき部分、SaaSで足りる部分、AIや自動化が使える部分を整理します。</p><Link to="/contact">{detail.cta} ↗</Link></div></article></div></section>
   </main>;
 }
