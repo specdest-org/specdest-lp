@@ -5,8 +5,8 @@
     "ignore": ["firebase.demo.json", "firebase.json", "**/.*", "**/node_modules/**"],
     "cleanUrls": true,
     "trailingSlash": false,
-    "rewrites": [
-      { "source": "**", "destination": "/index.html" }
+    "redirects": [
+      { "source": "/company/about", "destination": "/company", "type": 301 }
     ]
   }
 }

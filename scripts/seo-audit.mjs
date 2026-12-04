@@ -63,3 +63,7 @@ console.log(`sitemap_urls ${(sitemap.match(/<url>/g) ?? []).length}`);
 console.log(`sitemap_uses_www ${sitemap.includes('www.specdest.com')}`);
 console.log(`robots_uses_www ${robots.includes('www.specdest.com')}`);
 console.log(`canonical_uses_www ${reports.some((report) => report.canonical.includes('www.specdest.com'))}`);
+
+if (issueReports.length || sitemap.includes('www.specdest.com') || robots.includes('www.specdest.com')) {
+  process.exitCode = 1;
+}

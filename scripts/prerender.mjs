@@ -100,6 +100,5 @@ for (const route of siteRoutes) {
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${siteRoutes.map((route) => `  <url><loc>${baseUrl}${route.path}</loc></url>`).join('\n')}\n</urlset>\n`;
 await fs.writeFile(path.join(dist, 'sitemap.xml'), sitemap);
 await fs.writeFile(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${baseUrl}/sitemap.xml\n`);
-await fs.writeFile(path.join(dist, '404.html'), htmlFor(siteRoutes[0]));
 await fs.rm(path.join(root, 'dist-server'), { recursive: true, force: true });
 console.log(`Prerendered ${siteRoutes.length} routes with sitemap and robots.txt`);

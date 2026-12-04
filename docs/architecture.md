@@ -9,11 +9,11 @@ Build pipeline:
 1. Vite builds the browser bundle.
 2. Vite builds a server-side render bundle.
 3. `scripts/prerender.mjs` renders every public route to static HTML.
-4. The build generates `sitemap.xml`, `robots.txt`, and `404.html`.
+4. The build generates `sitemap.xml` and `robots.txt`; Vite copies the custom `public/404.html` to the static output.
 5. Firebase Hosting serves the generated `dist/` directory.
 
 ## Hosting
-Production hosting target: Firebase Hosting.
+Production hosting target: Firebase Hosting. Public routes are prerendered; do not add a catch-all rewrite to the homepage. Missing URLs must return HTTP 404 with the custom error page. Known aliases such as `/about` and `/company/about` redirect to `/company` and are excluded from the sitemap. After a local build, run `pnpm dlx firebase-tools emulators:exec --only hosting --project demo-specdest "node scripts/hosting-smoke.mjs"` to verify real HTTP responses without deploying.
 
 GitHub remains the source repository. CI/CD is intentionally not configured at this stage. GitHub Pages is no longer the intended production host.
 

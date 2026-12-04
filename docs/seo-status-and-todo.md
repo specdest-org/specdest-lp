@@ -50,3 +50,9 @@ Last reviewed: 2026-11-07. **This is the single source of truth for current SEO 
 5. Update this file plus affected supporting docs; commit related changes. Deploy only when public website code/content changed.
 
 **Detailed supporting documents:** `commercial-seo-keyword-map.md` (GSC and keyword map), `seo-authority-and-case-proof.md` (case evidence and outreach constraints), `seo-anonymous-cases-and-listings.md` (platform checks and ready-to-use company-only copy), `website-decisions.md` (approved corporate positioning, privacy and publishing rules).
+
+## 2026-12-04 organic search sprint
+
+- Live baseline: an unknown article path and a missing JavaScript URL both returned HTTP 200 with HTML; the fallback rewrite hid real 404s. The sitemap contained 54 URLs; the unsitemapped `/company/about` alias also returned HTTP 200.
+- Local candidate: remove the catch-all rewrite, return a dedicated Japanese 404 page, and consolidate `/about` and `/company/about` into the canonical `/company` URL. This is not a live fix until deployed and verified. Firebase response precedence: https://firebase.google.com/docs/hosting/full-config#hosting_priority_order.
+- After an approved release, check the status of valid pages, both aliases, a random missing article, and a missing asset on the public hostname. Next on-site check: verify internal HTML links and canonical targets across the sitemap.
