@@ -1,6 +1,0 @@
-supplier_code,order_no,line_no,product_code,quantity,requested_date,source_ref,expected_status,review_reason
-DEMO-01,PO-0042,01,SKU-010,12,2026-12-15,DEMO-ATTACH-001,export,
-DEMO-01,PO-0042,01,SKU-010,12,2026-12-15,DEMO-ATTACH-002,skip_duplicate,same_finalized_item
-DEMO-01,PO-0042,01,SKU-010,15,2026-12-15,DEMO-ATTACH-003,review,quantity_changed
-DEMO-01,PO-0043,01,SKU-011,4,,DEMO-ATTACH-004,review,missing_requested_date
-DEMO-01,PO-0044,01,SKU-UNKNOWN,2,2026-12-16,DEMO-ATTACH-005,review,unknown_product
