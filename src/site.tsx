@@ -84,7 +84,7 @@ const siteImages: Record<string,string> = {
   cases:'/images/cases/overview.webp',
   company:'/images/company/company-overview.jpg',
   contact:'/images/contact/contact-office.webp',
-  'ai-technology':'/images/solutions/ai-technology.jpg',
+  'ai-technology':'/images/solutions/ai-technology.webp',
   automation:'/images/solutions/automation.webp',
   'product-development':'/images/solutions/product-development.webp',
   'business-systems':'/images/solutions/business-systems.webp',
