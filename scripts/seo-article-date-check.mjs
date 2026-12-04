@@ -13,6 +13,13 @@ for (const path of paths) {
     .map(([, raw]) => JSON.parse(raw)).flatMap((node) => node['@graph'] ?? [node]);
   const articles = nodes.filter((node) => node['@type'] === 'Article');
   assert.equal(articles.length, 1, path);
+  const [article] = articles;
+  const companies = nodes.filter((node) => node['@type'] === 'Organization');
+  assert.equal(companies.length, 1, path + ' organization count');
+  assert.equal(article.publisher?.['@id'], companies[0]['@id'], path + ' publisher reference');
+  assert.equal(companies[0].name, 'Specdest株式会社', path + ' publisher name');
+  assert.equal(article.inLanguage, html.match(/<html lang="([^"]+)"/)?.[1], path + ' article language');
+  assert.match(html, /発行：<a[^>]*href="\/company\/profile"[^>]*>Specdest株式会社<\/a>/, path + ' visible publisher');
   const time = html.match(/<time datetime="(\d{4}-\d{2}-\d{2})">/i)?.[1];
   if (time) {
     dated++;
@@ -25,4 +32,5 @@ for (const path of paths) {
   assert.equal(articles[0].datePublished, undefined, path);
 }
 assert.ok(dated > 0 && undated > 0, 'non-vacuous date coverage');
+console.log('Verified Article publisher and language on ' + paths.length + ' guides.');
 console.log('Verified Article update dates: ' + dated + ' matched, ' + undated + ' correctly omitted.');

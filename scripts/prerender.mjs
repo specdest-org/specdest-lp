@@ -75,6 +75,7 @@ function jsonLdFor(route) {
       headline: route.title.split('|')[0].trim(),
       description: route.description,
       mainEntityOfPage: url,
+      inLanguage: 'ja',
       ...(route.updatedAt ? { dateModified: route.updatedAt } : {}),
       author: { '@id': `${baseUrl}/#organization` },
       publisher: { '@id': `${baseUrl}/#organization` },
