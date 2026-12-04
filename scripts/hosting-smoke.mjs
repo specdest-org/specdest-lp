@@ -14,6 +14,7 @@ assert.ok(routes.includes('/') && routes.includes('/contact'), 'sitemap public r
 for (const route of routes) {
   const response = await request(route);
   assert.equal(response.status, 200, route);
+  assert.doesNotMatch(response.headers.get('x-robots-tag') ?? '', /(?:^|[\s,:])(?:noindex|none)(?:$|[\s,])/i, route);
   await response.body?.cancel();
 }
 

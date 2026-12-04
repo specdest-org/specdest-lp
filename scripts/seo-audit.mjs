@@ -44,6 +44,15 @@ function auditHtml(route, html) {
   if (h1s.length !== 1) issues.push(`H1 count ${h1s.length}`);
   if (canonical !== origin + route) issues.push(`bad canonical ${canonical}`);
   if (canonical.includes('www.specdest.com')) issues.push('canonical uses www');
+  for (const [tag] of html.matchAll(/<meta\b[^>]*>/gi)) {
+    const attributes = new Map([...tag.matchAll(/\s([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)]
+      .map(([, key, double, single, bare]) => [key.toLowerCase(), double ?? single ?? bare]));
+    const name = attributes.get('name')?.trim().toLowerCase();
+    const directives = (attributes.get('content') ?? '').toLowerCase().split(/[\s,]+/);
+    if (['robots', 'googlebot'].includes(name) && directives.some((value) => ['noindex', 'none'].includes(value))) {
+      issues.push('noindex directive on sitemap page (' + name + ')');
+    }
+  }
   if (missingAlt.length) issues.push(`images missing alt ${missingAlt.length}`);
 
   const links = [...html.matchAll(/<a\b[^>]*\shref="([^"]+)"/gi)].map(([, href]) => href);
@@ -62,6 +71,10 @@ const expectedUrls = new Set(reports.map(({ route }) => origin + route));
 const sitemapEntries = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
 const sitemapUrls = new Set(sitemapEntries);
 const siteIssues = [];
+const robotsIssues = [];
+const robotsLines = robots.split(/\r?\n/).map((line) => line.split('#')[0].trim());
+const robotsSitemaps = robotsLines.flatMap((line) => line.match(/^sitemap:\s*(\S+)$/i)?.slice(1) ?? []);
+if (!robotsSitemaps.includes(origin + '/sitemap.xml')) robotsIssues.push('missing canonical sitemap declaration');
 if (sitemapUrls.size !== sitemapEntries.length) siteIssues.push('duplicate sitemap URLs');
 for (const url of expectedUrls) if (!sitemapUrls.has(url)) siteIssues.push('missing sitemap URL ' + url);
 for (const url of sitemapUrls) if (!expectedUrls.has(url)) siteIssues.push('unexpected sitemap URL ' + url);
@@ -101,11 +114,12 @@ for (const report of issueReports) {
 }
 
 for (const issue of siteIssues) console.log('ISSUE sitemap | ' + issue);
+for (const issue of robotsIssues) console.log('ISSUE robots | ' + issue);
 console.log(`sitemap_urls ${(sitemap.match(/<url>/g) ?? []).length}`);
 console.log(`sitemap_uses_www ${sitemap.includes('www.specdest.com')}`);
 console.log(`robots_uses_www ${robots.includes('www.specdest.com')}`);
 console.log(`canonical_uses_www ${reports.some((report) => report.canonical.includes('www.specdest.com'))}`);
 
-if (issueReports.length || siteIssues.length || sitemap.includes('www.specdest.com') || robots.includes('www.specdest.com')) {
+if (issueReports.length || siteIssues.length || robotsIssues.length || sitemap.includes('www.specdest.com') || robots.includes('www.specdest.com')) {
   process.exitCode = 1;
 }

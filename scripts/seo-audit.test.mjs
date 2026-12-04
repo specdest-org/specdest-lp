@@ -12,16 +12,16 @@ const page = (canonical, links) => '<title>Test page</title>' +
   '<meta name="description" content="' + 'Japanese buyer description. '.repeat(3) + '" />' +
   '<link rel="canonical" href="' + canonical + '" />' + '<h1>Test page</h1>' + links;
 
-async function audit(t, { homeLinks, guideCanonical = origin + '/guide', sitemapEntries = ['/', '/guide'] }) {
+async function audit(t, { homeLinks, guideCanonical = origin + '/guide', sitemapEntries = ['/', '/guide'], guideMeta = '', robots = 'User-agent: *\nAllow: /\nSitemap: ' + origin + '/sitemap.xml\n' }) {
   const root = await mkdtemp(path.join(os.tmpdir(), 'specdest-seo-audit-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const dist = path.join(root, 'dist');
   await mkdir(path.join(dist, 'guide'), { recursive: true });
   await Promise.all([
     writeFile(path.join(dist, 'index.html'), page(origin + '/', homeLinks)),
-    writeFile(path.join(dist, 'guide', 'index.html'), page(guideCanonical, '<a href="/">Home</a>')),
+    writeFile(path.join(dist, 'guide', 'index.html'), guideMeta + page(guideCanonical, '<a href="/">Home</a>')),
     writeFile(path.join(dist, 'sitemap.xml'), '<urlset>' + sitemapEntries.map((p) => '<url><loc>' + origin + p + '</loc></url>').join('') + '</urlset>'),
-    writeFile(path.join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\n'),
+    writeFile(path.join(dist, 'robots.txt'), robots),
   ]);
   return spawnSync(process.execPath, [script], { cwd: root, encoding: 'utf8' });
 }
@@ -41,4 +41,23 @@ test('reports a missing link, an orphan, a bad canonical, and a sitemap mismatch
   for (const error of ['invalid or redirected internal link /gone', 'no inbound internal links', 'bad canonical', 'duplicate sitemap URLs', 'missing sitemap URL', 'unexpected sitemap URL', 'noncanonical internal link']) {
     assert.ok(run.stdout.includes(error), run.stdout);
   }
+});
+
+test('blocks noindex on public routes and a missing canonical sitemap declaration', async (t) => {
+  const run = await audit(t, {
+    homeLinks: '<a href="/guide">Guide</a>',
+    guideMeta: "<meta content='FOLLOW, NoIndex' NAME='Googlebot'>",
+    robots: 'User-agent: *\nAllow: /\n# Sitemap: https://specdest.com/sitemap.xml\n',
+  });
+  assert.equal(run.status, 1, run.stdout + run.stderr);
+  assert.match(run.stdout, /noindex directive on sitemap page \(googlebot\)/);
+  assert.match(run.stdout, /missing canonical sitemap declaration/);
+});
+
+test('allows snippet restrictions that do not prohibit indexing', async (t) => {
+  const run = await audit(t, {
+    homeLinks: '<a href="/guide">Guide</a>',
+    guideMeta: '<meta name="robots" content="index, nosnippet" />',
+  });
+  assert.equal(run.status, 0, run.stdout + run.stderr);
 });
