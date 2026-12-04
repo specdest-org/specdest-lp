@@ -264,6 +264,12 @@
     "bytes": 83536
   },
   {
+    "file": "images/solutions/overview.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Front_of_server_racks_at_NERSC.jpg",
+    "description": "Front of server racks at NERSC; digital infrastructure; no people; same photo re-encoded to WebP at original displayed dimensions.",
+    "license": "CC0"
+  },
+  {
     "file": "images/solutions/overview.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Front_of_server_racks_at_NERSC.jpg",
     "description": "Front of server racks at NERSC; digital infrastructure; no people",
@@ -280,6 +286,11 @@
     "source": "https://commons.wikimedia.org/wiki/File:Chip_on_board.jpg",
     "description": "WebP re-encoding of the same licensed ai-technology.jpg image, at original displayed dimensions",
     "license": "CC BY-SA"
+  },
+  {
+    "file": "images/company/company-overview.webp",
+    "source": "https://unsplash.com/photos/LdLxQxpU6k8",
+    "description": "Modern glass office building; no people. Used for company overview.; same photo re-encoded to WebP at original displayed dimensions."
   },
   {
     "file": "images/company/company-overview.jpg",

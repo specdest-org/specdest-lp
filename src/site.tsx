@@ -79,10 +79,10 @@ export const insightItems = [
 ];
 
 const siteImages: Record<string,string> = {
-  solutions:'/images/solutions/overview.jpg',
+  solutions:'/images/solutions/overview.webp',
   challenges:'/images/challenges/overview.webp',
   cases:'/images/cases/overview.webp',
-  company:'/images/company/company-overview.jpg',
+  company:'/images/company/company-overview.webp',
   contact:'/images/contact/contact-office.webp',
   'ai-technology':'/images/solutions/ai-technology.webp',
   automation:'/images/solutions/automation.webp',
