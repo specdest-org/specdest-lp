@@ -1,5 +1,5 @@
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { trackEvent, trackPageView } from './analytics';
 import { resourceArticles } from './content/resourceArticles';
 
@@ -308,15 +308,19 @@ function Header() {
   </header>;
 }
 function Reveal({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const elements = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (entry.isIntersecting) entry.target.classList.add('visible');
-    }), { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-    elements.forEach((element) => observer.observe(element));
+    const element = ref.current;
+    if (!element || typeof IntersectionObserver !== 'function') return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      element.classList.add('visible');
+      observer.disconnect();
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    observer.observe(element);
     return () => observer.disconnect();
   }, []);
-  return <div className={`reveal ${className}`}>{children}</div>;
+  return <div ref={ref} className={`reveal ${className}`}>{children}</div>;
 }
 
 function Footer() {
