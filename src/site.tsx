@@ -491,6 +491,17 @@ const solutionDetails: Record<string,ServiceDetail> = {
   'system-improvement':{perspectiveTitle:'作り直す前に、\n残すものと変えるものを見極める。',intro:'既存システムを前提に、使いづらさや運用負荷を減らすための改善を行います。',context:'全面刷新だけが選択肢ではありません。既存資産を活かしながら、優先度の高い課題から段階的に改善することで、事業への影響を抑えながらシステムを良くしていきます。',points:['現状課題と優先順位の整理','機能改善・連携・再設計','段階的な移行と継続改善'],deliverables:['現状分析・改善計画','既存機能の改修・再設計','段階的な移行・運用改善'],related:['content-optimization','workflow-platform']},
 };
 
+const solutionGuideLinks: Partial<Record<string, {to:string;label:string}[]>> = {
+  'ai-technology': [
+    {to:'/insights/internal-manual-search-guide',label:'社内文書の検索でAIを導入する前の確認項目'},
+    {to:'/insights/ai-poc-evaluation-scorecard',label:'AI PoCの評価表と中止条件'},
+  ],
+  automation: [
+    {to:'/insights/email-pdf-to-excel-automation',label:'メール・PDFからExcelへの転記を自動化する方法'},
+    {to:'/insights/saas-vs-custom-automation',label:'業務自動化でSaaSと個別開発を比較する'},
+  ],
+};
+
 const challengeDetails: Record<string,ServiceDetail> = {
   'ai-adoption':{intro:'AIを使う場所ではなく、AIで何を変えるかから整理します。',context:'AI導入で難しいのは、モデル選定よりも業務との接続です。対象業務、期待する変化、精度や運用上の制約を整理し、既存サービスで足りるのか、PoCが必要か、独自機能まで作るのかを判断します。',points:['AIを使う候補業務を見つける','期待効果と運用条件を定義する','小さく検証し、業務・サービスに組み込む'],deliverables:['AI活用候補と優先順位','PoC・評価設計','実運用に組み込むAI機能'],related:['dog-face-recognition-ai','ai-chatbot']},
   'reduce-manual-work':{intro:'作業をそのまま自動化する前に、なくせる工程と残すべき判断を分けます。',context:'手作業が増える原因は、単一の作業ではなく、Excel・メール・複数システム間の分断にあることが多いです。現行フローを分解し、入力、転記、確認、通知、承認のどこを変えるべきかを整理します。',points:['実際の業務フローを可視化する','人の判断とルール処理を切り分ける','連携・自動処理・管理画面を設計する'],deliverables:['業務フローとボトルネック整理','自動化・連携設計','必要なワークフロー機能'],related:['workflow-platform','content-optimization']},
@@ -752,6 +763,8 @@ function SeoServicePage({ slug }: { slug:string }) {
       { to: '/insights/business-automation-faq', label: '業務自動化FAQ' },
       { to: '/insights/ai-automation-implementation-flow', label: 'AI・業務自動化の導入フロー' },
       { to: '/insights/ai-poc-before-development', label: 'AI PoCを本開発につなげる進め方' },
+      { to: '/insights/ai-poc-evaluation-scorecard', label: 'AI PoCの評価表と中止条件' },
+      { to: '/insights/ai-implementation-quote-comparison', label: '生成AI導入の見積もりを比較する方法' },
       { to: '/services/business-system-development', label: 'システム開発・業務システム受託開発' },
     ],
   };
@@ -845,8 +858,14 @@ const caseServicePaths: Record<string, {path:string;label:string}[]> = {
   'medical-shift-management': [{path:'/services/business-system-development',label:'医療・シフト管理システム開発'}],
 };
 
+const caseGuideLinks: Partial<Record<string, {to:string;label:string}[]>> = {
+  'ai-chatbot': [{to:'/insights/ai-chatbot-product-integration-notes',label:'既存Webサービスに生成AIを組み込むときの確認項目'}],
+  'line-chat-automation': [{to:'/insights/line-intake-automation-design',label:'LINE受付を業務システムにつなぐ設計ノート'}],
+};
+
 function CaseDetailPage({ item }: { item:{slug:string;title:string} }) {
   const detail=caseDetails[item.slug];
+  const guides=caseGuideLinks[item.slug];
   return <main className="subpage case-detail">
     <section className="subhero detail-hero"><div className="shell"><div className="breadcrumb"><Link to="/cases">導入事例</Link><span>/</span><span>{item.title}</span></div><div className="eyebrow">Case Study</div><h1>{item.title}</h1><p>{detail.intro}</p><div className="case-facts">{detail.facts.map(fact=><span key={fact}>{fact}</span>)}</div></div></section>
     <section className="case-summary"><div className="shell case-summary-grid"><div><span>Client</span><strong>{detail.client}</strong></div><div><span>Scope</span><strong>{detail.scope}</strong></div><div><span>Technology</span><strong>{detail.technology}</strong></div>{detail.engagement&&<div><span>Engagement</span><strong>{detail.engagement}</strong></div>}</div></section>
@@ -854,6 +873,7 @@ function CaseDetailPage({ item }: { item:{slug:string;title:string} }) {
     <section className="case-development"><div className="shell case-development-grid"><div><div className="story-label">03 / Development</div><h2>開発内容</h2><p>プロジェクトの目的に合わせ、必要な技術・機能を組み合わせて実装しました。</p></div><div className="case-built-grid">{detail.built.map((x,index)=><article key={x}><span>{String(index+1).padStart(2,'0')}</span><strong>{x}</strong></article>)}</div></div></section>
     <section className="case-value"><div className="shell case-value-grid"><div><div className="eyebrow">What This Case Shows</div><h2>この事例が示すこと</h2></div><div><p className="lead">{detail.value}</p>{detail.team&&<div className="case-team"><span>Project Structure</span><strong>{detail.team}</strong></div>}</div></div></section>
     <section className="case-service-paths section"><div className="shell"><div className="eyebrow">Related Services</div><h2>関連する開発・技術支援</h2><div className="service-guide-links">{caseServicePaths[item.slug].map(service=><Link key={service.path} to={service.path}>{service.label}<span>↗</span></Link>)}</div></div></section>
+    {guides && <section className="service-guides section"><div className="shell"><div className="eyebrow">Further Reading</div><h2>この事例に関連する実務ガイド</h2><div className="service-guide-links">{guides.map(guide=><Link key={guide.to} to={guide.to}>{guide.label}<span>↗</span></Link>)}</div></div></section>}
     <section className="related-cases section"><div className="shell"><div className="section-head"><div><div className="eyebrow">More Work</div><h2>その他の導入事例</h2></div><Link className="text-link" to="/cases">すべて見る ↗</Link></div><div className="related-grid">{caseItems.filter(x=>x.slug!==item.slug).slice(0,2).map(x=><Link key={x.slug} to={`/cases/${x.slug}`}><span>Case Study</span><h3>{x.title}</h3><p>{collectionDescriptions[x.slug]}</p><b>↗</b></Link>)}</div></div></section>
     <SubContact />
   </main>;
@@ -975,7 +995,7 @@ export function App() {
   return <><Header /><Routes>
     <Route path="/" element={<HomePage />} />
     <Route path="/solutions" element={<SolutionsPage />} />
-    {solutionItems.map((item)=><Route key={item.slug} path={`/solutions/${item.slug}`} element={<StructuredDetailPage eyebrow="Solution" title={item.title} parentPath="/solutions" parentLabel="ソリューション" detail={solutionDetails[item.slug]} imageKey={item.slug} />} />)}
+    {solutionItems.map((item)=><Route key={item.slug} path={`/solutions/${item.slug}`} element={<StructuredDetailPage eyebrow="Solution" title={item.title} parentPath="/solutions" parentLabel="ソリューション" detail={solutionDetails[item.slug]} imageKey={item.slug} relatedGuides={solutionGuideLinks[item.slug]} />} />)}
     <Route path="/challenges" element={<ChallengesPage />} />
     {challengeItems.map((item)=><Route key={item.slug} path={`/challenges/${item.slug}`} element={<StructuredDetailPage eyebrow="Challenge" title={item.title} parentPath="/challenges" parentLabel="課題から探す" detail={challengeDetails[item.slug]} imageKey={item.slug} />} />)}
     <Route path="/approach" element={<ApproachPage />} />
