@@ -245,6 +245,7 @@ export const resourceArticles: ResourceArticle[] = [
       {to:'/insights/internal-manual-search-guide',label:'社内文書を整理してから検索を改善する方法'},
       {to:'/insights/ai-automation-implementation-flow',label:'AI・業務自動化の導入フロー'},
       {to:'/services/ai-automation-development',label:'AI PoC・実装支援'},
+      {to:'/cases/advanced-rd-poc',label:'実際の技術検証事例：先端技術・R&Dの試作支援'},
     ],
   },
   {

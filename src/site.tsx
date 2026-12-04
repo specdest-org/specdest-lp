@@ -489,7 +489,7 @@ const solutionDetails: Record<string,ServiceDetail> = {
   'automation':{perspectiveTitle:'人が判断する仕事と、\n仕組みに任せる仕事を分ける。',intro:'業務を可視化し、手作業・重複入力・システム間の分断を減らします。',context:'自動化は、単に作業を機械化すればよいわけではありません。人が判断すべき工程と、ルール化・連携できる工程を分け、運用全体が無理なく回る形を設計します。',points:['業務フローとボトルネックの整理','自動化・連携・運用変更の設計','必要なシステムやツールの実装'],deliverables:['業務フロー整理','システム連携・自動処理','管理画面・ワークフロー機能'],related:['line-chat-automation','workflow-platform','content-optimization']},
   'product-development':{perspectiveTitle:'全部を作る前に、\n価値が届く最小形をつくる。',intro:'新規サービスやデジタルプロダクトを、構想から運用まで一貫して開発します。',context:'まだ仕様が固まっていない段階でも、誰にどの価値を提供するのか、最初に何を検証するのかを整理し、過不足のないMVPから本番サービスへつなげます。',points:['要件整理とMVP設計','Web・モバイル・バックエンド開発','リリース後の継続改善'],deliverables:['要件・画面・データ設計','MVP / 本番プロダクト','運用後の機能改善'],related:['workflow-platform','ecommerce-platform']},
   'business-systems':{perspectiveTitle:'現場にシステムを合わせ、\n業務そのものを強くする。',intro:'現場の業務に合わせたシステムを設計し、日々の運用を支える仕組みを構築します。',context:'汎用SaaSでは合わない業務や、複数の情報が分散している現場では、実際の運用を理解したうえでシステムを設計することが重要です。',points:['業務要件の整理','管理・予約・在庫・CRM等の設計','既存システムとの連携・運用改善'],deliverables:['管理・CRM・予約・在庫等の業務機能','権限・ワークフロー設計','外部サービスとの連携'],related:['workflow-platform','ecommerce-platform']},
-  'poc-rd':{perspectiveTitle:'不確実な技術は、\n小さく試してから大きく進める。',intro:'技術的な不確実性が高いテーマを、小さな検証から始めて判断材料を作ります。',context:'実現可能性が読めない技術テーマを、いきなり本番開発する必要はありません。検証条件を定め、必要な部分だけを試作し、次に進むべきかを判断できる状態を作ります。',points:['技術仮説と検証条件の整理','AI・画像認識・OCR・IoT等の試作','検証結果を踏まえた次フェーズ設計'],deliverables:['技術検証プロトタイプ','検証結果・制約の整理','本開発へ向けた技術方針'],related:['dog-face-recognition-ai','content-optimization']},
+  'poc-rd':{perspectiveTitle:'不確実な技術は、\n小さく試してから大きく進める。',intro:'技術的な不確実性が高いテーマを、小さな検証から始めて判断材料を作ります。',context:'実現可能性が読めない技術テーマを、いきなり本番開発する必要はありません。検証条件を定め、必要な部分だけを試作し、次に進むべきかを判断できる状態を作ります。',points:['技術仮説と検証条件の整理','AI・画像認識・OCR・IoT等の試作','検証結果を踏まえた次フェーズ設計'],deliverables:['技術検証プロトタイプ','検証結果・制約の整理','本開発へ向けた技術方針'],related:['advanced-rd-poc','dog-face-recognition-ai']},
   'system-improvement':{perspectiveTitle:'作り直す前に、\n残すものと変えるものを見極める。',intro:'既存システムを前提に、使いづらさや運用負荷を減らすための改善を行います。',context:'全面刷新だけが選択肢ではありません。既存資産を活かしながら、優先度の高い課題から段階的に改善することで、事業への影響を抑えながらシステムを良くしていきます。',points:['現状課題と優先順位の整理','機能改善・連携・再設計','段階的な移行と継続改善'],deliverables:['現状分析・改善計画','既存機能の改修・再設計','段階的な移行・運用改善'],related:['content-optimization','workflow-platform']},
 };
 
@@ -861,6 +861,7 @@ const caseServicePaths: Record<string, {path:string;label:string}[]> = {
 };
 
 const caseGuideLinks: Partial<Record<string, {to:string;label:string}[]>> = {
+  'advanced-rd-poc': [{to:'/insights/ai-poc-evaluation-scorecard',label:'別の架空例で見る、AI PoCの評価項目と中止条件'}],
   'ai-chatbot': [{to:'/insights/ai-chatbot-product-integration-notes',label:'既存Webサービスに生成AIを組み込むときの確認項目'}],
   'line-chat-automation': [{to:'/insights/line-intake-automation-design',label:'LINE受付を業務システムにつなぐ設計ノート'}],
 };
