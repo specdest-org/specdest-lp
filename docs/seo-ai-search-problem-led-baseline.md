@@ -1,6 +1,6 @@
 # Specdest AI search: problem-led buyer baseline
 
-Measured 2026-12-04 JST. Scope: Specdest only. The dedicated AI-search resource-center release is still unpublished; these observations reflect the public website with its updated cases and service answers, not the draft hub.
+Measured 2026-12-04 JST. Scope: Specdest only. The problem-led observations were recorded before the resource-hub release and reflect the then-live updated cases and service answers. See §6 for both subsequent releases.
 
 ## 1. Natural Japanese prompts
 
@@ -31,7 +31,7 @@ These are answer patterns, not observed search demand. Some answers offered advi
 - Use the dedicated Search Console Generative AI report for Google AI features and Bing Webmaster Tools AI Performance for supported Bing/Copilot citations when property data is available. No property-level AI-only report was verified in this run.
 - Keep the Jan 5 check independent for Specdest. In future runs track problem-led prompts and supplier-seeking prompts separately; where practical repeat changes before acting. No paid monitoring subscription is needed yet.
 
-## 4. Next useful Specdest asset
+## 4. Asset selected from the baseline (since published)
 
 Start with the email/PDF-to-Excel workflow. Produce a worked guide using a clearly labeled fictional input: separate predictable CSV, text PDFs and scanned PDFs; define required fields and the export format; show which rows go to manual review; demonstrate rerun handling; compare rules, OCR, and optional AI at each stage. Do not claim this exact workflow is a completed client project. Link to the real LINE integration case only for the related principle of keeping an intake channel and moving downstream work into a separate system.
 
@@ -49,8 +49,19 @@ Keep the AI/automation FAQ, implementation flow, and reviewable resource hub as 
 
 - 2026-12-04 13:01:12 JST: Firebase production deployment completed and site verification began. Deployed source commit `fd05f483373b5ba92df8b5a8e42ebcafb4d678a2`.
 - Verified HTTP 200, expected canonical, article content, hub links and sitemap entries: `/insights`, `/insights/ai-implementation-faq`, `/insights/business-automation-faq`, `/insights/ai-automation-implementation-flow`, `/insights/line-intake-automation-design`. All 54 site pages passed the build SEO audit.
+- 2026-12-04 around 17:15 JST: 11 more guides shipped from `3ffff1b`, including the email/PDF workflow, internal manuals guide and PoC scorecard. Confirmed 65 live routes. Later sprint commits are local, not a new rollout; see `ai-resource-hub.md` for release notes.
 - The pre-release dedicated Google AI report could not be exported: the available Search Analytics connector provides ordinary Web data, and the Search Console browser redirected to its sign-in entry page. Keep this metric unavailable, not zero. Use the documented prompt panel and referrals as independent baselines.
 
 ## 7. Referral measurement comparability
 
 The Nov 4–Dec 1 figure is a historical ChatGPT session-source baseline, not a count of all AI referrals. The local candidate extends the separate `ai_referral` event, so annotate its actual go-live time and do not compare totals across the instrumentation change. For provider trends, use equivalent post-release windows once the data finalizes. Keep the Jan 5 citation panel separate. Local Chromium confirmed event queuing with external requests blocked; production GA4 ingestion and reporting are not verified.
+
+## 8. Exact supplier-seeking prompts for the Jan 5 comparison
+
+Copied verbatim from the original Dec 4 baseline. These are a distinct cohort from SD-E01–04. Original result: 0/6 mentions and 0/6 official-domain citations in completed ChatGPT Search and Gemini guest answers. Perplexity required sign-in and was not scored.
+
+- **JP-01:** 日本の中小企業が生成AIを使った業務自動化の設計・開発を外注する場合、相談先を5社挙げてください。各社が向いている案件と、根拠になる公開URLも教えてください。
+- **JP-02:** Excelで管理している受発注・在庫業務をWebシステムに移行したいです。日本の中小企業向けの受託開発会社を5社、公開事例のURLとともに教えてください。
+- **JP-03:** 社内マニュアルを検索できる生成AIチャットボットを小規模なPoCから始めたいです。日本で設計・開発を依頼できる会社を5社、根拠のURL付きで教えてください。
+
+Use one fresh conversation per prompt per engine. Log the exact date/time, mode and known locale; record a brand mention, official-domain citation URL or unavailable run separately. Repeat a positive observation once and report the repeat separately, not as an extra denominator. If the scheduled SD-E01 and SD-E04 subset is run, compare only those four original engine answers (0/4), not the full problem-led 0/8. Do not substitute MyCone prompts or web search snippets.
