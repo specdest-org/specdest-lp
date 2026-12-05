@@ -159,3 +159,8 @@
 
 - 1月5日の問題ベースの比較に使う候補ページ2件を本番で確認。どちらも `/insights` にリンクがあり、正規URLと200応答が一致し、主要な見出しと本文はJavaScript実行前のHTMLに含まれる。
 - Search ConsoleとGA4は引き続きCLIのエラーで取得不可。上記はサイト側の確認であり、検索への登録や回答への引用を確認したものではない。新規記事や配信は行わず、同じ質問による比較を維持する。
+
+## 2026-12-05 17:00 JST 検索クローラーと参照URLの入口
+
+- [OpenAIのクローラー資料](https://developers.openai.com/api/docs/bots)に沿い、検索用のOAI-SearchBotを学習用のGPTBotと区別。2事例（チャットボット、LINE）と比較対象の2ガイド（メール/PDFからExcel、社内マニュアル検索）は、robots.txt上でOAI-SearchBotに許可されている。
+- 4件ともOAI-SearchBotのUser-Agentを指定した確認用リクエストと、`?utm_source=chatgpt.com` を付けたリクエストで直接HTTP 200を返し、正規URLはクエリなしのまま。実際のクローラーのアクセス、検索登録、引用、GA4への受信はこのテストでは未確認。GA4の読み取りはCLIエラー。公開設定・記事・配信は変更していない。
