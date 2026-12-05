@@ -18,3 +18,10 @@ Reviewed Dec 5, 2026 JST. Scope: specdest.com, Japan as the primary market. This
 4. **Four measures, not one score.** Track Japan organic search; fixed Japanese AI answers with mentions and official links separately; identifiable AI visits and attribution receipt; qualified inquiries (not raw GA key-event volume). Use the Jan 5 fixed prompt recheck and repeat any positive result once. Jan 7 compare matching 28-day traffic windows and report final coverage. Dec 5–Jan 1 spans releases; if outcomes are comparable and final, also show Dec 6–Jan 2 as the first 28 full days after both Dec 5 releases. Do not attribute observed changes to the deployment without stronger evidence.
 
 Next owner input only if available: approve one actual anonymized LINE case asset or substantiated outcome. No new articles, site edits or releases were made for this review.
+
+## 3. Primary outcome: qualified inquiries received
+
+Dec 5 JST: the owner specified that the ultimate outcome is a real project inquiry delivered to Specdest's inbox. Search Console, AI mentions/citations, AI referrals, and GA4 form events remain diagnostic only.
+
+- Read-only checks from Nov 4 through Dec 5 JST found seven matching site-contact notifications in the verified work mailbox and none in the personal mailbox. Six were unsolicited vendor pitches and one was a test; zero were qualified buyer inquiries in that verified form channel. No matching form notification since Dec 4. The public address `info@specdest.com` had no attributable matches in the two checked inboxes; its independent mailbox or forwarding coverage has not been verified, so do not claim zero direct mail.
+- Keep a deduplicated count of genuine inquiries, tests, unsolicited pitches and unmatched/unknown separately. Verify referral source only when supported and never infer it from the mail delivery method. Store counts and date ranges only, not names, addresses, bodies or message IDs. The SEO sprint owns a daily read; AEO reuses it. Jan 5 stays a citation check and Jan 7 compares actual inquiry counts with the traffic review. No change to the schedule or any mail.
