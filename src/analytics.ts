@@ -86,7 +86,11 @@ export function trackPageView(path: string, title: string) {
   for (const key of trackingParams) {
     const value = currentParams.get(key);
     // Do not forward arbitrary URL parameters (which may contain personal data).
-    if (value && /^[a-z0-9_-]{1,80}$/i.test(value)) pageUrl.searchParams.set(key, value);
+    if (!value) continue;
+    if (/^[a-z0-9_-]{1,80}$/i.test(value)) pageUrl.searchParams.set(key, value);
+    else if (key === 'utm_source' && aiReferrerHosts.has(value.toLowerCase())) {
+      pageUrl.searchParams.set(key, value.toLowerCase());
+    }
   }
 
   trackEvent('page_view', {

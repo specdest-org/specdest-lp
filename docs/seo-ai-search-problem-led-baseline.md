@@ -71,3 +71,6 @@ Use one fresh conversation per prompt per engine. Log the exact date/time, mode 
 - SD-E01: `/insights/email-pdf-to-excel-automation`; the live response has an opening section on defining Excel output columns and sections on input types and exception handling.
 - SD-E04: `/insights/internal-manual-search-guide`; the live response covers collecting question/official-answer pairs and comparing FAQ, existing search, and generative AI in that order.
 - Both URLs returned 200 with self-canonicals, body headings in the original HTML, and a link from `/insights`. These are plausible candidate citations, not evidence of index inclusion, retrieval or a citation. Score any visible official-domain citation and record its exact URL, even if it is different. No prompt run or change to the original denominator.
+
+### Dec 5 19:00 JST: tagged landing measurement
+The local candidate now retains the recognized `utm_source=chatgpt.com` in the page-view location, even without a browser referrer; it separately queues the AI referral event once. This avoids losing the known tag in the site's own payload. It does not establish GA4 session attribution, historic undercounting, or receipt in production. Unknown dotted source values and arbitrary query keys remain excluded.
