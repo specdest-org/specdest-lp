@@ -1,6 +1,6 @@
 # SEO and external presence — status and recurring TODO
 
-Last reviewed: 2026-12-05, 18:30 JST. **This is the single source of truth for current Specdest organic SEO execution status.** The temporary Dec 4–7 sprint runs hourly at :30 JST, with the last check Monday at 08:30 JST. Outside the sprint, resume this workstream when requested.
+Last reviewed: 2026-12-05, after restoring Google provider access. **This is the single source of truth for current Specdest organic SEO execution status.** The temporary Dec 4–7 sprint runs hourly at :30 JST, with the last check Monday at 08:30 JST. Outside the sprint, resume this workstream when requested.
 
 ## Current status
 
@@ -12,7 +12,7 @@ Last reviewed: 2026-12-05, 18:30 JST. **This is the single source of truth for c
 | Case-study linkage | **Done** | 12 case detail pages link to their relevant service; the `/cases` index states some clients are confidential. |
 | Google indexing requests | **Requested by user** | Both core service pages requested; Google indexing outcome **not verified**. |
 | Production site | **Deployed** | Last verified live release: `3ffff1b`, Dec 4 JST. Later image and buyer-link improvements passed local checks but are not live. Documentation-only changes do not require deployment. |
-| Google Search Console analysis | **Baseline captured; refresh blocked** | The Dec 5, 18:30 JST Japan query×page retry for Nov 4–Dec 1 returned a CLI error, not an empty report. The old `commercial-seo-keyword-map.md` numbers are separate query and page aggregates, not joined data or current trends. |
+| Google Search Console analysis | **Base read access restored** | Japan query×page and URL Inspection verified via Base after setting the Ubuntu Mini provider default. Final data currently through Dec 3 PT; the two main services are indexed, but the two newer guides return URL unknown. See the keyword map for the baseline. |
 | GitHub corporate presence | **Done** | Website repository and `specdest-org` organization have Japanese descriptions and point to `https://specdest.com`; updates verified by GitHub API. |
 | Japanese external profiles | **TODO / not submitted** | Qiita and Zenn are candidates, subject to authorized company accounts. No new public listing was registered. |
 | International external profiles | **TODO / conditional** | Clutch and GoodFirms need verification of mandatory profile fields and company-only disclosures. |
@@ -114,3 +114,5 @@ Last reviewed: 2026-12-05, 18:30 JST. **This is the single source of truth for c
 - Dec 5 JST, direct Ubuntu Mini check: launched the installed provider and reproduced both Base errors locally. The provider keyring recognizes two accounts; Search Console with auto account selection failed before Google, while the preferred account explicitly selected in the existing provider context succeeded. The distinct standalone shell still lacks client config. Read-only property results: Nov 4–Dec 1 final Web 16 clicks / 100 impressions; Dec 2–5 returned final rows for Dec 2–3 only (2 clicks / 14 impressions), not a full post-launch window. GA4 reconfirmed two ChatGPT sessions and zero key events for Nov 4–Dec 1. Drive lookup found the Dec 2 export, but did not find a Dec 5 file in the exact lookup. No changes to authentication, services or production.
 
 - Dec 5, 21:30 JST: captured the missing Japan-only final Web and query×page pre-launch baseline, Nov 4–Dec 1. Property: 16 clicks / 94 impressions. AI Automation had 22 impressions and Business Systems 9, both zero clicks. No returned row for the other two service URLs. The data are too sparse to change titles now; compare the matched post-launch window and retain the tested candidate. Notes in the keyword map; no site change or deployment.
+
+- Dec 5 JST: owner approved setting the existing default for the Ubuntu Mini Google provider. The account manager confirmed the change, both accounts remained registered, and standalone provider checks with no account flag and auto both succeeded. Base then returned Japan query×page data, final Web daily rows through Dec 3 PT, GA4 session-source and event-name reports, and the Dec 2 Drive export. A targeted Dec 2–5 Drive lookup returned only Dec 2. URL Inspection confirmed both core services submitted and indexed, with matching Google canonicals. Both new guides (email/PDF workflow and manual search) currently returned URL unknown; no indexing request was submitted. No restart or site deployment.
