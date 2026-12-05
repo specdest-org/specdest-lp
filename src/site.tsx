@@ -894,13 +894,22 @@ const caseGuideLinks: Partial<Record<string, {to:string;label:string}[]>> = {
   'line-chat-automation': [{to:'/insights/line-intake-automation-design',label:'LINE受付を業務システムにつなぐ設計ノート'}],
 };
 
+const publicCaseFlows: Partial<Record<string, { label: string; detail: string }[]>> = {
+  'line-chat-automation': [
+    {label:'利用者',detail:'これまでと同じLINE窓口を使う。'},
+    {label:'LINEで受け付け',detail:'チャットの内容を受け付ける。'},
+    {label:'業務システムへ連携',detail:'受付内容を後続のシステム処理につなぐ。'},
+  ],
+};
+
 function CaseDetailPage({ item }: { item:{slug:string;title:string} }) {
   const detail=caseDetails[item.slug];
   const guides=caseGuideLinks[item.slug];
+  const flow=publicCaseFlows[item.slug];
   return <main className="subpage case-detail">
     <section className="subhero detail-hero"><div className="shell"><div className="breadcrumb"><Link to="/cases">導入事例</Link><span>/</span><span>{item.title}</span></div><div className="eyebrow">Case Study</div><h1>{item.title}</h1><p>{detail.intro}</p><div className="case-facts">{detail.facts.map(fact=><span key={fact}>{fact}</span>)}</div></div></section>
     <section className="case-summary"><div className="shell case-summary-grid"><div><span>Client</span><strong>{detail.client}</strong></div><div><span>Scope</span><strong>{detail.scope}</strong></div><div><span>Technology</span><strong>{detail.technology}</strong></div>{detail.engagement&&<div><span>Engagement</span><strong>{detail.engagement}</strong></div>}</div></section>
-    <section className="case-story case-story-compact"><div className="shell case-visual"><figure className="case-visual-image"><img loading="lazy" decoding="async" src={siteImages[item.slug] ?? siteImages.cases} alt={`${item.title}のサンプルイメージ`} /><figcaption>イメージ写真（実際の画面・現場ではありません）</figcaption></figure><div className="case-story-copy"><div className="story-label">01 / Background</div><h2>背景と課題</h2><p className="lead">{detail.background}</p><p>{detail.backgroundMore}</p><div className="story-divider"/><div className="story-label">02 / Approach</div><h2>取り組み</h2><p className="lead">{detail.approach}</p><p>{detail.approachMore}</p></div></div></section>
+    <section className="case-story case-story-compact"><div className="shell case-visual"><figure className="case-visual-image"><img loading="lazy" decoding="async" src={siteImages[item.slug] ?? siteImages.cases} alt={`${item.title}のサンプルイメージ`} /><figcaption>イメージ写真（実際の画面・現場ではありません）</figcaption></figure><div className="case-story-copy"><div className="story-label">01 / Background</div><h2>背景と課題</h2><p className="lead">{detail.background}</p><p>{detail.backgroundMore}</p><div className="story-divider"/><div className="story-label">02 / Approach</div><h2>取り組み</h2><p className="lead">{detail.approach}</p><p>{detail.approachMore}</p>{flow && <section className="case-project-flow"><h3>受付から後続処理まで</h3><ol>{flow.map(({label,detail})=><li key={label}><strong>{label}</strong><span>{detail}</span></li>)}</ol><p>公開情報に基づく流れです。顧客固有の設定や構成は含みません。</p></section>}</div></div></section>
     <section className="case-development"><div className="shell case-development-grid"><div><div className="story-label">03 / Development</div><h2>開発内容</h2><p>プロジェクトの目的に合わせ、必要な技術・機能を組み合わせて実装しました。</p></div><div className="case-built-grid">{detail.built.map((x,index)=><article key={x}><span>{String(index+1).padStart(2,'0')}</span><strong>{x}</strong></article>)}</div></div></section>
     <section className="case-value"><div className="shell case-value-grid"><div><div className="eyebrow">What This Case Shows</div><h2>この事例が示すこと</h2></div><div><p className="lead">{detail.value}</p>{detail.team&&<div className="case-team"><span>Project Structure</span><strong>{detail.team}</strong></div>}</div></div></section>
     <section className="case-service-paths section"><div className="shell"><div className="eyebrow">Related Services</div><h2>関連する開発・技術支援</h2><div className="service-guide-links">{caseServicePaths[item.slug].map(service=><Link key={service.path} to={service.path}>{service.label}<span>↗</span></Link>)}</div></div></section>
