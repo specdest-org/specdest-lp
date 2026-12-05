@@ -36,3 +36,9 @@
 
 - Dec 5 ~19:05 JST: AI EO `c7e877d` plus SEO `02e8a31` combine to tree `74d2f87499e88df0ff01bf778b3903793984cb4b`. In an exported scratch build, 16 referral fixtures, five SEO fixtures, 65 breadcrumbs, 25 guide checks, and Hosting's 65 live-route equivalents, 37 assets, six redirects and two 404s passed.
 - The prior 14-test candidate dropped the known dotted ChatGPT source value from the page view. The new candidate retains it without allowing arbitrary dotted parameter values; the narrow test failed before fixing the code. No actual analytics records were sent in these tests, no branches were merged, and no deployment occurred. GA4 report access still needs to be restored to verify actual attribution.
+
+## 7. GA4 acceptance without fake inquiries
+
+1. Confirm read access to the Specdest property and check whether the developer traffic filter is already configured; do not change it implicitly. Keep the verified local queue result as a separate check.
+2. On the approved release, verify a tagged landing without submitting Contact. Prefer a test stream if available. If a production debug visit is separately approved, record its timestamp and use [GA4 DebugView](https://support.google.com/analytics/answer/9333790?hl=en) to confirm one `ai_referral` with `referral_source=chatgpt`, `attribution_method=url_parameter` and the expected path. Do not count a debug visit as demand.
+3. After reports process, compare existing session-source and event-name reports. Before depending on a provider-by-event report, check whether `referral_source` is already exposed as an [event-scoped dimension](https://support.google.com/analytics/answer/14240153). Do not create definitions or key events implicitly; if missing, the existing session-source view is the fallback. Keep `contact_submit` as a form event, not a count of distinct qualified inquiries.
