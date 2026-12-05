@@ -76,6 +76,7 @@ function jsonLdFor(route) {
       description: route.description,
       mainEntityOfPage: url,
       inLanguage: 'ja',
+      ...(route.publishedAt ? { datePublished: route.publishedAt } : {}),
       ...(route.updatedAt ? { dateModified: route.updatedAt } : {}),
       author: { '@id': `${baseUrl}/#organization` },
       publisher: { '@id': `${baseUrl}/#organization` },

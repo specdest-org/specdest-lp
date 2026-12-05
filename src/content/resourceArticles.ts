@@ -5,6 +5,7 @@ type ResourceArticle = {
   kind: string;
   summary: string;
   target: string;
+  publishedAt: string;
   updatedAt: string;
   lead: string;
   sections: { heading: string; body: string; points?: string[]; reference?: { href: string; label: string } }[];
@@ -20,6 +21,7 @@ export const resourceArticles: ResourceArticle[] = [
     kind: '実装ガイド',
     summary: '複数の取引先から届く注文書を処理するために、共通項目、帳票ごとの差、読めない場合の扱いを架空の注文例で整理します。',
     target: '取引先ごとに異なる注文書を処理する受注・業務改善担当者',
+    publishedAt: '2026-12-04',
     updatedAt: '2026-12-04',
     lead: '全種類の注文書を一度に読み取ろうとせず、最初に受注台帳へ必ず入れる項目と、確認に戻す条件を決めます。取引先ごとの読み取り方法を変えても、登録時の確認ルールは共通にできます。',
     sections: [
@@ -44,6 +46,7 @@ export const resourceArticles: ResourceArticle[] = [
     kind: '実装ガイド',
     summary: '既存のSaaS、SaaSと一部開発の組み合わせ、個別開発を、例外処理・権限・運用の担当で比較する発注前ガイドです。',
     target: '既存サービスで自動化するか開発会社へ相談するか迷う業務責任者',
+    publishedAt: '2026-12-04',
     updatedAt: '2026-12-04',
     lead: '標準機能で現場の必須条件を満たせるなら、まず既存のSaaSを試す方が比較しやすくなります。ただし、通常の操作ができるだけでは判断できません。承認の例外や障害時の復旧を含めて試し、足りない箇所だけ開発する案も並べます。',
     sections: [
@@ -68,6 +71,7 @@ export const resourceArticles: ResourceArticle[] = [
     kind: '実装ガイド',
     summary: '生成AI導入の相見積もりで、試す範囲、本番に必要な追加作業、月次費用を同じ条件で比較します。架空の社内問い合わせ対応を題材に、見積依頼の記入例も掲載します。',
     target: '生成AI導入の相見積もりや社内稟議を準備する担当者',
+    publishedAt: '2026-12-04',
     updatedAt: '2026-12-04',
     lead: '生成AIの見積もりは、PoCだけの提案と本番運用まで含む提案を金額だけで並べても比べられません。同じ業務、同じ対象者、同じ合格条件を渡し、見積書を「検証」「本番化」「運用」に分けて読みます。',
     sections: [
@@ -92,6 +96,7 @@ export const resourceArticles: ResourceArticle[] = [
     kind: '実装ガイド',
     summary: 'メールやPDFの転記自動化を例に、従来手順と結果を照合してから対象を広げる方法と、誤処理時に手作業へ戻す手順を整理します。',
     target: '初めて業務自動化を現場で使い始める業務責任者・運用担当者',
+    publishedAt: '2026-12-04',
     updatedAt: '2026-12-04',
     lead: '本番切り替えで最初に決めるのは、いつ自動化するかより、何を確かめたら書き込みを許可し、誰が止められるようにするかです。新旧の結果を比較する間も、同じ案件を本番に書く経路は一つにします。',
     sections: [
@@ -116,6 +121,7 @@ export const resourceArticles: ResourceArticle[] = [
     kind: '実装ガイド',
     summary: '自動化の効果を、処理件数、確認・修正時間、運用費で測ります。架空の受注業務を使い、月の削減時間と回収期間の考え方を解説します。',
     target: '自動化の費用対効果を社内で説明する担当者',
+    publishedAt: '2026-12-04',
     updatedAt: '2026-12-04',
     lead: '自動化された件数だけでは、現場の負担が減ったかは分かりません。人が使った総時間と、増えた運用費を同じ業務・同じ件数で比較します。以下の数値は説明用の架空例で、顧客の成果や見積額ではありません。',
     sections: [
@@ -139,6 +145,7 @@ export const resourceArticles: ResourceArticle[] = [
     kind: '実装ガイド',
     summary: '連携失敗や再送を想定し、状態の分け方、再実行前の照合、人に戻す条件を、受注登録の架空例で説明します。',
     target: '自動化フローの構築・運用を担当する方',
+    publishedAt: '2026-12-04',
     updatedAt: '2026-12-04',
     lead: 'タイムアウトした処理は、必ずしも失敗していません。登録結果の応答だけが返らず、相手側にはすでにデータがある場合があります。再実行の前に、反映済みか、未反映か、それとも判断できないかを分けます。',
     sections: [
@@ -162,6 +169,7 @@ export const resourceArticles: ResourceArticle[] = [
     kind: '実装ガイド',
     summary: '生成AIの下書きがそのまま顧客に届かないよう、承認条件、差し戻し、送信記録を問い合わせ対応の架空例で整理します。',
     target: '問い合わせ対応などに生成AIを組み込みたい業務責任者',
+    publishedAt: '2026-12-04',
     updatedAt: '2026-12-04',
     lead: 'AIが文章を作る権限と、顧客へ送る権限は分けます。まずはAIを下書きに限定し、人が確認するときに必要な原文、根拠、修正点を一画面で見られるようにします。',
     sections: [
@@ -185,6 +193,7 @@ export const resourceArticles: ResourceArticle[] = [
     kind: '事例から学ぶ',
     summary: 'Specdestの公開AIチャットボット事例で確認できる支援範囲と、既存の画面・データ・回答表示を設計するときに発注側が確認できる条件を整理します。',
     target: '既存のWebサービスにAI機能を追加したいプロダクト担当者',
+    publishedAt: '2026-12-04',
     updatedAt: '2026-12-04',
     lead: 'Specdestは、既存のWebプロダクトと連携する生成AIチャットボットの開発を支援しました。公開事例で確認できるのは、クライアント側のエンジニアと連携し、AIに渡す文脈、既存機能との接続、回答の見せ方を設計したことです。以下の確認項目は、公開事実をもとにした一般的な検討材料で、顧客固有の内部仕様ではありません。',
     sections: [
@@ -208,6 +217,7 @@ export const resourceArticles: ResourceArticle[] = [
     kind: '実装ガイド',
     summary: '同じ社内質問が何度も来るとき、文書検索・FAQ・生成AIをどう使い分けるか。文書の整理方法と、小さく試す手順を架空の例で紹介します。',
     target: '社内の問い合わせやナレッジ検索を改善したい担当者',
+    publishedAt: '2026-12-04',
     updatedAt: '2026-12-04',
     lead: '最初は、よく聞かれる質問を10件だけ集めます。問い合わせが多い理由は、文書がない、存在を知らない、見つからない、古い版しか見つからないなどさまざまです。原因が見えるまでは、いきなりチャットボットを作る必要はありません。',
     sections: [
@@ -231,6 +241,7 @@ export const resourceArticles: ResourceArticle[] = [
     kind: '実装ガイド',
     summary: '生成AIのPoCを「動いた」で終わらせないために、比較対象、評価項目、合格条件、見送り判断を、架空の社内検索例で整理します。',
     target: '企業で生成AIの小規模検証を計画する担当者',
+    publishedAt: '2026-12-04',
     updatedAt: '2026-12-05',
     lead: '評価表は、AIに点数を付けるためだけのものではありません。現状より良くなったか、安全に使えるか、次の投資をしてよいかを判断するための記録です。ここで示す数値は説明用の架空例で、標準の合格ラインや顧客成果ではありません。',
     sections: [
@@ -255,6 +266,7 @@ export const resourceArticles: ResourceArticle[] = [
     kind: '実装ガイド',
     summary: '取引先のメールや注文書PDFからExcelに転記する業務を題材に、CSV・テキストPDF・スキャンPDFの使い分け、確認待ち、二重登録防止を架空の例で解説します。',
     target: '受注メールや注文書をExcelに転記する業務担当者',
+    publishedAt: '2026-12-04',
     updatedAt: '2026-12-04',
     lead: '最初は「毎回同じ取引先・同じ帳票・同じ転記先」の組み合わせを一つだけ選びます。以下は架空の注文書を使った設計例で、Specdestの顧客事例ではありません。目標はすべての注文を無人化することではなく、迷わず転記できる注文と、人が確認すべき注文を分けることです。',
     sections: [
@@ -283,6 +295,7 @@ export const resourceArticles: ResourceArticle[] = [
     kind: 'よくある質問',
     summary: '生成AI導入の相談前によくある質問に回答します。対象業務、社内文書の扱い、PoCの評価、本開発へ進む条件を整理します。',
     target: '生成AI導入を検討している企業担当者',
+    publishedAt: '2026-12-04',
     updatedAt: '2026-12-05',
     lead: '生成AIを入れることではなく、どの業務で何を改善するかが出発点です。以下は、ツールを購入したり開発を依頼したりする前に確認しておきたい質問です。',
     sections: [
@@ -308,6 +321,7 @@ export const resourceArticles: ResourceArticle[] = [
     kind: 'よくある質問',
     summary: 'Excel、メール、LINEを使う業務を題材に、自動化に向く工程、APIがない既存システムとの連携、失敗時の対応、効果の測り方を解説します。',
     target: '転記・確認・承認などの手作業を減らしたい担当者',
+    publishedAt: '2026-12-04',
     updatedAt: '2026-12-05',
     lead: '業務全体を一度に自動化するより、入力と処理結果が明確な工程を先に切り出します。AIを使うかどうかは、その後に判断します。',
     sections: [
@@ -334,6 +348,7 @@ export const resourceArticles: ResourceArticle[] = [
     kind: '実装ガイド',
     summary: '業務整理からPoC、本番化、運用改善まで。各段階で残す成果物と、次に進む判断基準を実務向けに整理します。',
     target: '社内の導入計画や開発会社への依頼を準備する担当者',
+    publishedAt: '2026-12-04',
     updatedAt: '2026-12-04',
     lead: '導入フローは「課題整理 → 現状計測 → 方式比較 → 小規模検証 → 本番移行 → 運用改善」です。次の段階に進むために、何を決めて何を残すかを先にそろえます。',
     sections: [
@@ -360,6 +375,7 @@ export const resourceArticles: ResourceArticle[] = [
     kind: '事例から学ぶ',
     summary: '公開事例を手がかりに、LINEを受付窓口として残す場合の入力、確認、二重処理防止、再処理の考え方を解説します。',
     target: 'LINEの受付後に転記や確認が発生している企業担当者',
+    publishedAt: '2026-12-04',
     updatedAt: '2026-12-04',
     lead: 'Specdestの公開事例では、既存のLINE窓口を残し、チャットを後続の業務システム処理につなぎました。以下は、その事例を手がかりにした一般的な設計の考え方です。顧客固有の内部構成や成果数値は示していません。',
     sections: [

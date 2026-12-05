@@ -20,17 +20,22 @@ for (const path of paths) {
   assert.equal(companies[0].name, 'Specdest株式会社', path + ' publisher name');
   assert.equal(article.inLanguage, html.match(/<html lang="([^"]+)"/)?.[1], path + ' article language');
   assert.match(html, /発行：<a[^>]*href="\/company\/profile"[^>]*>Specdest株式会社<\/a>/, path + ' visible publisher');
-  const time = html.match(/<time datetime="(\d{4}-\d{2}-\d{2})">/i)?.[1];
-  if (time) {
+  const published = html.match(/公開日 <time datetime="(\d{4}-\d{2}-\d{2})">/i)?.[1];
+  const modified = html.match(/更新日 <time datetime="(\d{4}-\d{2}-\d{2})">/i)?.[1];
+  assert.equal(article.datePublished, published, path + ' published date');
+  assert.equal(article.dateModified, modified, path + ' modified date');
+  for (const date of [published, modified].filter(Boolean)) {
+    assert.equal(new Date(date + 'T00:00:00Z').toISOString().slice(0, 10), date, path);
+  }
+  if (published || modified) {
     dated++;
-    assert.equal(articles[0].dateModified, time, path);
-    assert.equal(new Date(time + 'T00:00:00Z').toISOString().slice(0, 10), time, path);
+    assert.ok(published, path + ' publication date');
+    assert.ok(modified && modified >= published, path + ' modified date order');
   } else {
     undated++;
-    assert.equal(articles[0].dateModified, undefined, path);
   }
-  assert.equal(articles[0].datePublished, undefined, path);
 }
-assert.ok(dated > 0 && undated > 0, 'non-vacuous date coverage');
+assert.ok(dated >= 15, 'documented resource dates');
+assert.ok(undated <= 10, 'only legacy dates may remain unverified');
 console.log('Verified Article publisher and language on ' + paths.length + ' guides.');
 console.log('Verified Article update dates: ' + dated + ' matched, ' + undated + ' correctly omitted.');

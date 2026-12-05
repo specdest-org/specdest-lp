@@ -188,3 +188,7 @@
 
 - SEO・AI検索の承認済み変更をまとめてFirebase Hostingの本番に配信。ソース `203b853`、バージョン `39f7fd18f25fecb5`。65ページ、37配信ファイル、6件の転送、2件の404を本番確認。14件の主要パスと2バンドルはローカルのビルドと一致。
 - AI参照計測、FAQ導線、事例注記、表示や画像の改善が公開済み。GA4受信・検索順位・AI引用の改善は未確認。公開が混在する比較期間はレビュー文書に記録。
+
+## 2026-12-05 article publication dates
+
+- Added verified December 4 publication dates to the 15 published resource guides, with matching visible HTML and Article JSON-LD. Existing modification dates are retained. The 10 legacy articles remain undated because exact publication dates are not confirmed. The standard check now runs the article date regression test. Local build and SEO audit passed for all 65 routes; no deployment in this task.

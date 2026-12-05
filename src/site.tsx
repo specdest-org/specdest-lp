@@ -181,13 +181,18 @@ const insightSeoDescriptions: Record<string,string> = {
   'ai-poc-before-development': 'AI PoCを本開発につなげるために、評価指標、データ条件、利用者と運用フロー、導入判断の基準を整理。生成AIや画像認識などを小さく検証する際の考え方を解説します。',
 };
 
-const insightUpdatedDates = new Map(resourceArticles.map(({slug,updatedAt}) => [slug,updatedAt]));
+// The December 4 release record confirms the initial publication of all 15 resources.
+const insightDates = new Map<string, { publishedAt?: string; updatedAt?: string }>(
+  resourceArticles.map(({slug,publishedAt,updatedAt}) => [slug,{publishedAt, updatedAt}]),
+);
+// Legacy articles existed by August 21 (6389f72); their exact publication dates
+// are not verified. Do not invent dates or restore the old blanket fallback.
 
 const detailRoutes = [
   ...solutionItems.map((item) => ({ path: `/solutions/${item.slug}`, title: `${item.title} | Specdest`, description: solutionSeoDescriptions[item.slug] })),
   ...challengeItems.map((item) => ({ path: `/challenges/${item.slug}`, title: `${item.title} | Specdest`, description: challengeSeoDescriptions[item.slug] })),
   ...caseItems.map((item) => ({ path: `/cases/${item.slug}`, title: `${item.title} | 導入事例 | Specdest`, description: caseSeoDescriptions[item.slug] })),
-  ...insightItems.map((item) => ({ path: `/insights/${item.slug}`, title: `${item.title} | システム開発・AI活用記事 | Specdest`, updatedAt: insightUpdatedDates.get(item.slug), description: insightSeoDescriptions[item.slug] ?? `${item.title}。システム開発・AI活用・業務改善の発注前に確認すべき実務ポイントを日本企業向けに整理します。` })),
+  ...insightItems.map((item) => ({ path: `/insights/${item.slug}`, title: `${item.title} | システム開発・AI活用記事 | Specdest`, ...insightDates.get(item.slug), description: insightSeoDescriptions[item.slug] ?? `${item.title}。システム開発・AI活用・業務改善の発注前に確認すべき実務ポイントを日本企業向けに整理します。` })),
   ...companyItems.filter((item)=>item.slug).map((item) => ({ path: `/company/${item.slug}`, title: `${item.title} | Specdest`, description: companySeoDescriptions[item.slug] })),
 ];
 export const siteRoutes = [...baseRoutes, ...detailRoutes];
@@ -835,8 +840,9 @@ const insightServiceLinks: Record<string,{to:string;label:string}[]> = {
 
 function InsightDetailPage({ item }: { item:{slug:string;title:string} }) {
   const detail = insightDetails[item.slug];
+  const dates = insightDates.get(item.slug);
   return <main className="subpage insight-detail-page">
-    <section className="subhero detail-hero"><div className="shell"><div className="breadcrumb"><Link to="/insights">お役立ち記事</Link><span>/</span><span>{item.title}</span></div><div className="eyebrow">実務ガイド</div><h1>{item.title}</h1><p>{detail.summary}</p><div className="case-facts"><span>{detail.target}</span><span>発行：<Link to="/company/profile">Specdest株式会社</Link></span>{detail.updatedAt && <span>更新日 <time dateTime={detail.updatedAt}>{detail.updatedAt.replace(/-/g,'.')}</time></span>}</div></div></section>
+    <section className="subhero detail-hero"><div className="shell"><div className="breadcrumb"><Link to="/insights">お役立ち記事</Link><span>/</span><span>{item.title}</span></div><div className="eyebrow">実務ガイド</div><h1>{item.title}</h1><p>{detail.summary}</p><div className="case-facts"><span>{detail.target}</span><span>発行：<Link to="/company/profile">Specdest株式会社</Link></span>{dates?.publishedAt && <span>公開日 <time dateTime={dates.publishedAt}>{dates.publishedAt.replace(/-/g,'.')}</time></span>}{dates?.updatedAt && <span>更新日 <time dateTime={dates.updatedAt}>{dates.updatedAt.replace(/-/g,'.')}</time></span>}</div></div></section>
     <section className="article-body section"><div className="shell article-layout"><aside><div className="eyebrow">Contents</div><nav className="article-toc" aria-label="この記事の目次">{detail.sections.map((section,index)=><a key={section.heading} href={`#section-${index+1}`}><span>{String(index+1).padStart(2,'0')}</span>{section.heading}</a>)}</nav><p>この記事は一般的な判断材料です。実際の進め方は、要件・業務内容・運用条件によって変わります。</p></aside><article>{detail.lead&&<p className="article-lead">{detail.lead}</p>}{detail.sections.map((section,index)=><section id={`section-${index+1}`} key={section.heading}><span>{String(index+1).padStart(2,'0')}</span><h2>{section.heading}</h2><p>{section.body}</p>{section.points && <ul>{section.points.map(point=><li key={point}>{point}</li>)}</ul>}{section.reference && <p>参考：<a className="text-link" href={section.reference.href}>{section.reference.label}</a></p>}</section>)}<div className="article-related"><strong>関連するページ</strong><div>{insightServiceLinks[item.slug]?.map(link=><Link key={link.to} to={link.to}>{link.label} ↗</Link>)}<Link to="/approach">ご支援の進め方 ↗</Link><Link to="/cases">導入事例 ↗</Link></div></div><div className="article-cta"><h2>要件が固まっていなくても相談できます。</h2><p>現状の業務・課題を伺い、システム化すべき部分、SaaSで足りる部分、AIや自動化が使える部分を整理します。</p><Link to="/contact">{detail.cta} ↗</Link></div></article></div></section>
   </main>;
 }
