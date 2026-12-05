@@ -25,7 +25,7 @@ Firebase project `specdest-lp` is used for hosting. The new corporate website is
 - Firebase Hosting sets `Cache-Control: no-cache, max-age=0, must-revalidate` for `/contact` so old HTML does not persist after deployment; fingerprinted JS/CSS remain cacheable.
 
 ## SEO
-Each public route is prerendered with real page content and unique metadata. Important routes must have unique title, description, canonical URL, and crawlable HTML.
+Each public route is prerendered with real page content and unique metadata. Important routes must have unique title, description, canonical URL, and crawlable HTML. The SEO audit checks exact canonical URLs and sitemap parity, rejects broken and redirected internal page links, and requires each public page except the homepage to have an inbound link from another page.
 
 Public routes include the main corporate sections, development/AI service pages, solution and challenge details, 12 case studies, 10 insights articles, company/contact and legal pages. The November 2026 build prerenders **50 routes**; run `npm run seo:audit` after each build to verify the actual route count and metadata.
 

@@ -1,5 +1,5 @@
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { trackEvent, trackPageView } from './analytics';
 import { resourceArticles } from './content/resourceArticles';
 
@@ -79,12 +79,12 @@ export const insightItems = [
 ];
 
 const siteImages: Record<string,string> = {
-  solutions:'/images/solutions/overview.jpg',
+  solutions:'/images/solutions/overview.webp',
   challenges:'/images/challenges/overview.webp',
   cases:'/images/cases/overview.webp',
-  company:'/images/company/company-overview.jpg',
+  company:'/images/company/company-overview.webp',
   contact:'/images/contact/contact-office.webp',
-  'ai-technology':'/images/solutions/ai-technology.jpg',
+  'ai-technology':'/images/solutions/ai-technology.webp',
   automation:'/images/solutions/automation.webp',
   'product-development':'/images/solutions/product-development.webp',
   'business-systems':'/images/solutions/business-systems.webp',
@@ -101,12 +101,12 @@ const siteImages: Record<string,string> = {
   'content-optimization':'/images/cases/content-optimization.webp',
   'ai-chatbot':'/images/cases/ai-chatbot.webp',
   'ecommerce-platform':'/images/cases/ecommerce-platform.webp',
-  'ios-search-ads-optimization':'/images/cases/ios-search-ads-optimization.jpg',
-  'advanced-rd-poc':'/images/cases/advanced-rd-poc.jpg',
+  'ios-search-ads-optimization':'/images/cases/ios-search-ads-optimization.webp',
+  'advanced-rd-poc':'/images/cases/advanced-rd-poc.webp',
   'shift-scheduling-system':'/images/cases/shift-scheduling-system.jpg',
   'line-chat-automation':'/images/cases/line-chat-automation.jpg',
-  'video-cv-platform':'/images/cases/video-cv-platform.jpg',
-  'stroller-sharing':'/images/cases/stroller-sharing.jpg',
+  'video-cv-platform':'/images/cases/video-cv-platform.webp',
+  'stroller-sharing':'/images/cases/stroller-sharing.webp',
   'medical-shift-management':'/images/cases/medical-shift-management.jpg',
   'company-about':'/images/company/about.jpg',
   'company-philosophy':'/images/company/philosophy.webp',
@@ -310,15 +310,19 @@ function Header() {
   </header>;
 }
 function Reveal({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const elements = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (entry.isIntersecting) entry.target.classList.add('visible');
-    }), { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-    elements.forEach((element) => observer.observe(element));
+    const element = ref.current;
+    if (!element || typeof IntersectionObserver !== 'function') return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      element.classList.add('visible');
+      observer.disconnect();
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    observer.observe(element);
     return () => observer.disconnect();
   }, []);
-  return <div className={`reveal ${className}`}>{children}</div>;
+  return <div ref={ref} className={`reveal ${className}`}>{children}</div>;
 }
 
 function Footer() {
@@ -851,10 +855,31 @@ function SubContact() {
   return <section className="sub-contact"><div className="shell sub-contact-inner"><div><div className="eyebrow blue">Contact</div><h2>課題がまだ整理されていなくても、<br/>そこから一緒に考えます。</h2></div><Link to="/contact">無料相談 ↗</Link></div></section>;
 }
 
+const businessDetailLinks: Partial<Record<string, {to:string;label:string}[]>> = {
+  'business-systems': [
+    {to:'/services/business-system-development',label:'業務システムの要件整理・受託開発'},
+    {to:'/insights/how-to-choose-system-development-company',label:'システム開発会社を選ぶときの確認項目'},
+  ],
+  'system-improvement': [
+    {to:'/services/business-system-development',label:'既存業務システムの改修・連携を相談する'},
+    {to:'/insights/legacy-system-modernization',label:'既存システムを残す範囲と刷新する範囲の決め方'},
+  ],
+  'improve-existing-system': [
+    {to:'/services/business-system-development',label:'既存業務システムの改修・連携を相談する'},
+    {to:'/insights/legacy-system-modernization',label:'既存システムを段階的に改善する方法'},
+  ],
+  'reduce-manual-work': [
+    {to:'/services/business-system-development',label:'手作業を減らす業務システム開発'},
+    {to:'/insights/excel-to-business-system',label:'Excelで続ける業務とシステム化する業務の見分け方'},
+  ],
+};
+
 function StructuredDetailPage({ eyebrow, title, parentPath, parentLabel, detail, imageKey, relatedGuides, buyerAnswers }: { eyebrow:string; title:string; parentPath:string; parentLabel:string; detail:ServiceDetail; imageKey:string; relatedGuides?: {to:string;label:string}[]; buyerAnswers?: BuyerAnswer[] }) {
+  const guides = relatedGuides ?? businessDetailLinks[imageKey];
+  const aiImage = imageKey === "ai-technology";
   return <main className="subpage">
     <section className="subhero detail-hero"><div className="shell"><div className="breadcrumb"><Link to={parentPath}>{parentLabel}</Link><span>/</span><span>{title}</span></div><div className="eyebrow">{eyebrow}</div><h1>{title}</h1><p>{detail.intro}</p></div></section>
-    <section className="detail-overview section"><div className="shell detail-visual-grid"><div className="detail-visual-copy"><div className="eyebrow">Why It Matters</div><h2>{(detail.perspectiveTitle ?? '技術の前に、\n目的と使い方を決める。').split('\n').map((line,i)=><span key={line}>{i>0&&<br/>}{line}</span>)}</h2><p className="lead">{detail.context}</p></div><div className="detail-visual-image"><img loading="lazy" decoding="async" src={siteImages[imageKey] ?? siteImages.challenges} alt={`${title}のサンプルイメージ`} /></div></div></section>
+    <section className="detail-overview section"><div className="shell detail-visual-grid"><div className="detail-visual-copy"><div className="eyebrow">Why It Matters</div><h2>{(detail.perspectiveTitle ?? '技術の前に、\n目的と使い方を決める。').split('\n').map((line,i)=><span key={line}>{i>0&&<br/>}{line}</span>)}</h2><p className="lead">{detail.context}</p></div><div className="detail-visual-image"><img loading="lazy" decoding="async" src={siteImages[imageKey] ?? siteImages.challenges} srcSet={aiImage ? "/images/solutions/ai-technology-960.webp 960w, /images/solutions/ai-technology.webp 1920w" : undefined} sizes={aiImage ? "(max-width: 640px) calc(100vw - 30px), (max-width: 980px) calc(100vw - 56px), min(calc(55vw - 70px), 720px)" : undefined} alt={`${title}のサンプルイメージ`} /></div></div></section>
     <section className="detail-approach section"><div className="shell"><div className="section-head"><div><div className="eyebrow">What We Do</div><h2>支援内容</h2></div><p>必要な部分だけを切り出すことも、設計から実装まで一貫して進めることも可能です。</p></div><div className="detail-point-grid">{detail.points.map((point,index)=><article key={point}><span>{String(index+1).padStart(2,'0')}</span><h3>{point}</h3></article>)}</div></div></section>
     <section className="deliverables section"><div className="shell"><div className="sub-intro-grid"><div><div className="eyebrow">Deliverables</div><h2>プロジェクトに応じて、<br/>必要な形まで。</h2></div><div className="deliverable-list">{detail.deliverables.map(item=><p key={item}><span>→</span>{item}</p>)}</div></div></div></section>
     {buyerAnswers && <section className="service-guides service-buyer-answers section"><div className="shell">
@@ -867,7 +892,7 @@ function StructuredDetailPage({ eyebrow, title, parentPath, parentLabel, detail,
     </div></section>}
     <ProcessSection />
     <RelatedCases slugs={detail.related}/>
-    {relatedGuides && <section className="service-guides section"><div className="shell"><div className="eyebrow">Further Reading</div><h2>関連するサービス・実務記事</h2><div className="service-guide-links">{relatedGuides.map(link=><Link key={link.to} to={link.to}>{link.label}<span>↗</span></Link>)}</div></div></section>}
+    {guides && <section className="service-guides section"><div className="shell"><div className="eyebrow">Further Reading</div><h2>関連するサービス・実務記事</h2><div className="service-guide-links">{guides.map(link=><Link key={link.to} to={link.to}>{link.label}<span>↗</span></Link>)}</div></div></section>}
     <SubContact />
   </main>;
 }
