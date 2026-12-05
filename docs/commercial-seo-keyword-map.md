@@ -62,4 +62,4 @@ Re-read `sc-domain:specdest.com` with the approved read-only account on Ubuntu M
 | Web System Development | No row returned | No row returned |
 | MVP Development | No row returned | No row returned |
 
-This is a small sample predating the December hub launch, not evidence of a title problem or a ranking trend. Compare the same filters and dimensions against final Dec 5–Jan 1 data when complete. Gateway auto-selection remains unresolved; this read used the explicit account, without changing authentication.
+This is a small sample predating the December hub launch, not evidence of a title problem or a ranking trend. Compare the same filters and dimensions against final Dec 5–Jan 1 data when complete. This baseline was captured using an explicitly selected account. After the approved Dec 5 provider update, the default-account gateway read also succeeded.
