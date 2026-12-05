@@ -65,3 +65,9 @@ Copied verbatim from the original Dec 4 baseline. These are a distinct cohort fr
 - **JP-03:** 社内マニュアルを検索できる生成AIチャットボットを小規模なPoCから始めたいです。日本で設計・開発を依頼できる会社を5社、根拠のURL付きで教えてください。
 
 Use one fresh conversation per prompt per engine. Log the exact date/time, mode and known locale; record a brand mention, official-domain citation URL or unavailable run separately. Repeat a positive observation once and report the repeat separately, not as an extra denominator. If the scheduled SD-E01 and SD-E04 subset is run, compare only those four original engine answers (0/4), not the full problem-led 0/8. Do not substitute MyCone prompts or web search snippets.
+
+### Dec 5 16:00 JST: live pages to watch for the matched problem subset
+
+- SD-E01: `/insights/email-pdf-to-excel-automation`; the live response has an opening section on defining Excel output columns and sections on input types and exception handling.
+- SD-E04: `/insights/internal-manual-search-guide`; the live response covers collecting question/official-answer pairs and comparing FAQ, existing search, and generative AI in that order.
+- Both URLs returned 200 with self-canonicals, body headings in the original HTML, and a link from `/insights`. These are plausible candidate citations, not evidence of index inclusion, retrieval or a citation. Score any visible official-domain citation and record its exact URL, even if it is different. No prompt run or change to the original denominator.
