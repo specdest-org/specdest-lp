@@ -1,6 +1,6 @@
 # SEO and external presence — status and recurring TODO
 
-Last reviewed: 2026-12-04, 22:30 JST. **This is the single source of truth for current Specdest organic SEO execution status.** The temporary Dec 4–7 sprint runs hourly at :30 JST, with the last check Monday at 08:30 JST. Outside the sprint, resume this workstream when requested.
+Last reviewed: 2026-12-05, 18:30 JST. **This is the single source of truth for current Specdest organic SEO execution status.** The temporary Dec 4–7 sprint runs hourly at :30 JST, with the last check Monday at 08:30 JST. Outside the sprint, resume this workstream when requested.
 
 ## Current status
 
@@ -12,7 +12,7 @@ Last reviewed: 2026-12-04, 22:30 JST. **This is the single source of truth for c
 | Case-study linkage | **Done** | 12 case detail pages link to their relevant service; the `/cases` index states some clients are confidential. |
 | Google indexing requests | **Requested by user** | Both core service pages requested; Google indexing outcome **not verified**. |
 | Production site | **Deployed** | Last verified live release: `3ffff1b`, Dec 4 JST. Later image and buyer-link improvements passed local checks but are not live. Documentation-only changes do not require deployment. |
-| Google Search Console analysis | **Baseline captured; refresh blocked** | The Dec 4, 22:30 JST retry returned a CLI error, not an empty report. Historical commercial query/page evidence is in `commercial-seo-keyword-map.md`; do not treat it as a current trend. |
+| Google Search Console analysis | **Baseline captured; refresh blocked** | The Dec 5, 18:30 JST Japan query×page retry for Nov 4–Dec 1 returned a CLI error, not an empty report. The old `commercial-seo-keyword-map.md` numbers are separate query and page aggregates, not joined data or current trends. |
 | GitHub corporate presence | **Done** | Website repository and `specdest-org` organization have Japanese descriptions and point to `https://specdest.com`; updates verified by GitHub API. |
 | Japanese external profiles | **TODO / not submitted** | Qiita and Zenn are candidates, subject to authorized company accounts. No new public listing was registered. |
 | International external profiles | **TODO / conditional** | Clutch and GoodFirms need verification of mandatory profile fields and company-only disclosures. |
@@ -27,7 +27,7 @@ Last reviewed: 2026-12-04, 22:30 JST. **This is the single source of truth for c
 | EXT-02 | P1 | User: account access; assistant: application/content | Create **Zenn Publication** `Specdest Tech` | Company-controlled Zenn account, publication acceptance; use original engineering articles and no private author/client information |
 | EXT-03 | P1 | Assistant, then user approval if needed | Produce technical posts for Qiita/Zenn | Confirm technical facts and publication permissions, no confidential projects or duplicate/link-spam content; track actual URLs only after published |
 | EXT-04 | P1 | Assistant, user supplies permission if available | Strengthen anonymous case studies, starting with AI chatbot, workflow platform and medical shift management | Publicly verifiable functionality/technical description; no private UI, metrics or reidentifying details without consent |
-| EXT-05 | P1 | Assistant | Review GSC after indexing and periodically thereafter | Fresh, comparable 28-day data; use query×page, track service impressions, clicks, conversions; record the date and delta before editing pages |
+| EXT-05 | P1 | Assistant | Review GSC after indexing and periodically thereafter | Compare final Web data Nov 4–Dec 1 vs Dec 5–Jan 1 (both 28 days, Pacific Time; omit both launch dates). Keep Japan query×page separate from property totals and GA4 conversions; note any later release inside the post-launch window before interpreting it |
 | EXT-06 | P2 | Assistant | Evaluate **Clutch** and **GoodFirms** | No mandatory submission/publication of CEO name, private address, personal contact, invented pricing or staff count; confirm any profile is live |
 | EXT-07 | P2 | Assistant | Find other reputable **Japanese** company-only media/directory opportunities | Confirm public field requirements before filling; prefer authentic editorial/industry mentions, avoid paid lead programs without authorization |
 | EXT-08 | P2 | User: permission; assistant: implementation | Obtain client-approved quotes, logos, measurable outcomes or screenshots | Explicit authorization for each asset and claim. Anonymous case improvements remain allowed if non-identifying and verified |
