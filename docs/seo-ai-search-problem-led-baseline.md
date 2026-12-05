@@ -1,6 +1,6 @@
 # Specdest AI search: problem-led buyer baseline
 
-Measured 2026-12-04 JST. Scope: Specdest only. The problem-led observations were recorded before the resource-hub release and reflect the then-live updated cases and service answers. See §6 for both subsequent releases.
+Measured 2026-12-04 JST. Scope: Specdest only. The problem-led observations were recorded before the resource-hub release and reflect the then-live updated cases and service answers. See §6 for the initial hub releases and subsequent measurement-relevant deployments.
 
 ## 1. Natural Japanese prompts
 
@@ -49,12 +49,13 @@ Keep the AI/automation FAQ, implementation flow, and reviewable resource hub as 
 
 - 2026-12-04 13:01:12 JST: Firebase production deployment completed and site verification began. Deployed source commit `fd05f483373b5ba92df8b5a8e42ebcafb4d678a2`.
 - Verified HTTP 200, expected canonical, article content, hub links and sitemap entries: `/insights`, `/insights/ai-implementation-faq`, `/insights/business-automation-faq`, `/insights/ai-automation-implementation-flow`, `/insights/line-intake-automation-design`. All 54 site pages passed the build SEO audit.
-- 2026-12-04 around 17:15 JST: 11 more guides shipped from `3ffff1b`, including the email/PDF workflow, internal manuals guide and PoC scorecard. Confirmed 65 live routes. Later sprint commits are local, not a new rollout; see `ai-resource-hub.md` for release notes.
+- 2026-12-04 around 17:15 JST: 11 more guides shipped from `3ffff1b`, including the email/PDF workflow, internal manuals guide and PoC scorecard. Confirmed 65 live routes.
+- 2026-12-05 21:45:54 JST: the approved combined rollout (`203b853`, Firebase `39f7fd18f25fecb5`) deployed the five-source AI referral classification and tagged landing-page fix. The separate 21:54:24 JST rollout (`7e6b197`, Firebase `7c53ec23c5e3e32f`) added article dates. The latter was still live at the Dec 6 06:00 JST check. The two AI service-to-guide links remain a separate unpublished candidate.
 - The pre-release dedicated Google AI report could not be exported: the available Search Analytics connector provides ordinary Web data, and the Search Console browser redirected to its sign-in entry page. Keep this metric unavailable, not zero. Use the documented prompt panel and referrals as independent baselines.
 
 ## 7. Referral measurement comparability
 
-The Nov 4–Dec 1 figure is a historical ChatGPT session-source baseline, not a count of all AI referrals. The local candidate extends the separate `ai_referral` event, so annotate its actual go-live time and do not compare totals across the instrumentation change. For provider trends, use equivalent post-release windows once the data finalizes. Keep the Jan 5 citation panel separate. Local Chromium confirmed event queuing with external requests blocked; production GA4 ingestion and reporting are not verified.
+The Nov 4–Dec 1 figure is a historical ChatGPT session-source baseline, not a count of all AI referrals. The separate `ai_referral` event was extended in the Dec 5 21:45:54 JST release; do not compare totals across this instrumentation boundary. For provider trends, use equivalent post-release windows once the data finalizes. Keep the Jan 5 citation panel separate. Local Chromium confirmed event queuing with external requests blocked; production GA4 ingestion and reporting are not verified.
 
 ## 8. Exact supplier-seeking prompts for the Jan 5 comparison
 
@@ -73,4 +74,4 @@ Use one fresh conversation per prompt per engine. Log the exact date/time, mode 
 - Both URLs returned 200 with self-canonicals, body headings in the original HTML, and a link from `/insights`. These are plausible candidate citations, not evidence of index inclusion, retrieval or a citation. Score any visible official-domain citation and record its exact URL, even if it is different. No prompt run or change to the original denominator.
 
 ### Dec 5 19:00 JST: tagged landing measurement
-The local candidate now retains the recognized `utm_source=chatgpt.com` in the page-view location, even without a browser referrer; it separately queues the AI referral event once. This avoids losing the known tag in the site's own payload. It does not establish GA4 session attribution, historic undercounting, or receipt in production. Unknown dotted source values and arbitrary query keys remain excluded.
+The then-local candidate retained the recognized `utm_source=chatgpt.com` in the page-view location, even without a browser referrer; it separately queues the AI referral event once. This avoids losing the known tag in the site's own payload. It does not establish GA4 session attribution, historic undercounting, or receipt in production. Unknown dotted source values and arbitrary query keys remain excluded. The fix shipped at the first Dec 5 release in §6; no post-release GA4 ingestion has been confirmed.
