@@ -192,3 +192,5 @@
 ## 2026-12-05 article publication dates
 
 - Added verified December 4 publication dates to the 15 published resource guides, with matching visible HTML and Article JSON-LD. Existing modification dates are retained. The 10 legacy articles remain undated because exact publication dates are not confirmed. The standard check now runs the article date regression test. Local build and SEO audit passed for all 65 routes; no deployment in this task.
+
+- Owner approved Git-history dates for the ten legacy articles. Their content first appears on August 20 JST (c14bf92, afb2358, f4bb98f), with the final body revision on the same date (2e5a316). Use 2026-08-20 for both dates as a historical proxy, not a separately verified deployment timestamp. All articles now require both dates in the regression check.

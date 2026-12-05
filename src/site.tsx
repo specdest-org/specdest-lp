@@ -185,8 +185,22 @@ const insightSeoDescriptions: Record<string,string> = {
 const insightDates = new Map<string, { publishedAt?: string; updatedAt?: string }>(
   resourceArticles.map(({slug,publishedAt,updatedAt}) => [slug,{publishedAt, updatedAt}]),
 );
-// Legacy articles existed by August 21 (6389f72); their exact publication dates
-// are not verified. Do not invent dates or restore the old blanket fallback.
+// Legacy dates use JST Git history as the owner-approved publication proxy.
+// First content: c14bf92, afb2358, f4bb98f; last body revision: 2e5a316.
+for (const slug of [
+  'how-to-choose-system-development-company',
+  'system-development-before-starting',
+  'business-system-failure-reasons',
+  'excel-to-business-system',
+  'generative-ai-business-introduction',
+  'ai-poc-before-development',
+  'business-automation-checklist',
+  'mvp-development-planning',
+  'legacy-system-modernization',
+  'system-requirements-before-rfp',
+]) {
+  insightDates.set(slug, {publishedAt: '2026-08-20', updatedAt: '2026-08-20'});
+}
 
 const detailRoutes = [
   ...solutionItems.map((item) => ({ path: `/solutions/${item.slug}`, title: `${item.title} | Specdest`, description: solutionSeoDescriptions[item.slug] })),

@@ -5,7 +5,7 @@ const sitemap = await readFile('dist/sitemap.xml', 'utf8');
 const paths = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), ([, url]) => new URL(url).pathname)
   .filter((path) => path.startsWith('/insights/'));
 let dated = 0;
-let undated = 0;
+
 
 for (const path of paths) {
   const html = await readFile('dist' + path + '/index.html', 'utf8');
@@ -27,15 +27,11 @@ for (const path of paths) {
   for (const date of [published, modified].filter(Boolean)) {
     assert.equal(new Date(date + 'T00:00:00Z').toISOString().slice(0, 10), date, path);
   }
-  if (published || modified) {
-    dated++;
-    assert.ok(published, path + ' publication date');
-    assert.ok(modified && modified >= published, path + ' modified date order');
-  } else {
-    undated++;
-  }
+  assert.ok(published, path + ' publication date');
+  assert.ok(modified && modified >= published, path + ' modified date order');
+  dated++;
 }
-assert.ok(dated >= 15, 'documented resource dates');
-assert.ok(undated <= 10, 'only legacy dates may remain unverified');
+assert.equal(dated, paths.length, 'all articles must have dates');
+assert.ok(dated >= 25, 'non-vacuous article coverage');
 console.log('Verified Article publisher and language on ' + paths.length + ' guides.');
-console.log('Verified Article update dates: ' + dated + ' matched, ' + undated + ' correctly omitted.');
+console.log('Verified Article update dates: ' + dated + ' matched.');
