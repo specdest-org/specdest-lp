@@ -11,7 +11,7 @@ Last reviewed: 2026-12-05, after restoring Google provider access. **This is the
 | Supporting articles | **Done — initial optimization** | Distinct snippets and contextual links from buyer-intent articles to services. |
 | Case-study linkage | **Done** | 12 case detail pages link to their relevant service; the `/cases` index states some clients are confidential. |
 | Google indexing requests | **Requested by user** | Both core service pages requested; Google indexing outcome **not verified**. |
-| Production site | **Deployed** | Last verified live release: `3ffff1b`, Dec 4 JST. Later image and buyer-link improvements passed local checks but are not live. Documentation-only changes do not require deployment. |
+| Production site | **Deployed and verified** | Dec 5 21:45:54 JST: source `203b853`, Firebase Hosting `39f7fd18f25fecb5`. All 65 public routes and 37 linked assets passed; prior version `2a4beee9e4c6b8c6` retained as rollback reference. |
 | Google Search Console analysis | **Base read access restored** | Japan query×page and URL Inspection verified via Base after setting the Ubuntu Mini provider default. Final data currently through Dec 3 PT; the two main services are indexed, but the two newer guides return URL unknown. See the keyword map for the baseline. |
 | GitHub corporate presence | **Done** | Website repository and `specdest-org` organization have Japanese descriptions and point to `https://specdest.com`; updates verified by GitHub API. |
 | Japanese external profiles | **TODO / not submitted** | Qiita and Zenn are candidates, subject to authorized company accounts. No new public listing was registered. |
