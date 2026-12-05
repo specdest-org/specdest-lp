@@ -20,3 +20,8 @@
 
 - Reran only SD-E01 (the original email/PDF-to-Excel question, exact wording) in one fresh guest ChatGPT conversation with Web Search enabled and one fresh guest Gemini conversation using default Auto mode. Locale was not controlled.
 - Result: 0/2 visible Specdest mentions and 0/2 official-domain citations, unchanged from the same Dec 4 prompt's 0/2. ChatGPT showed Microsoft Learn citations; Gemini's completed answer showed no visible source links. Both emphasized starting with a narrow, rules-based workflow and retaining human review for variable inputs. Keep this single-prompt checkpoint separate from the Jan 5 sample; it says nothing about the unreleased candidate, other prompts or actual citation volume.
+
+## 4. Dec 5 15:00 JST release checkpoint
+
+- Read-only Firebase Hosting check confirmed that the `live` channel still points to version `2a4beee9e4c6b8c6`, released Dec 4 at 17:15:29 JST. This identifies the current known-good version to record for a future rollback; no rollback was performed or tested. The separately tested candidate is still not deployed.
+- The Search Console read still returned CLI exit 2. GA4 and Drive did not return records on this retry (upstream unavailable). No new visibility data or site changes. The agreed measurement-first review remains the priority.
