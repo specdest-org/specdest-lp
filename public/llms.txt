@@ -8,8 +8,16 @@
 - [AI consulting and implementation](https://specdest.com/services/ai-automation-development): AI strategy, PoC, generative AI adoption, automation and implementation.
 - [Web system development](https://specdest.com/services/web-system-development): Custom web platforms and integrations.
 - [Case studies](https://specdest.com/cases): Selected development and AI project examples.
-- [Company profile](https://specdest.com/company): Company information.
+- [Company profile](https://specdest.com/company/profile): Company information.
 - [Contact](https://specdest.com/contact): Business inquiries.
+
+## Selected case studies
+- [Generative AI chatbot integration](https://specdest.com/cases/ai-chatbot): Integration into an existing web product; this is not presented as an internal document-search project.
+- [LINE intake and workflow integration](https://specdest.com/cases/line-chat-automation): Existing LINE intake connected to downstream business-system processing.
 
 ## Articles
 - [Insights](https://specdest.com/insights): Practical articles about system development and AI adoption.
+- [Generative AI implementation FAQ](https://specdest.com/insights/ai-implementation-faq): Initial use cases, data handling and criteria for moving beyond a trial.
+- [Business automation FAQ](https://specdest.com/insights/business-automation-faq): Choosing a task, handling failures and assessing results.
+- [AI and automation implementation flow](https://specdest.com/insights/ai-automation-implementation-flow): From scoping and a current-process baseline through testing and rollout.
+- [AI proof-of-concept evaluation scorecard](https://specdest.com/insights/ai-poc-evaluation-scorecard): Fictional example of how to evaluate an internal-search trial, not customer results.
