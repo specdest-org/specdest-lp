@@ -50,3 +50,16 @@ Relevant query signals: `ai 導入 支援 業務自動化` (42 impressions; avg.
 ## 2026-12-04 business-system discovery check
 
 Live body-link audit: effective links from the three existing buyer articles and the workflow case already point to the business-system service. Four distinct solution/challenge pages did not. The local candidate fills those four links to the existing commercial owner (/services/business-system-development) and points each page to a relevant existing procurement, modernization or Excel guide. No primary URL, keyword ownership, title, or Search Console baseline was changed.
+
+## Dec 5: Japan-only pre-launch baseline
+
+Re-read `sc-domain:specdest.com` with the approved read-only account on Ubuntu Mini: Nov 4–Dec 1 inclusive, Search Console final Web, Japan country filter, all devices. Property total (`DATE`) was 16 clicks / 94 impressions. Visible `QUERY,PAGE` rows covered only 46 impressions and no clicks, so do not use that sum instead of the property totals.
+
+| Service | Clicks / impressions in PAGE report | Visible query×page rows |
+| --- | ---: | ---: |
+| AI & Automation Development | 0 / 22 | 9 |
+| Business System Development | 0 / 9 | 5 |
+| Web System Development | No row returned | No row returned |
+| MVP Development | No row returned | No row returned |
+
+This is a small sample predating the December hub launch, not evidence of a title problem or a ranking trend. Compare the same filters and dimensions against final Dec 5–Jan 1 data when complete. Gateway auto-selection remains unresolved; this read used the explicit account, without changing authentication.
