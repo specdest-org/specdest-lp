@@ -194,3 +194,9 @@
 - Added verified December 4 publication dates to the 15 published resource guides, with matching visible HTML and Article JSON-LD. Existing modification dates are retained. The 10 legacy articles remain undated because exact publication dates are not confirmed. The standard check now runs the article date regression test. Local build and SEO audit passed for all 65 routes; no deployment in this task.
 
 - Owner approved Git-history dates for the ten legacy articles. Their content first appears on August 20 JST (c14bf92, afb2358, f4bb98f), with the final body revision on the same date (2e5a316). Use 2026-08-20 for both dates as a historical proxy, not a separately verified deployment timestamp. All articles now require both dates in the regression check.
+
+## 2026-12-05 22:00 JST 検索から相談までの導線
+
+- 本番 `7c53ec23c5e3e32f` の2ガイドには本文中の相談リンクがあり、遷移先も200。掲載済みの関連記事と事例を確認したところ、インデックス済みのAI開発サービスからメール/PDF転記と社内マニュアル検索の2ガイドへは直接リンクがなかった。
+- 既存の業務自動化ガイド一覧に転記ガイドを追加し、マニュアル検索の質問からは専用ガイドへ案内。既存PoCガイドは関連記事に残し、LINE事例や相談リンクも維持。両ガイドから相談ページへの導線と65ページのローカル監査が通過。問い合わせ送信、インデックス申請、公開は行っていない。
+- 今回は受信メールを再確認せず、SEO側の集計を参照。サイトフォームの既知の集計は11月4日〜12月5日JSTで7件（営業6、テスト1、対象案件0）。公開メールアドレスの別経路は未確認。検索表示やクリックを案件と数えない。

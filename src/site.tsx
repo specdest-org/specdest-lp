@@ -757,7 +757,7 @@ const serviceBuyerAnswers: Record<string, BuyerAnswer[]> = {
     {
       question: '社内マニュアルを検索する生成AIチャットボットは、PoCから相談できますか？',
       answer: 'はい。まず一部の文書とよくある質問を使い、社内文書を探して回答に使う方式（RAG）を検証できます。回答の正しさ、参照元を示せるか、閲覧権限を守れるか、根拠がない質問に回答を控えられるかを評価してから、本開発の範囲を判断します。',
-      link: { to: '/insights/ai-poc-before-development', label: 'AI PoCの評価条件と本開発への進め方' },
+      link: { to: '/insights/internal-manual-search-guide', label: '社内マニュアル検索の進め方とAIを使う判断基準' },
     },
   ],
   'business-system-development': [
@@ -801,6 +801,7 @@ function SeoServicePage({ slug }: { slug:string }) {
       { to: '/insights/generative-ai-business-introduction', label: '生成AIを業務に導入する方法' },
       { to: '/insights/ai-implementation-faq', label: '企業の生成AI導入FAQ' },
       { to: '/insights/business-automation-faq', label: '業務自動化FAQ' },
+      { to: '/insights/email-pdf-to-excel-automation', label: 'メール・PDFからExcelへの転記を自動化する方法' },
       { to: '/insights/ai-automation-implementation-flow', label: 'AI・業務自動化の導入フロー' },
       { to: '/insights/ai-poc-before-development', label: 'AI PoCを本開発につなげる進め方' },
       { to: '/insights/ai-poc-evaluation-scorecard', label: 'AI PoCの評価表と中止条件' },
