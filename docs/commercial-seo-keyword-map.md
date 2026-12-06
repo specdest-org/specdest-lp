@@ -82,3 +82,9 @@ This is a small sample predating the December hub launch, not evidence of a titl
   `system-requirements-before-rfp`) indexed as their exact canonical URLs.
   Live HTML links each guide to Business Systems and Contact, so preserve
   ownership and wait for joined query × page data before editing snippets.
+
+- Dec 7, 03:30 JST: the four live service pages have distinct titles and
+  descriptions. In the Jan 7 Japan Web query × page review, check whether
+  relevant queries repeatedly land on both Business Systems and Web Systems
+  before considering a rewrite. Similar wording alone is not evidence of
+  competing pages; keep a missing or sparse sample inconclusive.
