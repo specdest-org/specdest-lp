@@ -69,3 +69,10 @@ This is a small sample predating the December hub launch, not evidence of a titl
   Google last crawled these pages before the Dec 6 20:09 JST buyer-path
   release. Keep them separate from the two AI guides' earlier unknown status;
   sitemap fetches do not update index evidence by themselves.
+
+- Dec 6, 22:30 JST: closed the legacy cost URL follow-up for this pair.
+  Search Console reports the old URL as a redirect and the replacement
+  `/insights/system-development-before-starting` indexed on its own canonical.
+  The live redirect remains one 301 and the destination connects to Business
+  Systems and Contact. Retain the redirect; historical impressions at the old
+  URL are not a current rank or a reason to revive price-led copy.
