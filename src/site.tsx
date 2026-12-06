@@ -517,6 +517,10 @@ const solutionDetails: Record<string,ServiceDetail> = {
 };
 
 const solutionGuideLinks: Partial<Record<string, {to:string;label:string}[]>> = {
+  'product-development': [
+    {to:'/services/mvp-development',label:'MVP開発・新規サービス開発の支援内容'},
+    {to:'/insights/mvp-development-planning',label:'MVP開発で最初に決めること'},
+  ],
   'ai-technology': [
     {to:'/insights/internal-manual-search-guide',label:'社内文書の検索でAIを導入する前の確認項目'},
     {to:'/insights/ai-poc-evaluation-scorecard',label:'AI PoCの評価表と中止条件'},
@@ -792,6 +796,9 @@ const challengeBuyerAnswers: Partial<Record<string, BuyerAnswer[]>> = {
 function SeoServicePage({ slug }: { slug:string }) {
   const page = seoServicePages[slug];
   const relatedGuides: Record<string,{to:string;label:string}[]> = {
+    'mvp-development': [
+      { to: '/insights/mvp-development-planning', label: 'MVP開発で最初に決めること' },
+    ],
     'business-system-development': [
       { to: '/insights/how-to-choose-system-development-company', label: 'システム開発会社の選び方' },
       { to: '/insights/system-development-before-starting', label: 'システム開発を始める前に考えること' },

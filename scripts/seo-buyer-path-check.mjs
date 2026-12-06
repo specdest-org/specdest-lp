@@ -19,3 +19,16 @@ for (const guide of guides) {
   assert.ok((await mainLinks(guide)).has('/contact'), guide + ' missing contextual link to Contact');
 }
 console.log('Verified both rendered AI service → buyer guide → Contact paths.');
+
+const productSolution = '/solutions/product-development';
+const mvpService = '/services/mvp-development';
+const mvpGuide = '/insights/mvp-development-planning';
+for (const [from, destinations] of [
+  [productSolution, [mvpService, mvpGuide]],
+  [mvpService, [mvpGuide]],
+  [mvpGuide, [mvpService, '/contact']],
+]) {
+  const links = await mainLinks(from);
+  for (const to of destinations) assert.ok(links.has(to), from + ' missing contextual link to ' + to);
+}
+console.log('Verified rendered Product Development → MVP service/guide → Contact paths.');
