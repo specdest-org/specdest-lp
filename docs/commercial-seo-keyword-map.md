@@ -76,3 +76,9 @@ This is a small sample predating the December hub launch, not evidence of a titl
   The live redirect remains one 301 and the destination connects to Business
   Systems and Contact. Retain the redirect; historical impressions at the old
   URL are not a current rank or a reason to revive price-led copy.
+
+- Dec 6, 23:30 JST: URL Inspection confirms all three supporting intent
+  pages (`how-to-choose-system-development-company`, `excel-to-business-system`,
+  `system-requirements-before-rfp`) indexed as their exact canonical URLs.
+  Live HTML links each guide to Business Systems and Contact, so preserve
+  ownership and wait for joined query × page data before editing snippets.
