@@ -256,3 +256,5 @@
 
 - 08:30のSEOブラウザー確認で、送信保留中の二重送信防止、失敗時の入力保持、再送が通過。バックエンドは模擬応答のみで実際のメール受信は検証していない。両ブランチを組み合わせたコードと配信対象は08:00の検証ツリーから変更なし（文書のみ変更）。
 - 現在の公開版は `7c53ec23c5e3e32f`。次の公開候補はAIサービスからメール/PDF転記・社内マニュアル検索の2ガイドへのリンクと、Contactフォームの二重送信防止。公開承認後は、最新の本番を再照合し、2ガイドへの導線と全体のチェックを行う。実問い合わせや計測イベントを送らない。LINE事例の証拠は別途。今回は配信、マージ、受信再確認なし。
+
+- Dec 6, 09:05:52 JST: published the approved AI service links to both buyer guides and the Contact duplicate-submit fix from `fd80488` (Firebase `9331cdfbe5e8003a`; previous `7c53ec23c5e3e32f`). Live smoke passed 65 URLs, 37 assets, six redirects and two 404s. Four targeted pages and both bundles matched the tested build byte-for-byte. The form behavior was verified separately with the backend mocked; no test inquiry or sitemap submission. Annotate this release separately in the Jan 7 comparison. This is a release check, not evidence of discovery, ranking, or inquiry growth.
