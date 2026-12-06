@@ -35,4 +35,15 @@ Referral attribution:
 
 ## SEO reporting cadence
 
-GA4 events are instrumentation, not evidence of ranking or conversion improvement by themselves. Compare Google Search Console query/page impressions, clicks and positions with qualified GA4 contact actions when reviewing SEO. See [`seo-status-and-todo.md`](seo-status-and-todo.md); reviews are ad hoc when the user resumes the workstream, not an automated recurring report.
+The primary outcome is unique qualified project inquiries received in the
+business mailbox. Do not classify GA4 actions as qualified. In Hosting
+`65f5def8cea4b947`, `cta_click` records a Contact link click,
+`contact_view` records a Contact route view, and `contact_submit` is
+queued after the form provider returns application-level success. None
+proves inbox delivery. Keep email and phone link clicks as separate
+diagnostics. Compare Search Console measures, GA4 actions and the dated
+mailbox count separately in the Jan 7 SEO review. If analyzing drop-off,
+use equivalent periods and compatible dimensions; do not divide unrelated
+raw event totals to infer a unique-user funnel. Exclude the known QA mail
+from qualified inquiries, without subtracting an unverified GA4 event.
+See [SEO status](seo-status-and-todo.md).
