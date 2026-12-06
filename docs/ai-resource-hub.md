@@ -258,3 +258,17 @@
 - 現在の公開版は `7c53ec23c5e3e32f`。次の公開候補はAIサービスからメール/PDF転記・社内マニュアル検索の2ガイドへのリンクと、Contactフォームの二重送信防止。公開承認後は、最新の本番を再照合し、2ガイドへの導線と全体のチェックを行う。実問い合わせや計測イベントを送らない。LINE事例の証拠は別途。今回は配信、マージ、受信再確認なし。
 
 - Dec 6, 09:05:52 JST: published the approved AI service links to both buyer guides and the Contact duplicate-submit fix from `fd80488` (Firebase `9331cdfbe5e8003a`; previous `7c53ec23c5e3e32f`). Live smoke passed 65 URLs, 37 assets, six redirects and two 404s. Four targeted pages and both bundles matched the tested build byte-for-byte. The form behavior was verified separately with the backend mocked; no test inquiry or sitemap submission. Annotate this release separately in the Jan 7 comparison. This is a release check, not evidence of discovery, ranking, or inquiry growth.
+
+## 2026-12-06 20:09 JST 公開
+
+- オーナーが承認した3差分だけを本番ソースに適用し、`6feec76` を
+  Hosting `65f5def8cea4b947` として公開した。メール/PDFと社内マニュアル
+  の2ガイドに最初の相談で伝える内容を記載し、PDFガイドにサービスへの
+  戻りリンクを追加。既存のプロダクト開発案内からMVPサービス・計画ガイド
+  に進めるようにした。新規記事、事例素材、依存関係、計測、フォーム設定の変更なし。
+- 凍結ロックのビルド、65ルート・構造化パンくず、25記事の発行元/日付、
+  16件の参照計測テスト、Hostingエミュレーターの65ページ/37アセット/
+  6転送/2件の404が合格。本番7ページとJS/CSSが承認済みビルドとバイト一致。
+  実送信、受信再集計、Googleへの登録操作は行っていない。
+- 12月6日09:05 JSTのAIガイド導線/フォーム修正と別の配信。
+  1月の比較で日付を区別し、掲載や相談の増加をこの検証から推定しない。

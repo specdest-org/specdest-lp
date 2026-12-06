@@ -77,3 +77,9 @@ Use one fresh conversation per prompt per engine. Log the exact date/time, mode 
 The then-local candidate retained the recognized `utm_source=chatgpt.com` in the page-view location, even without a browser referrer; it separately queues the AI referral event once. This avoids losing the known tag in the site's own payload. It does not establish GA4 session attribution, historic undercounting, or receipt in production. Unknown dotted source values and arbitrary query keys remain excluded. The fix shipped at the first Dec 5 release in §6; no post-release GA4 ingestion has been confirmed.
 
 - Dec 6, 09:05:52 JST: published the approved AI service links to both buyer guides and the Contact duplicate-submit fix from `fd80488` (Firebase `9331cdfbe5e8003a`; previous `7c53ec23c5e3e32f`). Live smoke passed 65 URLs, 37 assets, six redirects and two 404s. Four targeted pages and both bundles matched the tested build byte-for-byte. The form behavior was verified separately with the backend mocked; no test inquiry or sitemap submission. Annotate this release separately in the Jan 7 comparison. This is a release check, not evidence of discovery, ranking, or inquiry growth.
+
+- Dec 6, 20:09 JST: approved buyer-path Hosting release `65f5def8cea4b947`
+  from `6feec76` clarified first-consultation details on the two AI guides,
+  linked the PDF guide to its service, and connected the existing MVP path.
+  No analytics, Contact form, case evidence, URL, or submission changed.
+  Mark separately from the morning release in the Jan 5/7 comparisons.
