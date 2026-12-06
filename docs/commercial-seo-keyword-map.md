@@ -49,7 +49,7 @@ Relevant query signals: `ai 導入 支援 業務自動化` (42 impressions; avg.
 
 ## 2026-12-04 business-system discovery check
 
-Live body-link audit: effective links from the three existing buyer articles and the workflow case already point to the business-system service. Four distinct solution/challenge pages did not. The local candidate fills those four links to the existing commercial owner (/services/business-system-development) and points each page to a relevant existing procurement, modernization or Excel guide. No primary URL, keyword ownership, title, or Search Console baseline was changed.
+Live body-link audit: effective links from the three existing buyer articles and the workflow case already point to the business-system service. Four distinct solution/challenge pages did not. The candidate added all four links to the existing commercial owner (/services/business-system-development) and added existing procurement, modernization or Excel guides. Dec 6 16:30 JST: these links are verified in live release `9331cdfbe5e8003a`; every linked guide also points to the service and Contact. No primary URL, keyword ownership, title, or Search Console baseline was changed.
 
 ## Dec 5: Japan-only pre-launch baseline
 
