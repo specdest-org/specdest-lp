@@ -63,3 +63,9 @@ Re-read `sc-domain:specdest.com` with the approved read-only account on Ubuntu M
 | MVP Development | No row returned | No row returned |
 
 This is a small sample predating the December hub launch, not evidence of a title problem or a ranking trend. The Jan 7 review keeps Dec 5–Jan 1 inclusive (Pacific) as the original 28-day rollout window. Dec 5 Pacific includes hours before the guide/Contact release. If FINAL coverage is available, also compare Dec 6–Jan 2 Pacific as the first full 28-day window after that release, using the same filters and dimensions and reporting both windows separately. Annotate later releases; neither window establishes causality. This baseline was captured using an explicitly selected account. After the approved Dec 5 provider update, the default-account gateway read also succeeded.
+
+- Dec 6 index baseline: the Product Development solution plus MVP and Web
+  System Development services are indexed under their exact live canonicals.
+  Google last crawled these pages before the Dec 6 20:09 JST buyer-path
+  release. Keep them separate from the two AI guides' earlier unknown status;
+  sitemap fetches do not update index evidence by themselves.
