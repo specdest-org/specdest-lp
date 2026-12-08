@@ -59,7 +59,7 @@ Privacy-filtered query rows may not add to page totals.
 
 ## 2026-12-04 business-system discovery check
 
-Live body-link audit: effective links from the three existing buyer articles and the workflow case already point to the business-system service. Four distinct solution/challenge pages did not. The local candidate fills those four links to the existing commercial owner (/services/business-system-development) and points each page to a relevant existing procurement, modernization or Excel guide. No primary URL, keyword ownership, title, or Search Console baseline was changed.
+Live body-link audit: effective links from the three existing buyer articles and the workflow case already point to the business-system service. Four distinct solution/challenge pages did not. The candidate added all four links to the existing commercial owner (/services/business-system-development) and added existing procurement, modernization or Excel guides. Dec 6 16:30 JST: these links are verified in live release `9331cdfbe5e8003a`; every linked guide also points to the service and Contact. No primary URL, keyword ownership, title, or Search Console baseline was changed.
 
 ## Dec 5: Japan-only pre-launch baseline
 
@@ -72,5 +72,29 @@ Re-read `sc-domain:specdest.com` with the approved read-only account on Ubuntu M
 | Web System Development | No row returned | No row returned |
 | MVP Development | No row returned | No row returned |
 
-This is a small sample predating the December hub launch, not evidence of a title problem or a ranking trend. Compare the same filters and dimensions against final Dec 5–Jan 1 data when complete. Gateway auto-selection remains unresolved; this read used the explicit account, without changing authentication.
+This is a small sample predating the December hub launch, not evidence of a title problem or a ranking trend. The Jan 7 review keeps Dec 5–Jan 1 inclusive (Pacific) as the original 28-day rollout window. Dec 5 Pacific includes hours before the guide/Contact release. If FINAL coverage is available, also compare Dec 6–Jan 2 Pacific as the first full 28-day window after that release, using the same filters and dimensions and reporting both windows separately. Annotate later releases; neither window establishes causality. This baseline was captured using an explicitly selected account. After the approved Dec 5 provider update, the default-account gateway read also succeeded.
 
+- Dec 6 index baseline: the Product Development solution plus MVP and Web
+  System Development services are indexed under their exact live canonicals.
+  Google last crawled these pages before the Dec 6 20:09 JST buyer-path
+  release. Keep them separate from the two AI guides' earlier unknown status;
+  sitemap fetches do not update index evidence by themselves.
+
+- Dec 6, 22:30 JST: closed the legacy cost URL follow-up for this pair.
+  Search Console reports the old URL as a redirect and the replacement
+  `/insights/system-development-before-starting` indexed on its own canonical.
+  The live redirect remains one 301 and the destination connects to Business
+  Systems and Contact. Retain the redirect; historical impressions at the old
+  URL are not a current rank or a reason to revive price-led copy.
+
+- Dec 6, 23:30 JST: URL Inspection confirms all three supporting intent
+  pages (`how-to-choose-system-development-company`, `excel-to-business-system`,
+  `system-requirements-before-rfp`) indexed as their exact canonical URLs.
+  Live HTML links each guide to Business Systems and Contact, so preserve
+  ownership and wait for joined query × page data before editing snippets.
+
+- Dec 7, 03:30 JST: the four live service pages have distinct titles and
+  descriptions. In the Jan 7 Japan Web query × page review, check whether
+  relevant queries repeatedly land on both Business Systems and Web Systems
+  before considering a rewrite. Similar wording alone is not evidence of
+  competing pages; keep a missing or sparse sample inconclusive.
