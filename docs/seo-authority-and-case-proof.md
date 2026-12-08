@@ -2,6 +2,39 @@
 
 Updated: 2026-11-07. **Current TODO/status belongs in `seo-status-and-todo.md`**; this document records candidate/evidence reasoning. Commercial rankings and the baseline Search Console numbers are documented in `commercial-seo-keyword-map.md`.
 
+## 2026-12-08 — Sprint day 1: all-case evidence audit
+
+Scope: public case content in `src/site.tsx` at `0fb30c1` (production content unchanged since Dec 6 release) and direct HTTPS GET of all 12 live case URLs. All returned 200, exposed service links, the case evidence section and the explicit illustrative-image disclaimer. The website content is first-party evidence, not independent customer validation. No private source repos, actual customer screenshots, approvals or outcome records inspected. Treat unknown delivery/use or outcomes as unknown; ongoing development periods do not establish production use. No new disclosure is authorized.
+
+| Case slug | Publicly described implementation / context | Public evidence boundary and strongest next asset | Sprint priority |
+| --- | --- | --- | --- |
+| line-chat-automation | LINE intake linked to downstream processing; ongoing engagement since 2018; existing three-stage public-facts diagram | Confirm actual downstream functions, input/output and handoff or deployment stage; approved non-identifying architecture/flow. No PDF/Excel equivalence or measured savings demonstrated. | P0 |
+| ai-chatbot | AI context, existing web feature integration, answer presentation; support since 2025 | Approved architecture or concrete implemented AI integration and verified delivery stage. RAG, production use and metrics explicitly outside current disclosure. | P0 |
+| medical-shift-management | Node.js/React web system; clinic, shift and payment management described | Approved anonymized module/workflow map, implementation or operational status. No claim of Excel migration, actual patient data or measured outcome. | P0 |
+| workflow-platform | Continuous web/workflow platform development since 2023 | Identify one actual shipped business workflow and its data/roles; no precise order/inventory migration or outcome established. | P1 |
+| advanced-rd-poc | C++/OpenCV/OCR/IoT technical experiments and prototypes | Confirm which OCR input/output and evaluation were actually tested; PoC only unless separately substantiated. No customer PDF-to-Excel production implementation demonstrated. | P1 |
+| ecommerce-platform | Ongoing EC platform/master-data team and operating functions since 2023 | Confirm concrete master-data integration or delivered workflow; not evidence of spreadsheet migration. | P2 |
+| shift-scheduling-system | Shift creation, work conditions, management functions | Approved real rules/data-flow example; actual predecessor system and adoption unknown. | P2 |
+| stroller-sharing | Node.js/React Native/IoT; rental, payment, inventory and box remote control | Approved lifecycle architecture; relevant integration/inventory experience, not SME order migration. | P2 |
+| ios-search-ads-optimization | Node.js/React; campaign management, keyword recommendations and analytics | Approved decision workflow or recommendation evaluation; no performance improvement metric verified. | P2 |
+| content-optimization | Long-term web/app optimization product support since 2018 | Client-approved product reference or shipped functionality; no independent testimonial or outcome metric. | P2 |
+| dog-face-recognition-ai | Computer vision R&D, iterative evaluation and development since 2021 | Approved evaluation method/milestone; no accuracy, granted patent or production claim. | P2 |
+| video-cv-platform | Node.js/React; video CV, interviews, payment and evaluation | Approved recruitment workflow or shipped module reference; no adoption or commercial outcome verified. | P2 |
+
+### Competitor evidence (Dec 8 public search, not another AI panel)
+
+- JP-01 baseline cited SAiLabs: https://corp.sai-labs.co.jp/cases/ — page self-reports 77 examples, describes specific workflows, scope and operating stage; anonymous cases are viable. It also has demonstrations; no reason to imitate pricing or volume.
+- JP-02 baseline cited 東洋: https://system.toyo-group.co.jp/case — specific before/after example for a 20-person manufacturer, Excel/manual order and delivery tracking replaced with a system and barcode inspection; qualitative reduction in input burden/errors is provider-reported.
+- JP-03 baseline cited Classmethod: https://classmethod.jp/cases/imv-rag/ — named IMV case, internal RAG in Google Chat, two-month development stated by provider.
+- Additional ordinary web-search results (not actual AI citations or verified Google Japan rankings): https://www.itochuiis.co.jp/service/hojin/agent/dx-all/2050/ describes a concrete Excel inventory discrepancy; https://www.iftc-svc.co.jp/case/RAG_case_01.html describes Slack/RAG knowledge retrieval; https://www.gugen-hd.com/works/enterprise-document-rag-poc describes a document-search PoC. These reinforce buyer-intent specificity, not a proven AI selection mechanism.
+- Dec 8 JP-03 recorded FLY and スグレル as named providers but exact citation URLs are not preserved. Do not count independently located service URLs as AI citations. No complete competitor transcript set exists in the inspected records.
+
+### Decision and next execution gate
+
+Start with LINE: it is the closest existing evidence for workflow automation, with a real published flow and long engagement. Ask internally whether one non-identifying downstream input/output or implemented integration can be substantiated and cleared. In parallel, check whether the AI chatbot actually used document search and whether the medical case had an actual migration/integration workflow. If no new facts are available, do not restate the same claims or add invented detail. Medical is prioritized over the general workflow platform because the current page names concrete business modules.
+
+If the RAG evidence gap remains after the audit, propose one company-owned small internal-document-search demo with synthetic materials, source references, abstention and a fixed evaluation set. A demo is not customer evidence. Do not build or publish until the next scope gate is approved. No external outreach, code change, new content, release, indexing request or AI-panel rerun in this pass.
+
 ## Changes completed in this pass
 
 - Each of the 12 existing case-study pages now links back to one relevant, published service page. This reinforces the connection between actual work and commercial services without inventing results or customer identities.

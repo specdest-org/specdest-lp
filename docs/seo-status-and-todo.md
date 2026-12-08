@@ -28,6 +28,12 @@ Last reviewed: 2026-12-08. The Dec 4–7 sprint is closed. Maintain this shared 
 - Dec 4 and Dec 8 matched AI panels: supplier-seeking 0/6 and problem-led 0/8 mentions and citations in each run. No further articles recommended absent new evidence. Keep Jan 5 matched panel and Jan 7 traffic review; use Dec 7–Jan 3 PT for conservative fully post-release GSC comparison if final data available. Prioritize approved, verified problem-specific evidence; do not invent project claims or seek client permission via unsolicited outreach.
 - Technical release integration passed 65 routes, 37 assets, 25 articles, 16 referral tests, six redirects, two intentional 404s and 123 byte-identical build files. Git-only consolidation; no redeployment. The two unpublished public candidates remain separate.
 
+## Dec 8 — 14-day sprint day 1
+
+- Completed the 12-case public evidence audit and rechecked the three preserved competitor citation URLs plus ordinary public search comparators. All 12 live case routes returned HTTP 200. Full evidence matrix and source distinctions: [seo-authority-and-case-proof.md](seo-authority-and-case-proof.md).
+- Next proof candidates (in order): LINE downstream integration, AI chatbot implemented architecture/stage, medical shift management modules/workflow. New client-specific evidence and disclosure permissions are not verified; no public edits or deployment. Conditional demo: internal-document RAG only if real evidence remains unavailable and scope is approved.
+- Existing Dec 8 measurement checkpoint remains the latest comparable baseline used for this pass; no repeat analytics/inbox/indexing pull or AI prompt run. Keep Jan 5/7 reviews. Continue independent work if a source is unavailable; actual Slack delivery is separately tracked in the access preflight.
+
 ## Backlog (in priority order)
 
 | ID | Priority | Owner | Action | Prerequisite / completion condition |
@@ -35,7 +41,7 @@ Last reviewed: 2026-12-08. The Dec 4–7 sprint is closed. Maintain this shared 
 | EXT-01 | P1 | User: account access; assistant: application | Create **Qiita Organization** with company bio and official link | Two authorized Qiita users, verified account login, privacy-safe profile; **done only when the organization is live and verified** |
 | EXT-02 | P1 | User: account access; assistant: application/content | Create **Zenn Publication** `Specdest Tech` | Company-controlled Zenn account, publication acceptance; use original engineering articles and no private author/client information |
 | EXT-03 | P1 | Assistant, then user approval if needed | Produce technical posts for Qiita/Zenn | Confirm technical facts and publication permissions, no confidential projects or duplicate/link-spam content; track actual URLs only after published |
-| EXT-04 | P1 | Assistant, user supplies permission if available | Strengthen anonymous case studies, starting with AI chatbot, workflow platform and medical shift management | Publicly verifiable functionality/technical description; no private UI, metrics or reidentifying details without consent |
+| EXT-04 | P1 | Assistant, user supplies permission if available | Strengthen anonymous case studies, starting with LINE automation, AI chatbot and medical shift management | Publicly verifiable functionality/technical description; no private UI, metrics or reidentifying details without consent |
 | EXT-05 | P1 | Assistant | Review GSC after indexing and periodically thereafter | Compare final Web data Nov 4–Dec 1 vs Dec 5–Jan 1 (both 28 days, Pacific Time; omit both launch dates). Keep Japan query×page separate from property totals and GA4 conversions; note any later release inside the post-launch window before interpreting it |
 | EXT-06 | P2 | Assistant | Evaluate **Clutch** and **GoodFirms** | No mandatory submission/publication of CEO name, private address, personal contact, invented pricing or staff count; confirm any profile is live |
 | EXT-07 | P2 | Assistant | Find other reputable **Japanese** company-only media/directory opportunities | Confirm public field requirements before filling; prefer authentic editorial/industry mentions, avoid paid lead programs without authorization |
