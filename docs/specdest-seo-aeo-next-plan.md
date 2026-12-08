@@ -2,6 +2,28 @@
 
 Reviewed Dec 5, 2026 JST. Scope: specdest.com, Japan as the primary market. This is a plan, not permission to make another release, submit indexing requests, run production debug visits or publish customer evidence.
 
+## 2026-12-08 — Proposed 90-day improvement plan
+
+This section supersedes the older action sequence below where they conflict. The historical observations remain for provenance. This is a proposed plan, not authorization to deploy, disclose client evidence, contact third parties, register accounts or spend money.
+
+**Primary outcome:** qualified Japanese B2B development inquiries, deduplicated and verified in the business inbox. Initial working milestone: one qualified inbound inquiry per month, not a forecast or SEO-attributed target. Track actual source only when supported.
+
+**Evidence baseline:** Dec 4 and Dec 8 matched panels each recorded 0/6 supplier-seeking and 0/8 problem-led mentions and citations. Dec 8 audit confirmed the live technical foundation and documented competitor evidence differences. The original baseline preserves SAiLabs' case collection, 東洋's workflow migration cases, and Classmethod's specific internal RAG case; FLY and スグレル were recorded as named Dec 8 providers but their exact cited URLs were not preserved. No causal ranking claim. GSC worldwide final Web comparison Oct 11–Nov 7 vs Nov 8–Dec 5: 15→16 clicks, 91→105 impressions; sample too small for causal conclusions. Japan-filtered results are required for commercial decisions.
+
+| Window (JST) | Workstream | Deliverable / completion gate |
+| --- | --- | --- |
+| Dec 8–15 | P0: audit all 12 existing case studies; map evidence to AI workflow automation, business systems/Excel migration and internal knowledge search | Evidence matrix: actual problem, implemented scope, integrations, architecture, delivery status, outcome, evidence source and disclosure permission; identify up to three strongest proof assets. Never infer RAG or Excel migration from adjacent experience. |
+| Dec 15–25 | P1: fill the highest-value missing evidence | Prefer approved actual case proof. If unavailable, propose one small reproducible company-owned demo (PDF-to-Excel, internal-document RAG, or order management; select using buyer fit and feasibility). Document architecture, synthetic/public inputs, output, tests and limitations. Label demo as such. Reuse existing case/service/guide paths; do not publish all three by default. |
+| Dec 15–Jan 4 | P1: Japanese external credibility | Identify genuine client/partner references first; seek explicit approval for one relevant external mention. Prepare one original engineering note for Zenn or Qiita using an authorized company-controlled publication arrangement; check privacy and acceptance rules before publishing. No bulk directory submissions, paid listings or duplicate content. |
+| Jan 5 / Jan 7 | Matched review | Jan 5: seven fixed Japanese prompts on ChatGPT Search and Gemini; preserve exact named providers, visible citation URLs, source types, completion and settings. Jan 7: Japan GSC query × page, finalized matched windows (prefer Dec 7–Jan 3 PT for post-release sensitivity), GA4 referrals, priority indexing and verified inquiries. Keep metrics separate; do not rerun or submit repeatedly. |
+| Jan 8–Mar 8 | Evidence-led iteration | Review weekly; every 28 days choose at most one meaningful search/offer/evidence improvement based on observed buyer queries, citation patterns and inquiry quality. Investigate Japanese search-result competitors for existing high-intent terms before adding pages. Add a page only for verified uncovered intent. Stop ineffective distribution efforts. |
+
+**External evidence target:** one approved real project proof asset, one relevant external publication or reference, and one demo only if the proof gap remains. These are proposed controllable milestones, not guarantees of rankings, AI recommendations or inquiries. Confirm any material implementation effort or disclosure before proceeding.
+
+**Decision rules:** indexed but little relevant visibility → check intent and evidence fit; enough relevant impressions but few clicks → consider one title/snippet test; relevant visits but no qualified inquiries → review offer and contact path; AI visibility remains zero → review actual cited source types before creating new content. Keep daily collection running, weekly review, and matched January evaluation dates. No website changes or releases are implied by this document.
+
+**Documentation:** this file is the plan; track actual status in `seo-status-and-todo.md`, proof candidates in `seo-authority-and-case-proof.md`, and matched observations in the existing AI search baseline files. Keep private project evidence, credentials and raw analytics out of Git.
+
 ## 1. What the data supports
 
 - Search Console final Web, Japan, Nov 4–Dec 1: 16 clicks, 94 impressions. AI Automation: 22 impressions, including 8 for 「ai 業務自動化」. Business Systems: 9 impressions, including 5 for 「業務システム 受託開発 事例」. Neither service recorded a click. These show relevant first signals, not a statistically useful CTR or a ranking trend. The query × page report only exposes a subset of property impressions.
