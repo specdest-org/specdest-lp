@@ -47,8 +47,15 @@ Last reviewed: 2026-12-08. The Dec 4–7 sprint is closed. Maintain this shared 
 
 - Source `d582c4c`; Firebase Hosting live version `5dde605957848c6d`; release time 2026-12-08 16:06:30 JST (07:06:30 UTC). Previous version `65f5def8cea4b947` retained as rollback target. Used repository `npm run deploy:hosting` after re-running the full build/check against the clean approved commit.
 - Verified 65 live HTML routes and 36 linked assets byte-for-byte against dist; robots.txt, sitemap.xml and llms.txt match; all six configured redirects return 301 and two intentional missing URLs return 404 with noindex. All 16 referral tests, 9 synthetic baseline tests, 25 article-date/publisher checks and 65 breadcrumb checks passed before release. No production form submission, external publication, or new client disclosure.
-- Keep Dec 21 early checkpoint, Jan 5 fixed AI panel and Jan 7 matched review; annotate this release when interpreting any period that starts before Dec 9 PT. For a complete 28-day GSC window after this release, use Dec 8–Jan 4 PT (the release occurred Dec 7 23:06 PST), once finalized. This is not a causal experiment. Do not re-request indexing immediately or claim new traffic outcomes.
+- Keep Dec 21 early checkpoint, Jan 5 fixed AI panel and Jan 7 matched review; annotate this release when interpreting any period that starts before Dec 8 PT. For a complete 28-day GSC window after this release, use Dec 8–Jan 4 PT (the release occurred Dec 7 23:06 PST), once finalized. This is not a causal experiment. Do not re-request indexing immediately or claim new traffic outcomes.
 - Ready work is executed continuously. Stronger real project evidence still needs a verified source and disclosure permission; the company-owned baseline is not a full RAG demo. Zenn publication requires an authorized author account and approval. Keep the existing January reviews and continue daily collection.
+
+## Dec 8 — Independent evidence and publication preparation
+
+- Reviewed the existing internal GEO audit and scoped case-evidence Drive metadata lookup: no new approved actual artifact found. The lookup is limited to filename matches, not an exhaustive search of customer work. Exact LINE evidence request and disclosure gate recorded in `seo-authority-and-case-proof.md`.
+- Made the Japanese Zenn draft self-contained with the complete tested code. Independently extracted the published-code candidate and ran it: 9/9 tests pass. Official Zenn Free publication process checked; existing author/account and approval needed. No account or external article created, no new infrastructure.
+- Desktop Qwen service confirmed inactive/disabled; private 8082 requests reset and loopback refused. No restart or unauthorized substitution with System 1. No full RAG measurement performed.
+- No further public website edit supported by these results. No repeat panel, analytics read, deployment or public outreach. Continue data collection at the planned cadence; obtain the explicit evidence/account/model prerequisites before additional publication or model testing.
 
 ## Backlog (in priority order)
 

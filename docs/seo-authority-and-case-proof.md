@@ -35,6 +35,14 @@ Start with LINE: it is the closest existing evidence for workflow automation, wi
 
 If the RAG evidence gap remains after the audit, propose one company-owned small internal-document-search demo with synthetic materials, source references, abstention and a fixed evaluation set. A demo is not customer evidence. Do not build or publish until the next scope gate is approved. No external outreach, code change, new content, release, indexing request or AI-panel rerun in this pass.
 
+## Dec 8 — Evidence acquisition gate (internal, no outreach)
+
+The existing agent audit `03-geo-evidence-result.md` confirms the published case boundaries and public competitor sources; no actual client evidence was supplied in that audit. A scoped, read-only Drive metadata search for names containing 導入事例, 事例公開, case study or case-study returned zero results on the available account. This is not proof that project records do not exist. No private client repositories were inspected by guessing identities.
+
+To unlock the highest-priority case, obtain one internally authorized, non-identifying artifact for LINE intake → downstream processing. For example, a real redacted screen showing the downstream state or an approved factual flow with a source record. Owner/project lead should confirm actual input, processed output, handoff, delivery stage, and the exact facts permitted for public use. Leave unknown values blank. Do not infer implementation or permission from a public case summary. The chatbot's RAG status and medical system's actual migration remain unverified; do not recast them as those projects.
+
+The Japanese technical draft now contains the complete runnable synthetic baseline and was extracted and independently executed (9/9). It can be published without hosting a demo or making a new GitHub repository. Zenn Free publication requirements checked from the official site; author/account authorization and release permission remain open. A generative demonstration remains separate: existing Desktop model service is inactive and disabled, loopback 8082 connection refused, and private 8082 health/models requests reset. Existing 8081 returned 401; it is the separate System 1 extraction service, not a substitute. No service activation, credential change, third-party inference or expense. Use the existing reviewed model acceptance workflow only after authorization.
+
 ## Changes completed in this pass
 
 - Each of the 12 existing case-study pages now links back to one relevant, published service page. This reinforces the connection between actual work and commercial services without inventing results or customer identities.
