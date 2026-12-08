@@ -36,4 +36,4 @@ Referral attribution:
 
 ## SEO reporting cadence
 
-GA4 events are instrumentation, not evidence of ranking or conversion improvement by themselves. Compare Google Search Console query/page impressions, clicks and positions with qualified GA4 contact actions when reviewing SEO. See [`seo-status-and-todo.md`](seo-status-and-todo.md); reviews are ad hoc when the user resumes the workstream, not an automated recurring report.
+GA4 events are instrumentation, not evidence of ranking or conversion improvement by themselves. Compare Google Search Console query/page impressions, clicks and positions with qualified GA4 contact actions when reviewing SEO. Daily collection is planned via Google Apps Script (source prepared, **not yet activated**); see [`seo-reporting-automation.md`](seo-reporting-automation.md). SEO decisions remain manual at 28-day intervals; see [`seo-status-and-todo.md`](seo-status-and-todo.md).

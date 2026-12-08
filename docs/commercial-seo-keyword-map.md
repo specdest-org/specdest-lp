@@ -47,6 +47,16 @@ Relevant query signals: `ai 導入 支援 業務自動化` (42 impressions; avg.
 4. Compare 28-day and 90-day windows for target commercial queries; prioritize growing impressions and improved average position and qualified contact conversions, rather than raw blog clicks.
 5. Next candidates only after page-level evidence: clarify internal links from buyer-intent articles and evaluate whether the development/AI pages need more proof (approved project screenshots, verified case outcomes, detailed engagement process). Do not publish speculative case metrics.
 
+## Verified query-to-page signals — November 23, 2026
+
+Direct Search Console API data for October 25–November 21, 2026 (Web, worldwide) now resolves the November 6 export's missing query × page attribution. See `seo-measurement-plan.md` for the adjacent 28-day comparison and conversion caveats.
+
+- `/services/ai-automation-development`: 29 impressions, 1 click, average position 68.41. `ai開発 依頼 業務改善 効率化`: 6 impressions, position 16.50; `ai 業務自動化`: 9 impressions, position 87.22.
+- `/services/business-system-development`: 7 impressions, 0 clicks, average position 41.86. `業務システム 受託開発 事例`: 3 impressions, position 46.00; `システム 受託開発`: 1 impression, position 20.00.
+- Both pages already have targeted metadata, H1, related articles, case links and CTAs. Reassess after qualified-lead reconciliation and another complete 28-day period; avoid page cloning, unverified case claims or speculative copy rewrites.
+
+Privacy-filtered query rows may not add to page totals.
+
 ## 2026-12-04 business-system discovery check
 
 Live body-link audit: effective links from the three existing buyer articles and the workflow case already point to the business-system service. Four distinct solution/challenge pages did not. The local candidate fills those four links to the existing commercial owner (/services/business-system-development) and points each page to a relevant existing procurement, modernization or Excel guide. No primary URL, keyword ownership, title, or Search Console baseline was changed.
@@ -63,3 +73,4 @@ Re-read `sc-domain:specdest.com` with the approved read-only account on Ubuntu M
 | MVP Development | No row returned | No row returned |
 
 This is a small sample predating the December hub launch, not evidence of a title problem or a ranking trend. Compare the same filters and dimensions against final Dec 5–Jan 1 data when complete. Gateway auto-selection remains unresolved; this read used the explicit account, without changing authentication.
+

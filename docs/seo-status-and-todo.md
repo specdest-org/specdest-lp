@@ -1,6 +1,7 @@
 # SEO and external presence — status and recurring TODO
 
-Last reviewed: 2026-12-05, after restoring Google provider access. **This is the single source of truth for current Specdest organic SEO execution status.** The temporary Dec 4–7 sprint runs hourly at :30 JST, with the last check Monday at 08:30 JST. Outside the sprint, resume this workstream when requested.
+Last reviewed: 2026-12-08. The Dec 4–7 sprint is closed. See the dated history below and the reporting automation documentation for collector status.
+
 
 ## Current status
 

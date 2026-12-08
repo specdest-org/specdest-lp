@@ -7,6 +7,8 @@ Use these documents as the source of truth for website work. For SEO status or n
 - `website-direction.md` — brand, positioning, information architecture, visual direction, motion, content, and case-study principles.
 - `architecture.md` — React/Vite static-first architecture, prerendering, SEO, navigation behavior, and Firebase Hosting decisions.
 - `seo-status-and-todo.md` — current completed/pending/blocked status, owner, occasional-work checklist and next SEO/external-presence actions.
+- `seo-reporting-automation.md` — chosen Google Apps Script approach, Drive output, activation requirements, and verified/not-yet-live state.
+- `seo-measurement-plan.md` — historical GSC baseline, data-quality rules, and 28-day decision cadence.
 - `commercial-seo-keyword-map.md` — commercial keyword-to-URL ownership, GSC query signals, and measurement limitations.
 - `seo-authority-and-case-proof.md` — case-study evidence/approval gaps, vetted directory candidates, and off-site authority tracking.
 - `seo-anonymous-cases-and-listings.md` — anonymous case-study precedents, Japanese and international directory shortlist, profile copy, and personal-information publication safeguards.
