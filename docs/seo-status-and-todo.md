@@ -34,6 +34,15 @@ Last reviewed: 2026-12-08. The Dec 4–7 sprint is closed. Maintain this shared 
 - Next proof candidates (in order): LINE downstream integration, AI chatbot implemented architecture/stage, medical shift management modules/workflow. New client-specific evidence and disclosure permissions are not verified; no public edits or deployment. Conditional demo: internal-document RAG only if real evidence remains unavailable and scope is approved.
 - Existing Dec 8 measurement checkpoint remains the latest comparable baseline used for this pass; no repeat analytics/inbox/indexing pull or AI prompt run. Keep Jan 5/7 reviews. Continue independent work if a source is unavailable; actual Slack delivery is separately tracked in the access preflight.
 
+## Dec 8 — Continuous execution: release candidate and external proof
+
+- Owner removed artificial daily work limits. Dec 21 and Jan 5/7 are measurement/checkpoint dates, not dates on which implementation must start. The updated execution plan is in `specdest-seo-aeo-next-plan.md`.
+- Local website candidate consolidates the two existing FAQ→guide links, consultation privacy guidance, and two priority guide entries in the existing text index from the previously reviewed branches. The LINE case states the disclosure boundary; the medical case's development list now names its already published clinic, shift and payment modules. No new client claim, new route, analytics change or form-submission change. The existing AI chatbot case already has the relevant disclosure boundary; keep it unchanged.
+- Verification: frozen dependency installation, TypeScript/client/server/prerender, 65-route SEO audit (zero issues), 25 article-date/publisher checks, AI/MVP/case/FAQ buyer paths, privacy copy before form, explicit case evidence boundaries, 65 breadcrumb checks and 16 analytics-referral tests passed. Production has not changed; the candidate is ready for explicit release authorization. No repeated indexing request or production form test.
+- Company-owned synthetic manual-search baseline: `docs/examples/manual-search-baseline.mjs`, 9/9 deterministic tests passed for current documents, role filtering, source text, unknown/ambiguous questions and abstention. This is not RAG or production authorization testing. Existing Desktop local model at 127.0.0.1:8082 refused connection on both health and model-list probes; no service changes or external API spend. Actual LLM evaluation remains pending, not failed quality.
+- Original Japanese publication draft prepared in `docs/seo-external-technical-draft.md`. No external submission: company-controlled author account and publication approval remain required. The draft explicitly limits its claims to the synthetic baseline.
+- Remaining independent work: substantiate a real case artifact from an authorized source, complete model-backed evaluation when available, and publish the approved evidence. No repeated AI panel today. Use Dec 8 morning inbox and finalized GSC/GA4 baseline until the next comparable collection. No ranking or inquiry lift asserted.
+
 ## Backlog (in priority order)
 
 | ID | Priority | Owner | Action | Prerequisite / completion condition |

@@ -309,6 +309,7 @@ export const resourceArticles: ResourceArticle[] = [
     ],
     cta: '生成AI導入の対象業務を相談する',
     links: [
+      {to:'/insights/internal-manual-search-guide',label:'社内マニュアルが見つからないときの整理・検索ガイド'},
       {to:'/insights/ai-implementation-quote-comparison',label:'生成AI導入の見積もりを比較する方法'},
       {to:'/services/ai-automation-development',label:'生成AI導入・開発支援'},
       {to:'/insights/ai-automation-implementation-flow',label:'AI・業務自動化の導入フロー'},
@@ -336,6 +337,7 @@ export const resourceArticles: ResourceArticle[] = [
     ],
     cta: '自動化できる工程を相談する',
     links: [
+      {to:'/insights/email-pdf-to-excel-automation',label:'メール・PDFからExcelへの転記を自動化する方法'},
       {to:'/insights/saas-vs-custom-automation',label:'業務自動化でSaaSと個別開発を比較する'},
       {to:'/solutions/automation',label:'業務改善・自動化支援'},
       {to:'/insights/ai-automation-implementation-flow',label:'AI・業務自動化の導入フロー'},

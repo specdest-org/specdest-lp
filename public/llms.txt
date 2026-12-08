@@ -21,3 +21,5 @@
 - [Business automation FAQ](https://specdest.com/insights/business-automation-faq): Choosing a task, handling failures and assessing results.
 - [AI and automation implementation flow](https://specdest.com/insights/ai-automation-implementation-flow): From scoping and a current-process baseline through testing and rollout.
 - [AI proof-of-concept evaluation scorecard](https://specdest.com/insights/ai-poc-evaluation-scorecard): Fictional example of how to evaluate an internal-search trial, not customer results.
+- [Automating email and PDF data entry into Excel](https://specdest.com/insights/email-pdf-to-excel-automation): Compare extraction by input type, define review rules and handle duplicate submissions; examples are fictional.
+- [Finding scattered internal manuals](https://specdest.com/insights/internal-manual-search-guide): Turn recurring questions into a small test set and compare FAQs, existing search and generative AI before deciding what to build.
