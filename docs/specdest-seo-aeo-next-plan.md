@@ -28,6 +28,23 @@ This section supersedes the older action sequence below where they conflict. The
 
 **Documentation:** this file is the plan; track actual status in `seo-status-and-todo.md`, proof candidates in `seo-authority-and-case-proof.md`, and matched observations in the existing AI search baseline files. Keep private project evidence, credentials and raw analytics out of Git.
 
+## 2026-12-08 — Scheduled-task access preflight
+
+Verified through the existing MCP gateway in an interactive session (not yet in a scheduled run). Use the repository checkout at `/workspace/specdest-company/services/specdest-lp` on Mac Local Coder; read Controller instructions first. Git local read/write and remote read verified; no remote write or deployment tested. Local main contains the two plan commits not yet pushed at the start of preflight.
+
+| Capability | Tested path / outcome |
+| --- | --- |
+| Repository / GitHub | `local_coder__run_command`: clean main, remote HEAD reachable via SSH; live site HTTP checks available. |
+| Google Search Console | `gog_insights__searchconsole_query`: Japan final Web DATE report for Dec 1–5 succeeded; `gog_insights__searchconsole_inspect`: priority guide returned Discovered — currently not indexed. |
+| GA4 | `gog_insights__analytics_report`: property 535665181, sessionSource/sessionMedium, sessions/engagedSessions returned rows. |
+| Drive | `gog__drive_search`: located Dec 5 daily JSON metadata. Payload retrieval not verified. |
+| Gmail | `gog__gmail_search`: scoped recent public-alias search succeeded; use established business mailbox/channel filters and verify account identity before claiming qualified inquiry coverage. Do not send mail or store message contents. |
+| Direct CLI | Ubuntu Mini `gog auth list` returned no accounts in default context; direct GSC query failed with missing account. Use working read-only gateway providers until a documented authenticated CLI context is verified; do not reset auth or ask for new consent automatically. |
+| AI guest browser | Ubuntu Mini native agent-browser doctor passed 10 checks; Mac Controller browser doctor passed. Gemini guest prompt field reachable on both. ChatGPT guest page showed a Cloudflare challenge on both. No prompt submission, no bypass, no fixed-panel rerun. Treat blocked attempts as unavailable; retry only on planned measurement date, and do not substitute model API results for matched guest panel. |
+| Slack | Gateway Slack channel list and lookup succeeded; `#daily-report` exists (C0728EV0UHH). Test draft created successfully; actual send not verified, review required by connector. Confirm recurring destination and send authorization before unattended reporting. Devkit file sender has no project-configured destination and is not needed for text reports. |
+
+**Daily run contract:** use existing APIs and CLI where authenticated, avoid repeated expensive audits, continue the 14-day backlog, and report completed actions, metric coverage, qualified inquiry counts, blockers, and next action. If a source fails, record the specific error and continue independent work; never fabricate zero metrics or bypass authentication/challenges. Do not publish, deploy, disclose confidential information or contact third parties without approval. Keep private data out of Git and Slack. Use the existing docs as durable state. Preserve Jan 5/7 reviews. Verify gateway reachability and Slack delivery on the first scheduled execution; interactive preflight alone does not guarantee scheduled-task tool availability. No scheduled task created by this preflight.
+
 ## 1. What the data supports
 
 - Search Console final Web, Japan, Nov 4–Dec 1: 16 clicks, 94 impressions. AI Automation: 22 impressions, including 8 for 「ai 業務自動化」. Business Systems: 9 impressions, including 5 for 「業務システム 受託開発 事例」. Neither service recorded a click. These show relevant first signals, not a statistically useful CTR or a ranking trend. The query × page report only exposes a subset of property impressions.
