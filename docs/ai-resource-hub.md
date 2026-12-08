@@ -259,6 +259,46 @@
 
 - Dec 6, 09:05:52 JST: published the approved AI service links to both buyer guides and the Contact duplicate-submit fix from `fd80488` (Firebase `9331cdfbe5e8003a`; previous `7c53ec23c5e3e32f`). Live smoke passed 65 URLs, 37 assets, six redirects and two 404s. Four targeted pages and both bundles matched the tested build byte-for-byte. The form behavior was verified separately with the backend mocked; no test inquiry or sitemap submission. Annotate this release separately in the Jan 7 comparison. This is a release check, not evidence of discovery, ranking, or inquiry growth.
 
+## 2026-12-06 10:00 JST 問い合わせ計測の判定
+
+- 本番 `9331cdfbe5e8003a` と配信ソースのイベントを確認。AI参照、相談リンククリック、相談ページ表示、フォーム送信成功は別イベント。フォーム送信成功はメール受信そのものを意味せず、受信メールの経路はこれらのイベントだけでは証明できない。
+- 09:25の別チェックでは、オーナー承認済みのテストが業務受信箱に1件届いた。案件やAI経由の流入とは数えない。公開アドレスへの直接メール転送は別経路。時間ごとの再集計やフォーム項目追加をせず、1月の回答比較と受信件数を分ける。文書のみ変更。新規送信・メール再読・再配信なし。
+
+## 2026-12-06 11:00 JST 公開サンプルと実績の区別
+
+- 本番 `9331cdfbe5e8003a` のメール/PDF転記ガイドは注文書例が架空で顧客事例ではないと明記し、LINEは「別の公開事例」として案内。社内マニュアル検索も想定例を架空と明記し、LINE事例の写真は実際の画面や現場ではないと表示。3ページの本文にCSVダウンロードは見つからなかった。
+- 読者やAIがサンプルを導入成果と誤解しない表現が既にあるため、追加の説明やファイルは不要。次は公開可能な実績素材が確認できた場合のみ差し替える。文書のみ更新し、新規送信・メール再読・公開はなし。
+
+## 2026-12-06 12:00 JST 補助テキスト索引
+
+- 本番 `9331cdfbe5e8003a` の `/llms.txt` は200・プレーンテキスト。13件のリンクはすべて転送なしで200、自己正規URLとサイトマップが一致。重点2ガイドへの個別リンクはこの索引にはないが、サイトマップと公開AIサービス本文には存在する。
+- このファイルを検索エンジンが使うかは確認していない。追加リンクの効果が未確認のため、HTML導線・検索登録の観察、許可済み事例資料を優先する。文書以外の変更、新規送信、再集計・配信なし。
+
+## 2026-12-06 13:00 JST 初回相談に必要な情報
+
+- 本番 `9331cdfbe5e8003a` の重点2ガイドと相談ページはすべて200。両ガイドから相談できるが、初回に伝える情報や、書類原本・個人情報なしで相談できることは案内していなかった。
+- FAQの追加やフォーム項目の増加より、既存の2ガイドに必要な概要（書類形式・件数・転記項目／質問の種類・文書の所在）と、実資料ではなく架空例を使えることを記載。新しい実績・効果の主張なし。`pnpm run check` で65ページ、25記事、両相談導線を確認し、追加文言と相談リンクが生成HTML本文にあることも確認した。
+- ローカル候補のみ。公開承認後、最新公開ソースにこの差分だけを適用して再検証する。この作業ブランチ全体は配信しない。本番変更、フォーム送信、受信再確認なし。LINE実績素材は引き続き別途。
+
+## 2026-12-06 14:00 JST 公開ソースとの互換性確認
+
+- 本番 `9331cdfbe5e8003a` のソース `fd80488` を一時領域に展開し、初回相談案内 `72d1716` の記事データ差分のみを適用。配信ツリーを直接編集せず、公開済みの相談フォーム修正のソースを維持した。65ページの監査は問題0件、25記事の発行情報・日付と両相談導線は合格。両ガイドの生成HTMLに追加案内が入り相談リンクは残る。
+- 新規記事や重複測定より、公開候補の切り分けを優先。次回は承認された場合のみ、この差分を再照合して公開する。LINE事例では提供元と公開許可を確認できる実画面・実測値はリポジトリの確認範囲で見つからず、現行画像はその代用にしない。配信・送信・受信再確認なし。
+
+## 2026-12-06 15:00 JST ChatGPT検索クローラーの公開設定
+
+- 本番 `9331cdfbe5e8003a` のrobots.txtは200で、ワイルドカードに全文公開を指定。AI開発サービスと重点2ガイドを `OAI-SearchBot` 向けの設定として照合し、拒否なし・通常のGETはすべて200と確認した。[OpenAIのクローラー説明](https://developers.openai.com/api/docs/bots)では検索用と学習用は独立している。学習向け設定は変更していない。
+- robots.txtの許可は、クローラー実IPからの接続・取得、検索結果への掲載、AI回答での引用を確認したものではない。設定の追加より、公開済み導線と1月の比較を維持する。文書のみ変更し、再測定・配信・問い合わせ送信や受信再確認なし。
+
+## 2026-12-06 16:00 JST AI参照の測定範囲
+
+- 本番 `9331cdfbe5e8003a`。GA4の通常のイベント集計は取得できたが、AI参照元・帰属方法のカスタム内訳は個別でも取得できなかった。測定範囲と制約を比較文書に記録。フォーム送信イベントは受信確認済みの案件と数えない。
+- 追跡コードやアカウントを変更せず、既知のセッション参照元、固定質問の比較、メールで実際に受け取った対象案件を分ける。文書のみ更新し、配信・テスト送信・受信再確認なし。
+
+- Dec 6, 18:00 JST: the deployed AI service already points to both guides. The PDF-to-Excel guide returns HTTP 200 and has Contact and an explicitly separate LINE case, but lacks a contextual link back to the matching service. The internal-manual guide already links to the service; the chatbot case does not verify a manual-search/RAG deployment. Added only the missing service link in the PDF guide rather than implying new case evidence or writing another guide. The path assertion failed on live-release HTML and passed on the exact deployed source plus the local consultation-copy candidate and link; the full 65-route audit passed. Local only, no deployment.
+
+- Dec 6, 19:00 JST: verified that the locally tested buyer-guide bundle (consultation copy `72d1716` and PDF guide service backlink `ff2aa65`) can be released together with the SEO MVP buyer-path candidate `024141e`. Applied only their scoped source diffs to exact current live source `fd80488` (Hosting `9331cdfbe5e8003a`); Contact component and Firebase config matched the live source byte-for-byte. All 65 pages, 25 article metadata checks, and rendered guide/service/Contact/MVP paths passed. One combined release is less work than shipping these independent diffs separately; no deploy or push. A genuine case artifact is still unverified and is not in this bundle.
+
 ## 2026-12-06 20:09 JST 公開
 
 - オーナーが承認した3差分だけを本番ソースに適用し、`6feec76` を

@@ -78,6 +78,12 @@ The then-local candidate retained the recognized `utm_source=chatgpt.com` in the
 
 - Dec 6, 09:05:52 JST: published the approved AI service links to both buyer guides and the Contact duplicate-submit fix from `fd80488` (Firebase `9331cdfbe5e8003a`; previous `7c53ec23c5e3e32f`). Live smoke passed 65 URLs, 37 assets, six redirects and two 404s. Four targeted pages and both bundles matched the tested build byte-for-byte. The form behavior was verified separately with the backend mocked; no test inquiry or sitemap submission. Annotate this release separately in the Jan 7 comparison. This is a release check, not evidence of discovery, ranking, or inquiry growth.
 
+### Dec 6 16:00 JST: GA4 referral breakdown availability
+For the single GA4 report date Dec 5 (property reporting date; time zone not verified in this check), property 535665181 returned 9 page views, 1 CTA click, 1 Contact view and 1 contact-submit event in the ordinary event-name report. It did not return an ai_referral row. The read-only reports using customEvent:referral_source and customEvent:attribution_method failed with INVALID_ARGUMENT both together and separately. This establishes that this query route cannot currently report those parameters; it does not establish the cause, missing data, or no AI visitors. The user's known test and the GA4 event cannot be matched from this report. Use session-source trends and the matched citation panel independently; do not count any of these events as qualified inbox leads.
+
+### Dec 6 17:00 JST: session-source fallback
+The ordinary GA4 sessionSource × sessionMedium report for report date Dec 5 returned one row: (direct) / (none), 5 sessions, 1 engaged. The standard report works, but no AI-tagged source was reported on this date; unattributed visits cannot be classified, and this date spans the instrumentation rollout. Do not use it as a post-rollout performance baseline. Prefer matched complete report-date windows and keep the Jan 5 citation panel and verified inbox inquiries separate. Firebase still reports release `9331cdfbe5e8003a`; the AI service, both guides and Contact each returned HTTP 200. No new article or analytics change was warranted by this small sample; no deployment.
+
 - Dec 6, 20:09 JST: approved buyer-path Hosting release `65f5def8cea4b947`
   from `6feec76` clarified first-consultation details on the two AI guides,
   linked the PDF guide to its service, and connected the existing MVP path.
