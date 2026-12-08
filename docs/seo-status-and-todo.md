@@ -1,6 +1,6 @@
 # SEO and external presence — status and recurring TODO
 
-Last reviewed: 2026-12-08. The Dec 4–7 sprint is closed. See the dated history below and the reporting automation documentation for collector status.
+Last reviewed: 2026-12-08. The Dec 4–7 sprint is closed. Maintain this shared SEO/GEO status; do not create parallel AI-only pages. See the dated history below and reporting automation documentation for collector status.
 
 
 ## Current status
@@ -11,14 +11,22 @@ Last reviewed: 2026-12-08. The Dec 4–7 sprint is closed. See the dated history
 | AI and system development pages | **Done — initial optimization** | Commercial descriptions, service content and related links implemented; search ranking/lead impact remains unproven. |
 | Supporting articles | **Done — initial optimization** | Distinct snippets and contextual links from buyer-intent articles to services. |
 | Case-study linkage | **Done** | 12 case detail pages link to their relevant service; the `/cases` index states some clients are confidential. |
-| Google indexing requests | **Requested by user** | Both core service pages requested; Google indexing outcome **not verified**. |
+| Google indexing requests | **Requested by user** | Both core service pages submitted and indexed (Dec 8 URL Inspection); the manual-search guide and AI implementation FAQ also indexed. PDF/Excel guide and AI implementation flow discovered, not indexed. |
 | Production site | **Deployed and verified** | Dec 6 20:09:43 JST: source `6feec76`, Hosting `65f5def8cea4b947`, release record `575a087`; rollback `9331cdfbe5e8003a`. Dec 8 channel and homepage bytes rechecked. Pending safe-brief and llms.txt candidates are not deployed. |
-| Google Search Console analysis | **Base read access restored** | Japan query×page and URL Inspection verified via Base after setting the Ubuntu Mini provider default. Final data currently through Dec 3 PT; the two main services are indexed, but the two newer guides return URL unknown. See the keyword map for the baseline. |
+| Google Search Console analysis | **Base read access restored** | Japan query×page and URL Inspection verified via Base after setting the Ubuntu Mini provider default. Final data through Dec 5 PT; see the Dec 8 baseline below. Both main services indexed; one priority guide indexed and two guides discovered, not indexed. |
 | GitHub corporate presence | **Done** | Website repository and `specdest-org` organization have Japanese descriptions and point to `https://specdest.com`; updates verified by GitHub API. |
 | Japanese external profiles | **TODO / not submitted** | Qiita and Zenn are candidates, subject to authorized company accounts. No new public listing was registered. |
 | International external profiles | **TODO / conditional** | Clutch and GoodFirms need verification of mandatory profile fields and company-only disclosures. |
 | Third-party client proof | **TODO / approval dependent** | No new client names, logos, outcome numbers or testimonials published. |
-| 比較ビズ old listing | **User-owned — out of scope** | User will contact 比較ビズ. Do not duplicate, contact or monitor as part of assistant's outreach unless asked. |
+| 比較ビズ old listing | **Operator exclusion configured; public URLs returned 404** | Nov 19 operator response confirmed account/search exclusion. Dec 8 direct checks returned 404 for company and goods URLs; cached search results remain. Deindexing unverified; no further contact or duplicate listing. |
+
+## Dec 8 verified measurement checkpoint
+
+- GSC final Web, worldwide, Pacific Time: Oct 11–Nov 7 = 15 clicks / 91 impressions / 16.48% CTR / position 22.07; Nov 8–Dec 5 = 16 / 105 / 15.24% / 24.09. Small samples and mixed-release periods do not demonstrate lift.
+- Historical API retrieval verified all 56 property-total dates; GA4 Google organic sessions 26 → 24 (first period revised by +1 vs prior audit), engaged 15 → 18, contact_submit events 4 → 1. GA4 timezone and qualified inquiries remain unverified. No observed post-boundary AI referral event; this does not establish tracking failure. Dedicated AI reports unavailable.
+- GAS reporting: 24 consecutive Drive file dates Nov 12–Dec 5 verified from metadata; payloads not independently read. Historical API exports are separate from GAS files. Nobilo consumes real evidence separately; no GEO feature expansion.
+- Dec 4 and Dec 8 matched AI panels: supplier-seeking 0/6 and problem-led 0/8 mentions and citations in each run. No further articles recommended absent new evidence. Keep Jan 5 matched panel and Jan 7 traffic review; use Dec 7–Jan 3 PT for conservative fully post-release GSC comparison if final data available. Prioritize approved, verified problem-specific evidence; do not invent project claims or seek client permission via unsolicited outreach.
+- Technical release integration passed 65 routes, 37 assets, 25 articles, 16 referral tests, six redirects, two intentional 404s and 123 byte-identical build files. Git-only consolidation; no redeployment. The two unpublished public candidates remain separate.
 
 ## Backlog (in priority order)
 
@@ -35,7 +43,7 @@ Last reviewed: 2026-12-08. The Dec 4–7 sprint is closed. See the dated history
 
 ## Do not do / deferred
 
-- **User-owned:** 比較ビズ correction. No requests or follow-ups from us until user asks.
+- **User-owned, no reply needed:** 比較ビズ confirmed exclusion settings on Nov 19 after the Nov 17 request. Dec 8 direct URLs returned 404; cached search results may persist. Do not recontact, duplicate, or assume deindexing.
 - **Privacy hold:** J-GoodTech requires identity details at application; イプロス can publicly expose corporate address; the WEBシステム開発会社データベース publishes representative/registry details. Do not submit these in the current no-personal-info workflow.
 - **Commercial hold:** AIコモンズ and other paid leads require price/budget approval; do not assume registration is free for vendors.
 - Never register, expose, or infer a CEO/representative name, home/old/private address, personal phone/email, customer identity, unaudited customer results, exact confidential screenshots, prices, or team sizes in third-party profiles.

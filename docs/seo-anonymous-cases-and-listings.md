@@ -1,6 +1,6 @@
 # Anonymous case studies and directory listings — privacy-first execution
 
-Updated: 2026-11-07. **See `seo-status-and-todo.md` for active TODO and status; this is a historical research/operational reference.** This is the operational plan for increasing Japanese presence without disclosing a representative's identity or personal address. Never use this document to infer authorization to disclose client details or register private identity data.
+Updated: 2026-12-08 (comparison-site direct HTTP verification; other research as of 2026-11-07). **See `seo-status-and-todo.md` for active TODO and status; this is a historical research/operational reference.** This is the operational plan for increasing Japanese presence without disclosing a representative's identity or personal address. Never use this document to infer authorization to disclose client details or register private identity data.
 
 ## 1. Anonymous case-study precedents and copy rules
 
@@ -17,7 +17,7 @@ Examples reviewed on 2026-11-07:
 ## 2. Public-privacy discovery (2026-11-07)
 
 - **Specdest site:** `/company/profile` publishes *business* contact details, including the corporate office address; `scripts/prerender.mjs` publishes the same corporate location in Organization JSON-LD. No CEO/representative name was found in the reviewed site source. Review whether the business address is genuinely suitable for public business use; do not replace it with a private address.
-- **Existing 比較ビズ profile**: [business listing](https://www.biz.ne.jp/company/specdest/) publicly displays a representative's name and a **legacy address**. Priority: request the profile owner/operator to remove the representative-name field, suppress the legacy address if allowed, or unpublish the profile. The legacy address is visible on an existing business listing; **do not replicate it in any new listing or public notes**. Verify live response, then request search-result recrawl as appropriate. A listing already exists, so do not create a duplicate.
+- **Existing 比較ビズ profile**: [business listing](https://www.biz.ne.jp/company/specdest/) previously displayed a representative name and legacy address. The user contacted the operator on 2026-11-17. In the response shared on 2026-11-19, the operator confirmed login/email shutdown and Google/Yahoo/internal-search exclusion settings; external search updates may take 2–3 business days. **Dec 8 direct checks of the company and goods URLs returned HTTP 404; cached search results remained. Actual deindexing is not verified.** Do not republish legacy/private data, create a duplicate listing or send another request.
 - **Existing MyCone legal disclosure:** [site disclosure page](https://mycone.jp/deal) includes a representative name. It is a *separate operated service* and may fall under Japanese commercial disclosure obligations. Do **not** blindly remove legally mandatory fields. Have counsel review the required legal disclosure fields and any compliant alternative publication procedure first.
 - **Public corporate registries:** government and derivative registry sites may expose the registered **corporate** address by law. Do not assume an SEO profile correction can suppress government records. Never add or republish a personal address.
 
@@ -39,22 +39,22 @@ Do not include the old address or a personal name in the initial email. Do not f
 
 ## 3. Japanese presence — ranked opportunities
 
-| Platform | Official starting point | Assessment | Next step / limitation |
-| --- | --- | --- | --- |
-| **比較ビズ** | https://www.biz.ne.jp/company/specdest/ | Existing public listing, currently undesirable personal/legacy data exposure | **P0 correction**, not a new registration; use account holder/support to remove or suppress sensitive fields |
-| **J-GoodTech / ジェグテック** | https://jgoodtech.smrj.go.jp/pub/ja/deal/ | Government-linked platform, free subject to screening; official application guidelines require representative name, corporate address and a named contact | **HOLD — user restriction:** do not transmit identity details; the reviewed application does not satisfy the permitted company-only fields |
-| **イプロス / iPROS** | https://ipros.tayori.com/q/ipros-entry/detail/1335986/ | Free basic exhibition; publicly displays required address/postal code, telephone and a map | **HOLD — user restriction:** do not register while public-address exposure is disallowed |
-| **WEBシステム開発会社データベース** | https://grip-space.co.jp/websys-db/ | Offers free listings and directs visitors to company websites | **P1 first candidate**: request a company-only registration with no personal identity/address or mandatory public pricing; require reply about fields and publication review before supplying data |
-| **発注ナビ** | https://hnavi.co.jp/ | Qualified Japanese IT procurement channel | **Evaluate vendor pricing and applicant requirements**; its “free” proposition is to clients requesting quotes, not evidence of free vendor inclusion |
-| **システム幹事** | https://system-kanji.com/ | Japanese system-development buyer audience | **Evaluate vendor pricing and personal-information requirements**; free buyer consultations do not establish free vendor listing |
+| Platform                            | Official starting point                                | Assessment                                                                                                                                                | Next step / limitation                                                                                                                                                                             |
+| ----------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **比較ビズ**                        | https://www.biz.ne.jp/company/specdest/                | Existing public listing, currently undesirable personal/legacy data exposure                                                                              | **Operator settings completed (2026-11-19 response); search deindexing and public URL removal not verified. No reply needed**                                                                                       |
+| **J-GoodTech / ジェグテック**       | https://jgoodtech.smrj.go.jp/pub/ja/deal/              | Government-linked platform, free subject to screening; official application guidelines require representative name, corporate address and a named contact | **HOLD — user restriction:** do not transmit identity details; the reviewed application does not satisfy the permitted company-only fields                                                         |
+| **イプロス / iPROS**                | https://ipros.tayori.com/q/ipros-entry/detail/1335986/ | Free basic exhibition; publicly displays required address/postal code, telephone and a map                                                                | **HOLD — user restriction:** do not register while public-address exposure is disallowed                                                                                                           |
+| **WEBシステム開発会社データベース** | https://grip-space.co.jp/websys-db/                    | Offers free listings and directs visitors to company websites                                                                                             | **P1 first candidate**: request a company-only registration with no personal identity/address or mandatory public pricing; require reply about fields and publication review before supplying data |
+| **発注ナビ**                        | https://hnavi.co.jp/                                   | Qualified Japanese IT procurement channel                                                                                                                 | **Evaluate vendor pricing and applicant requirements**; its “free” proposition is to clients requesting quotes, not evidence of free vendor inclusion                                              |
+| **システム幹事**                    | https://system-kanji.com/                              | Japanese system-development buyer audience                                                                                                                | **Evaluate vendor pricing and personal-information requirements**; free buyer consultations do not establish free vendor listing                                                                   |
 
 Other sites such as 比較ビズ and PRONI may charge providers: never treat an offer of free quotes to buyers as free company registration.
 
 ## 4. International presence — priority after Japanese correction
 
-| Platform | Official link | Conditions and privacy note |
-| --- | --- | --- |
-| **Clutch** | https://clutch.co/get-listed | Free basic listing, but the basic tier does **not** include a website link from directory pages. Submission may request locations, project minimums, hourly rates and an operator login; do not guess. |
+| Platform      | Official link                       | Conditions and privacy note                                                                                                                                                                                                                         |
+| ------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Clutch**    | https://clutch.co/get-listed        | Free basic listing, but the basic tier does **not** include a website link from directory pages. Submission may request locations, project minimums, hourly rates and an operator login; do not guess.                                              |
 | **GoodFirms** | https://www.goodfirms.co/get-listed | Free listing subject to research acceptance. The official help lists a physical address, employees and hourly pricing as required profile data. **Do not submit** without confirming safe company-only details and acceptable publication controls. |
 
 ## 5. Approved-to-draft company-only profile (no personal identity data)
@@ -81,7 +81,7 @@ Other sites such as 比較ビズ and PRONI may charge providers: never treat an 
 
 As of this review, **zero new external profiles submitted, claimed, or verified live**. The company-safe copy above is ready for eligible providers. Some platform onboarding requires authenticated login and mandatory personal/address/price information; do not bypass these gates. A third-party removal or correction request is *not completed* until the platform confirms the change and the public profile is rechecked.
 
-Comparison-site correction is separately owned by the user; do not contact 比較ビズ again in this campaign. It is not an assistant TODO. Do not submit identity information to other providers or create unverifiable listings.
+Comparison-site correction remains user-owned. The 2026-11-19 shared operator response to the 2026-11-17 request states that paid service was cancelled on 2023-06-30 but a free listing plan remained; the operator says login/email functionality was stopped and Google/Yahoo/internal search exclusion configured. The response does not confirm deleting the public URL. No reply or repeat contact is needed; search deindexing remains unverified. Do not submit identity information to other providers or create unverifiable listings.
 
 
 ## 7. November 7 platform requirement check and actionable outreach packet
@@ -115,15 +115,15 @@ The following are facts checked against providers' own current materials, not as
 
 ### Ready-to-paste provider fields (company-only)
 
-| Field | Value |
-| --- | --- |
-| 企業名 | Specdest株式会社 |
-| URL | https://specdest.com |
-| 連絡先 | info@specdest.com |
-| キャッチコピー | 技術を目的にせず、事業と業務の課題を解決する。 |
-| 得意分野 | 業務システム開発 / AI導入支援・PoC / 業務自動化 / Webシステム開発 |
-| 会社紹介 | Specdest株式会社は、企業の業務課題や技術的な不確実性に向き合い、要件整理・技術選定・PoCからシステムの設計・開発・継続改善までを支援する日本の技術会社です。業務システム、生成AI導入、業務自動化、Webプラットフォームを主な領域としています。 |
-| 事例URL | https://specdest.com/cases/medical-shift-management ; https://specdest.com/cases/ai-chatbot |
+| Field          | Value                                                                                                                                                                                                                                        |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 企業名         | Specdest株式会社                                                                                                                                                                                                                             |
+| URL            | https://specdest.com                                                                                                                                                                                                                         |
+| 連絡先         | info@specdest.com                                                                                                                                                                                                                            |
+| キャッチコピー | 技術を目的にせず、事業と業務の課題を解決する。                                                                                                                                                                                               |
+| 得意分野       | 業務システム開発 / AI導入支援・PoC / 業務自動化 / Webシステム開発                                                                                                                                                                            |
+| 会社紹介       | Specdest株式会社は、企業の業務課題や技術的な不確実性に向き合い、要件整理・技術選定・PoCからシステムの設計・開発・継続改善までを支援する日本の技術会社です。業務システム、生成AI導入、業務自動化、Webプラットフォームを主な領域としています。 |
+| 事例URL        | https://specdest.com/cases/medical-shift-management ; https://specdest.com/cases/ai-chatbot                                                                                                                                                  |
 
 **Do not fill** any other fields with inferred representative name, street address, number of staff, revenue, contract minimum, hourly rate or private client data. A provider requesting any of those details is **on hold**, not submitted.
 
@@ -140,12 +140,12 @@ The following are facts checked against providers' own current materials, not as
 
 **Best options:** a company technical-publication presence (credible technical content, rather than generic SEO directory links). Provider-owned instructions and field requirements checked on 2026-11-07:
 
-| Platform | Official instructions | Public-private data rule | Status / requirements |
-| --- | --- | --- | --- |
-| **Qiita Organization** | https://help.qiita.com/ja/articles/qiita-org-create | Public address and public email **optional**. Operator-contact email **nonpublic**. Requires public organization name, icon/banner and description; **2 Qiita users (applicant + at least 1 invited member)**, confirmed login/email and approval | **Eligible in principle** without a public representative name/address; application cannot be sent without two authorized member accounts. Do not create personal/staff identities or invite unrelated people. |
-| **Zenn Publication Free** | https://zenn.dev/zenn/articles/how-to-use-publication | Public organization name, description, links, artwork. No mandatory public address/CEO in published instructions. Account-owned author profiles may appear alongside articles | **Eligible in principle** with a company-controlled account and moderation approval. Application not submitted; don't impersonate an employee or create an unapproved account. |
-| **GitHub Organization** | https://github.com/specdest-org | Public organization description and homepage can be set without public representative or address | **DONE 2026-11-07:** updated description (Japanese service keywords) and official homepage `https://specdest.com` using authenticated GitHub API and verified readback; no personal information added. |
-| **WEBシステム開発会社データベース** | https://grip-space.co.jp/websys-db/ | Uses public registry sources and displays representative and full street address in example profiles | **HOLD**; conflicts with no-public-personal-identity rule, regardless of free listing status. |
+| Platform                            | Official instructions                                 | Public-private data rule                                                                                                                                                                                                                          | Status / requirements                                                                                                                                                                                          |
+| ----------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Qiita Organization**              | https://help.qiita.com/ja/articles/qiita-org-create   | Public address and public email **optional**. Operator-contact email **nonpublic**. Requires public organization name, icon/banner and description; **2 Qiita users (applicant + at least 1 invited member)**, confirmed login/email and approval | **Eligible in principle** without a public representative name/address; application cannot be sent without two authorized member accounts. Do not create personal/staff identities or invite unrelated people. |
+| **Zenn Publication Free**           | https://zenn.dev/zenn/articles/how-to-use-publication | Public organization name, description, links, artwork. No mandatory public address/CEO in published instructions. Account-owned author profiles may appear alongside articles                                                                     | **Eligible in principle** with a company-controlled account and moderation approval. Application not submitted; don't impersonate an employee or create an unapproved account.                                 |
+| **GitHub Organization**             | https://github.com/specdest-org                       | Public organization description and homepage can be set without public representative or address                                                                                                                                                  | **DONE 2026-11-07:** updated description (Japanese service keywords) and official homepage `https://specdest.com` using authenticated GitHub API and verified readback; no personal information added.         |
+| **WEBシステム開発会社データベース** | https://grip-space.co.jp/websys-db/                   | Uses public registry sources and displays representative and full street address in example profiles                                                                                                                                              | **HOLD**; conflicts with no-public-personal-identity rule, regardless of free listing status.                                                                                                                  |
 
 **Qiita short organization bio (under 200 Japanese characters):**
 
