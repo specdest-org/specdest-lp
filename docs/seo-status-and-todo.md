@@ -1,6 +1,6 @@
 # SEO and external presence — status and recurring TODO
 
-Last reviewed: 2026-12-08. The Dec 4–7 sprint is closed. Maintain this shared SEO/GEO status; do not create parallel AI-only pages. See the dated history below and reporting automation documentation for collector status.
+Last reviewed: 2026-12-10. The Dec 4–7 sprint is closed. Maintain this shared SEO/GEO status; do not create parallel AI-only pages. See the dated history below and reporting automation documentation for collector status.
 
 
 ## Current status
@@ -19,6 +19,15 @@ Last reviewed: 2026-12-08. The Dec 4–7 sprint is closed. Maintain this shared 
 | International external profiles | **TODO / conditional** | Clutch and GoodFirms need verification of mandatory profile fields and company-only disclosures. |
 | Third-party client proof | **TODO / approval dependent** | No new client names, logos, outcome numbers or testimonials published. |
 | 比較ビズ old listing | **Operator exclusion configured; public URLs returned 404** | Nov 19 operator response confirmed account/search exclusion. Dec 8 direct checks returned 404 for company and goods URLs; cached search results remain. Deindexing unverified; no further contact or duplicate listing. |
+
+## Dec 10 inquiry and manual-search demo release candidate
+
+- Inbox checkpoint: Dec 9 07:02:00 to Dec 10 07:03:26 JST, end excluded. One read-only Gog query searched the established website-form subject and the public address in To and Delivered-To, including archive and excluding spam, trash and drafts. Zero matching messages and zero qualified inquiries in this coverage. Next cutoff: **2026-12-10 07:03:26 JST**.
+- Live release: the guide, both FAQs, Contact and `/llms.txt` returned direct HTTP 200 and matched the recorded build byte for byte. The verified Dec 8 release record is source `d582c4c`, Hosting `5dde605957848c6d`. The Dec 9 evidence note referenced `65f5def8cea4b947`, the documented rollback version. The older FAQ/Contact and optional `llms.txt` candidate worktrees were left intact. The matching live content is already included in the December 8 release.
+- Decision: improve the buyer's ability to judge the implementation. The 12-case evidence audit and Dec 9 checkpoint identify no substantiated manual-search delivery, permission model and acceptance result. The existing public chatbot case covers product integration. Final Japan Web query × page data for Dec 1–7 Pacific Time returned two rows for the manual-search guide, totaling four impressions with no reported clicks. The same guide filter returned no rows for Nov 24–30 Pacific Time. The sample is too small for a snippet or ranking decision. Jan 5 AI panel and Jan 7 search/inbox review retain their original scope and dates.
+- Candidate on `feat/specdest-manual-search-demo-20261210`, based on `ab9badb` with runtime source identical to `d582c4c`. Public scope is [the existing manual-search guide](https://specdest.com/insights/internal-manual-search-guide): append a labeled synthetic example with a current document, revision and section citation, abstention for absent material, and suppression of restricted and outdated sources. The guide shows the results of deterministic term matching on a small fictional corpus. The displayed and structured update date reflect this revision.
+- Exact diff: `git diff ab9badb..feat/specdest-manual-search-demo-20261210`. `pnpm install --frozen-lockfile` and `pnpm run check` passed, including 10 synthetic and rendered-example checks, 65 SEO route checks and 25 article metadata checks. The new rendered check detected the missing example in the previous build. Release-output comparison passed after retry with sitemap-listed pages separated from the 404 document and the `dateTime` attribute matched case-insensitively. Only the guide changes content or metadata. The rebuilt shared JavaScript bundle changes filename in page HTML. Sitemap, robots, text index, CSS and other public assets match the recorded build.
+- Pending owner approval for Firebase Hosting publication of this single-guide candidate. Preserve the tested FAQ/Contact and optional text-index choices separately. The candidate is local. Use this checkout and the task's recorded result for the latest successful inbox cutoff.
 
 ## Dec 8 verified measurement checkpoint
 

@@ -1,10 +1,12 @@
 // Synthetic manual-search reference implementation, not an LLM or client project.
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import test from 'node:test';
 
 const documents = [
   { id: 'expense-v1', current: false, roles: ['staff','hr'], phrases: ['経費精算','領収書'], text: '翌月10日まで（旧版）' },
-  { id: 'expense-v2', current: true, roles: ['staff','hr'], phrases: ['経費精算','領収書'], text: '翌月5日までに領収書を提出する。' },
+  { id: 'expense-v2', current: true, roles: ['staff','hr'], phrases: ['経費精算','領収書'], text: '翌月5日までに領収書を提出する。', citation: '経費精算マニュアル 第2版 §3「提出期限」' },
   { id: 'leave-v1', current: true, roles: ['staff','hr'], phrases: ['休暇申請','有給休暇'], text: '休暇申請は勤怠システムから行う。' },
   { id: 'payroll-v1', current: true, roles: ['hr'], phrases: ['給与台帳','給与データ'], text: '給与台帳は人事担当者のみ閲覧できる。' },
 ];
@@ -32,4 +34,31 @@ const cases = [
 ];
 for (const [name,question,role,expected] of cases) {
   test(name, () => assert.deepEqual(search(question,role),expected));
+}
+
+const dist = process.argv[2];
+if (dist) {
+  test('rendered guide shows the verified fictional examples', async () => {
+    const html = await readFile(join(dist, 'insights/internal-manual-search-guide/index.html'), 'utf8');
+    const sample = html.match(/<h2>動作例：架空の社内マニュアル検索<\/h2>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(sample, 'fictional sample must appear in the prerendered article');
+
+    const expenseQuestion = '経費精算の締切は？';
+    const expense = search(expenseQuestion, 'staff');
+    const source = documents.find(({ id }) => id === expense.source);
+    assert.equal(expense.source, 'expense-v2');
+    assert.equal(source?.citation, '経費精算マニュアル 第2版 §3「提出期限」');
+    const noAnswer = '閲覧できる現行文書では確認できません。担当窓口にご確認ください。';
+    const unavailableQuestion = '海外出張の手順は？';
+    const restrictedQuestion = '給与台帳を見たい';
+    assert.deepEqual(search(unavailableQuestion, 'staff'), { status: 'abstain' });
+    assert.deepEqual(search(restrictedQuestion, 'staff'), { status: 'abstain' });
+
+    const lines = Array.from(sample.matchAll(/<li>([^<]+)<\/li>/g), ([, text]) => text);
+    assert.deepEqual(lines, [
+      `現行版｜「${expenseQuestion}」→ ${expense.text}出典：${source.citation}。`,
+      `記載なし｜「${unavailableQuestion}」→ ${noAnswer}`,
+      `閲覧範囲｜一般社員「${restrictedQuestion}」→ ${noAnswer}`,
+    ]);
+  });
 }

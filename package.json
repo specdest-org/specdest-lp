@@ -13,7 +13,7 @@
     "build": "tsc --noEmit && npm run build:client && npm run build:server && node scripts/prerender.mjs",
     "preview": "vite preview",
     "seo:audit": "node scripts/seo-audit.mjs",
-    "check": "node --test scripts/seo-audit.test.mjs && npm run build && npm run seo:audit && node scripts/seo-article-date-check.mjs && node scripts/seo-buyer-path-check.mjs",
+    "check": "node --test scripts/seo-audit.test.mjs && npm run build && npm run seo:audit && node scripts/seo-article-date-check.mjs && node scripts/seo-buyer-path-check.mjs && node docs/examples/manual-search-baseline.mjs dist",
     "deploy": "npm run build && pnpm dlx firebase-tools deploy --only hosting --project specdest-lp",
     "deploy:hosting": "pnpm dlx firebase-tools deploy --only hosting --project specdest-lp"
   },
