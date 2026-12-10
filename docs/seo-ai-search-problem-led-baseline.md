@@ -41,7 +41,7 @@ Keep the AI/automation FAQ, implementation flow, and reviewable resource hub as 
 
 1. **Baseline already available:** buyer-intent answers 0/6; problem-led answers 0/8; keep the cohorts separate. Before production release, record the exact JST timestamp, source commit, changed URL list, and page titles. No extra prompt sample is required to unlock the release.
 2. **Actual Google AI visibility:** if accessible, export the dedicated Search Console Generative AI report before release, by page where possible, for the existing service/case URLs. Save the range, export date, clicks, impressions and CTR. Do not label the ordinary Search Analytics API figures as AI-only. An empty, inaccessible or unavailable dedicated report does not block release; label it unavailable or low-data as appropriate.
-3. **Traffic and conversion baseline:** existing GA4 property, Nov 4–Dec 1, returned 2 sessions and 0 key events for session source chatgpt.com. For the same dates all sources combined reported 13 contact_submit events (5 counted as GA4 key events); those are event counts, not a verified count of distinct or qualified inquiries. The site sends contact_submit after a successful web form response; CTA, e-mail and phone clicks remain separate. No test inquiry was sent. The existing ai_referral helper recognizes ChatGPT only; use session source for other identifiable AI referrals. Missing attribution does not prove no visits.
+3. **Traffic and conversion baseline:** existing GA4 property, Nov 4–Dec 1, returned 2 sessions and 0 key events for session source chatgpt.com. For the same dates all sources combined reported 13 contact_submit events (5 counted as GA4 key events); those are event counts, not a verified count of distinct or qualified inquiries. The site sends contact_submit after a successful web form response; CTA, e-mail and phone clicks remain separate. No test inquiry was sent for this baseline. At baseline time, the separate ai_referral helper recognized ChatGPT only (see §6 for the later instrumentation change). Missing attribution does not prove no visits.
 4. **After release:** verify canonical URLs, sitemap and crawlability. Rerun the fixed panel as planned; record dates, locale/mode, mentions, official-domain links and whether an answer was unavailable. Compare GA4 and platform metrics over equivalent windows after enough post-release data has finalized. Brand recommendations, source citations, referred visits, and qualified inquiries are different outcomes.
 5. **Avoid extra dependencies:** do not wait for a paid tracker, a Bing registration or a big sample before publishing. Bing AI Performance is a useful additional signal if already available. Do not change Nobilo's MVP.
 
@@ -50,12 +50,12 @@ Keep the AI/automation FAQ, implementation flow, and reviewable resource hub as 
 - 2026-12-04 13:01:12 JST: Firebase production deployment completed and site verification began. Deployed source commit `fd05f483373b5ba92df8b5a8e42ebcafb4d678a2`.
 - Verified HTTP 200, expected canonical, article content, hub links and sitemap entries: `/insights`, `/insights/ai-implementation-faq`, `/insights/business-automation-faq`, `/insights/ai-automation-implementation-flow`, `/insights/line-intake-automation-design`. All 54 site pages passed the build SEO audit.
 - 2026-12-04 around 17:15 JST: 11 more guides shipped from `3ffff1b`, including the email/PDF workflow, internal manuals guide and PoC scorecard. Confirmed 65 live routes.
-- 2026-12-05 21:45:54 JST: the approved combined rollout (`203b853`, Firebase `39f7fd18f25fecb5`) deployed the five-source AI referral classification and tagged landing-page fix. The separate 21:54:24 JST rollout (`7e6b197`, Firebase `7c53ec23c5e3e32f`) added article dates. The latter was still live at the Dec 6 06:00 JST check. The two AI service-to-guide links remain a separate unpublished candidate.
+- 2026-12-05 21:45:54 JST: the approved combined rollout (`203b853`, Firebase `39f7fd18f25fecb5`) deployed the five-source AI referral classification and tagged landing-page fix. The separate 21:54:24 JST rollout (`7e6b197`, Firebase `7c53ec23c5e3e32f`) added article dates. The latter was still live at the Dec 6 06:00 JST check. The two AI service-to-guide links were unpublished at that check and shipped on Dec 6.
 - The pre-release dedicated Google AI report could not be exported: the available Search Analytics connector provides ordinary Web data, and the Search Console browser redirected to its sign-in entry page. Keep this metric unavailable, not zero. Use the documented prompt panel and referrals as independent baselines.
 
 ## 7. Referral measurement comparability
 
-The Nov 4–Dec 1 figure is a historical ChatGPT session-source baseline, not a count of all AI referrals. The separate `ai_referral` event was extended in the Dec 5 21:45:54 JST release; do not compare totals across this instrumentation boundary. For provider trends, use equivalent post-release windows once the data finalizes. Keep the Jan 5 citation panel separate. Local Chromium confirmed event queuing with external requests blocked; production GA4 ingestion and reporting are not verified.
+The Nov 4–Dec 1 figure is a historical ChatGPT session-source baseline, not a count of all AI referrals. The separate `ai_referral` event was extended in the Dec 5 21:45:54 JST release; do not compare totals across this instrumentation boundary. For provider trends, use equivalent post-release windows once the data finalizes. Keep the Jan 5 citation panel separate. Local Chromium confirmed event queuing with external requests blocked; production GA4 ingestion and reporting are not verified. Record the two Dec 6 content releases separately; exclude the known Dec 6 QA delivery from qualified inquiries, without subtracting unverified GA4 events.
 
 ## 8. Exact supplier-seeking prompts for the Jan 5 comparison
 
@@ -89,3 +89,63 @@ The ordinary GA4 sessionSource × sessionMedium report for report date Dec 5 ret
   linked the PDF guide to its service, and connected the existing MVP path.
   No analytics, Contact form, case evidence, URL, or submission changed.
   Mark separately from the morning release in the Jan 5/7 comparisons.
+
+### Dec 7 03:00 JST: January comparison, discovery and answer evidence
+
+- SEO's 02:30 JST URL Inspection found the internal-manual guide submitted
+  and indexed at its exact canonical (Google crawl Dec 6 21:40:51 JST).
+  The email/PDF-to-Excel guide was unknown to Google at that check. Both
+  still returned 200 at 03:00 JST, with readable headings and links in the
+  main content to AI Development and Contact. The manual guide also links
+  to the PoC scorecard; the Excel guide links to the verified LINE case,
+  which is related evidence, not a claim of an identical client project.
+- On Jan 5, keep these URLs as expected candidates only. If either appears,
+  record the exact cited URL and distinguish a guide citation from a
+  recommendation of Specdest as an implementer. If neither appears, log
+  that separately from the latest available index status. Google's Web
+  index does not establish retrieval or citations by either panel engine.
+  No changes to prompts, denominators, referral rules or the inquiry count.
+- Prioritize release review of the tested FAQ links and Contact note over
+  adding another article or repeating the prompt panel. Documentation only;
+  no site, tracker, mail, or production changes.
+
+### Dec 7 07:00 JST: optional symptom-first follow-up, not Jan 5's matched panel
+
+Three live assets matched the approved release: the PDF/Excel guide, manual
+search guide, and PoC scorecard. Use the problems they address to test wording
+a buyer might use before learning terms like OCR, RAG or PoC. These are
+draft probes, not evidence of search volume. Do not add them to the Jan 5
+automation or compare them against the matched scores.
+
+| Probe | Search-style wording | What a useful answer should clarify |
+| --- | --- | --- |
+| X-01 | PDFの注文書を毎日Excelに打ち直すの、なんとかならない？ 今のExcelは変えたくない。 | How to keep Excel, sort text and scan inputs, and review exceptions. |
+| X-02 | 社内ルールをどこに書いたか毎回わからない。同じ質問がまた来た。何から直せばいい？ | When a small FAQ or better search is enough, before buying AI. |
+| X-03 | AI入れてって言われたけど、何を試せば役に立つかも分からない。外に相談するなら何を用意する？ | A small trial, a baseline and a safe first brief without client files. |
+
+Use fresh answers if a later exploratory session is warranted. Note if the
+answer gives usable advice, names a provider or cites a useful source; record
+the exact domain and page separately. No run, article, production change,
+schedule edit, inbox read or change to the fixed comparison.
+
+## Dec 8 post-release matched check (12:28 JST)
+
+One new guest chat per original Japanese prompt per engine: ChatGPT with
+Web Search selected, Gemini on its guest default (Auto). Locale not
+verified; mode and wording match the Dec 4 baseline. All 14 completed.
+Scored brand mentions and visible official-domain citations separately,
+not sources that might have been retrieved behind the scenes.
+
+| Cohort | Dec 4 mentions / citations | Dec 8 mentions / citations |
+| --- | --- | --- |
+| Supplier-seeking JP-01 to JP-03 | 0/6 and 0/6 | 0/6 and 0/6 |
+| Problem-led SD-E01 to SD-E04 | 0/8 and 0/8 | 0/8 and 0/8 |
+
+Every prompt was negative on both measures in both engines. Supplier-seeking
+JP-03 independently named FLY and スグレル in both answers; the problem-led
+manual-search answers gave steps but no visible citation. Prioritize publicly
+verifiable implementation evidence that matches a buyer problem; do not use
+the existing AI chatbot case as proof of internal document-search work.
+This small sample shows no detected lift, not an overall market visibility
+rate, traffic estimate, causal result, or lead count. The Jan 5 comparison
+and Jan 7 search/inbox review remain unchanged. No site or production changes.

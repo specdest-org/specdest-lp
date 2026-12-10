@@ -20,6 +20,13 @@ Last reviewed: 2026-12-10. The Dec 4–7 sprint is closed. Maintain this shared 
 | Third-party client proof | **TODO / approval dependent** | No new client names, logos, outcome numbers or testimonials published. |
 | 比較ビズ old listing | **Operator exclusion configured; public URLs returned 404** | Nov 19 operator response confirmed account/search exclusion. Dec 8 direct checks returned 404 for company and goods URLs; cached search results remain. Deindexing unverified; no further contact or duplicate listing. |
 
+## Dec 9 inquiry and evidence decision (07:00 JST run)
+
+- Read-only business-mail coverage: Dec 8 06:56:21 to Dec 9 07:02:00 JST, end excluded. In the established site-form subject and public-alias recipient filters (including archived mail), found zero form notices and one excluded spam/trash message; zero qualified inquiries in this scope. No test, send, mailbox change, or traffic attribution. Start the next successful read at Dec 9 07:02:00 JST.
+- The Dec 9 note referenced Hosting `65f5def8cea4b947`, subsequently identified as the rollback version; the actual Dec 8 live release was `5dde605957848c6d`. No production change this run. The matched Dec 8 visibility sample was 0/14. Do not infer a cause from that sample or disturb the January comparisons.
+- Buyer credibility: the public chatbot case demonstrates chatbot integration, not internal-document search, and the LINE case demonstrates intake automation. Before adding a case claim, verify that real manual search was delivered, what documents and permissions it covered, and one dated, reproducible acceptance result. Get approval for the exact anonymized claim and any image. No candidate case was verified in this review; absence of public proof is not proof that the project never happened.
+- If no real example can be verified, draft a clearly labeled fictional demo on the existing manual-search guide, not a new generic article. Acceptance shape: answer a supported question with its exact document/revision and section; say there is insufficient evidence for an unsupported question; withhold a restricted source and never cite a superseded revision as current. Use synthetic documents only. Record pass/fail per scenario, not ROI or client performance. This is a test plan, not a result or permission to publish.
+
 ## Dec 10 inquiry and manual-search demo release candidate
 
 - Inbox checkpoint: Dec 9 07:02:00 to Dec 10 07:03:26 JST, end excluded. One read-only Gog query searched the established website-form subject and the public address in To and Delivered-To, including archive and excluding spam, trash and drafts. Zero matching messages and zero qualified inquiries in this coverage. Next cutoff: **2026-12-10 07:03:26 JST**.
