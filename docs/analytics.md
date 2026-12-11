@@ -50,3 +50,11 @@ from qualified inquiries, without subtracting an unverified GA4 event.
 See [SEO status](seo-status-and-todo.md).
 
 The reporting collector source and setup instructions remain in [seo-reporting-automation.md](seo-reporting-automation.md); historical activation notes are not current verification.
+
+## Reporting segments (2026-12-11 check)
+
+- For SEO decisions, segment GA4 by Japan + Organic Search first. In the 2026-11-11 to 12-10 window, Direct was 163 sessions with 21 engaged, dominated by non-Japan desktop traffic with near-zero engagement, while Organic Search was 30 Japan sessions with 21 engaged. Unsegmented session totals must not be reported as SEO growth.
+- `contact_submit` became a designated key event around 2026-11-13; submits before designation (for example 2026-11-11 and 11-12) appear as events without key-event counts. Compare key events only within periods after designation, and keep qualified inbox inquiries as the primary outcome.
+- Zero `email_click` or `phone_click` events in a window is not by itself an instrumentation failure; both fired on 2026-11-06 and the delegated handlers cover `mailto:`, `tel:`, and exact `/contact` links.
+- Tag every external share with UTM parameters. The `page_view` allowlist preserves `utm_source`, `utm_medium`, `utm_campaign`, and `source`; untagged shares fall into Direct and cannot be attributed later.
+- Internal-traffic exclusion and key-event counting-method confirmation are GA4 account settings and require owner approval; they were not changed in the Dec 11 check. See `seo-measurement-plan.md` for the full findings and handoff.
