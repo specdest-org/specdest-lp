@@ -1,6 +1,6 @@
 # SEO and external presence — status and recurring TODO
 
-Last reviewed: 2026-12-10. The Dec 4–7 sprint is closed. Maintain this shared SEO/GEO status; do not create parallel AI-only pages. See the dated history below and reporting automation documentation for collector status.
+Last reviewed: 2026-12-11. The Dec 4–7 sprint is closed. Maintain this shared SEO/GEO status; do not create parallel AI-only pages. See the dated history below and reporting automation documentation for collector status.
 
 
 ## Current status
@@ -35,6 +35,14 @@ Last reviewed: 2026-12-10. The Dec 4–7 sprint is closed. Maintain this shared 
 - Candidate on `feat/specdest-manual-search-demo-20261210`, based on `ab9badb` with runtime source identical to `d582c4c`. Public scope is [the existing manual-search guide](https://specdest.com/insights/internal-manual-search-guide): append a labeled synthetic example with a current document, revision and section citation, abstention for absent material, and suppression of restricted and outdated sources. The guide shows the results of deterministic term matching on a small fictional corpus. The displayed and structured update date reflect this revision.
 - Exact diff: `git diff ab9badb..feat/specdest-manual-search-demo-20261210`. `pnpm install --frozen-lockfile` and `pnpm run check` passed, including 10 synthetic and rendered-example checks, 65 SEO route checks and 25 article metadata checks. The new rendered check detected the missing example in the previous build. Release-output comparison passed after retry with sitemap-listed pages separated from the 404 document and the `dateTime` attribute matched case-insensitively. Only the guide changes content or metadata. The rebuilt shared JavaScript bundle changes filename in page HTML. Sitemap, robots, text index, CSS and other public assets match the recorded build.
 - Owner approved publication of the single-guide candidate. Firebase Hosting released source `332de71` as `990ae3c552f7f7d7` at 2026-12-10 07:20:23 JST (2026-12-09 22:20:23 UTC). The build and 10 demo checks passed before deployment. After release, 65 live HTML routes, both bundles, robots.txt, sitemap.xml and llms.txt matched the approved build byte for byte. The previous release was `5dde605957848c6d`. The separate FAQ/Contact and optional text-index candidates remain available. The inbox cutoff above still applies.
+
+## Dec 11 quote-guide release candidate
+
+- Latest successful inbox cutoff: **2026-12-11 06:59:52 JST**. The read-only check from Dec 10 07:03:26 JST through that cutoff returned zero qualified inquiries within the established site-form and public-alias filters, including archived mail.
+- The live quote guide compares estimates and links to Contact. It lacks a completed example for the inquiry field. Final Japan Web Search Console query × page data returned seven impressions and zero reported clicks on Dec 1–7 Pacific time. The same guide filter returned no rows on Nov 24–30 Pacific time. These small samples do not establish a conversion trend.
+- The candidate adds four fictional inquiry lines on [the existing quote guide](https://specdest.com/insights/ai-implementation-quote-comparison) and updates the article date. Public scope is one article plus its generated shared JavaScript bundle. The Contact form, sitemap, and text index have no source changes. The tested FAQ/Contact and optional text-index candidates are separate release choices.
+- Verified in the Ubuntu Desktop worktree with frozen install, `pnpm run check` (65 SEO routes and 25 article metadata checks), a focused prerender check for all four lines before the Contact link, and `devkit rule check --run`. The current live guide returned HTTP 200 and lacks the sample. Hosting publication awaits exact owner approval.
+- Exact source diff: `git diff 54f5c0f..feat/specdest-quote-guide-20261211 -- src/content/resourceArticles.ts`.
 
 ## Dec 8 verified measurement checkpoint
 
