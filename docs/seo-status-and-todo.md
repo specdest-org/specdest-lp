@@ -66,6 +66,14 @@ Last reviewed: 2026-12-10. The Dec 4–7 sprint is closed. Maintain this shared 
 - Keep Dec 21 early checkpoint, Jan 5 fixed AI panel and Jan 7 matched review; annotate this release when interpreting any period that starts before Dec 8 PT. For a complete 28-day GSC window after this release, use Dec 8–Jan 4 PT (the release occurred Dec 7 23:06 PST), once finalized. This is not a causal experiment. Do not re-request indexing immediately or claim new traffic outcomes.
 - Ready work is executed continuously. Stronger real project evidence still needs a verified source and disclosure permission; the company-owned baseline is not a full RAG demo. Zenn publication requires an authorized author account and approval. Keep the existing January reviews and continue daily collection.
 
+## Dec 13 authority work — LINE case acceptance evidence
+
+- Claim: EXT-04 / EXT-08, `docs/specdest-line-proof-20261213`. The [LINE case evidence checklist](seo-authority-and-case-proof.md#dec-13--line-case-acceptance-evidence-ext-04--ext-08) links one existing acceptance record to the exact anonymized wording it can support. A scoped Drive metadata lookup found zero matches, and the tracked site repo yielded no acceptance artifact. The live case and design guide returned HTTP 200, linked to each other, and confirmed the distinction between the disclosed implementation and generic design guidance.
+- Inbox checkpoint: **2026-12-13 07:00:13 JST**, end excluded. The read-only window from Dec 12 07:01:48 JST produced zero matching messages and zero qualified inquiries in the established website-form and public-alias filters, including archive.
+- Latest recorded measurement retained: Japan final Web GSC Nov 11–Dec 8 Pacific Time, 125 impressions and 16 clicks. GA4 Japan + Organic Search Nov 11–Dec 10, 30 sessions and 21 engaged. No new inspection or reporting pull. The Dec 21, Jan 5 and Jan 7 checkpoints and Muse's `234a441` checkpoint runbook remain in place.
+- Public spot checks still show the manual-search demo and no quote-guide inquiry example. The quote guide `2f7d40f` and Zenn draft `80b9dcd` retain publication approval. Desktop still has no Firebase deployment credentials, and the company-controlled Zenn author remains unidentified. Measurement commits `062f416` and `234a441` are separate.
+- Matar or the LINE project lead owns identifying the private evidence source. Matar owns approval of the exact redacted wording before public use. Devkit readiness remains blocked by the absent installed-rule manifest, as recorded on Dec 12. The branch changes two documentation files.
+
 ## Dec 8 — Independent evidence and publication preparation
 
 - Reviewed the existing internal GEO audit and scoped case-evidence Drive metadata lookup: no new approved actual artifact found. The lookup is limited to filename matches, not an exhaustive search of customer work. Exact LINE evidence request and disclosure gate recorded in `seo-authority-and-case-proof.md`.
