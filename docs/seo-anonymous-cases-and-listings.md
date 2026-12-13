@@ -162,6 +162,38 @@ The following are facts checked against providers' own current materials, not as
 **Actual external submissions:** 0 new Qiita, Zenn or directory applications. Their authorization/member prerequisites have not been met. GitHub organization profile updated and verified; no personal data or client identifiers supplied. GitHub descriptions are company facts, not a guarantee of ranking improvements.
 
 
+## 10. 2026-12-13 EXT-07 evaluation — 発注ナビ and システム幹事 (Muse daily run)
+
+Claim: EXT-07 evaluation only, branch `docs/specdest-ext07-eval-20261213`
+based on main `920457c`. Public official pages only; no contact, account
+creation, submission, or data supplied to either operator. The other daily
+bot's Dec 13 EXT-04/EXT-08 LINE evidence branch
+(`docs/specdest-line-proof-20261213`, `33ae4d7`) is untouched.
+
+- **発注ナビ** (https://hnavi.co.jp/): buyer-side matching is free,
+  including after a contract, and introduced companies pass third-party
+  credit / business-continuity checks. The site has a vendor-facing
+  掲載のご案内 (development-company / SaaS-vendor) entry and a member
+  （加盟社） login, so vendor participation is a membership channel, not a
+  free public directory listing. No public vendor price, required-field
+  list, or public-profile field controls were found on the official pages
+  checked 2026-12-13. **Hold:** do not treat buyer-side "free" as free
+  vendor inclusion; vendor terms would need an owner-approved inquiry,
+  and any fee is a paid lead-program decision.
+- **システム幹事** (https://system-kanji.com/): buyer consultations and
+  introductions are free; introduced companies are described as screened
+  （審査済み）. No public vendor-recruitment page, vendor price, or
+  required-field list was found on the official site or in site search
+  on 2026-12-13. **Hold:** same as above — terms are not public, so the
+  next step would be an owner-approved inquiry, not a submission.
+- Neither evaluation found a company-only, no-personal-data public
+  listing route. EXT-07 therefore has no remaining unevaluated candidate
+  from §3: J-GoodTech / iPROS / WEBシステム開発会社データベース are
+  privacy holds, AIコモンズ is a paid-meeting hold, and these two are
+  non-public vendor terms. Qiita Organization and Zenn Publication (§9)
+  remain the eligible-in-principle channels, gated on authorized
+  company accounts and publication approval (EXT-01 to EXT-03).
+
 ## Status ownership
 
 All future progress updates (including Qiita/Zenn account setup, new listings, and dated GSC comparisons) go to [`seo-status-and-todo.md`](seo-status-and-todo.md). Keep the source research here without repeatedly appending ambiguous “next action” claims. Workstream is resumed manually as needed, not continuously monitored.
