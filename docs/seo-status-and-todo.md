@@ -73,6 +73,8 @@ Last reviewed: 2026-12-10. The Dec 4–7 sprint is closed. Maintain this shared 
 - Desktop Qwen service confirmed inactive/disabled; private 8082 requests reset and loopback refused. No restart or unauthorized substitution with System 1. No full RAG measurement performed.
 - No further public website edit supported by these results. No repeat panel, analytics read, deployment or public outreach. Continue data collection at the planned cadence; obtain the explicit evidence/account/model prerequisites before additional publication or model testing.
 
+> [Dec 14 growth closeout](seo-growth-closeout-20261214.md) records the latest verified inbox cutoff, concurrent work, fixed checkpoints and external publishing hold.
+
 ## Backlog (in priority order)
 
 | ID | Priority | Owner | Action | Prerequisite / completion condition |
