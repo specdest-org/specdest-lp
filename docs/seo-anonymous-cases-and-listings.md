@@ -54,8 +54,53 @@ Other sites such as 比較ビズ and PRONI may charge providers: never treat an 
 
 | Platform      | Official link                       | Conditions and privacy note                                                                                                                                                                                                                         |
 | ------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Clutch**    | https://clutch.co/get-listed        | Free basic listing, but the basic tier does **not** include a website link from directory pages. Submission may request locations, project minimums, hourly rates and an operator login; do not guess.                                              |
-| **GoodFirms** | https://www.goodfirms.co/get-listed | Free listing subject to research acceptance. The official help lists a physical address, employees and hourly pricing as required profile data. **Do not submit** without confirming safe company-only details and acceptable publication controls. |
+| **Clutch**    | https://clutch.co/get-listed        | Free Basic listing, but Basic does **not** include a website link from directory pages. Profile setup asks for employee count, minimum project size, average hourly rate, locations and contact information; do not guess. Dec 14 evaluation below. |
+| **GoodFirms** | https://www.goodfirms.co/get-listed | Free listing subject to 4-step research verification. Official pages checked Dec 14 do not publish a mandatory-field list; service categories cannot be edited later. **Do not submit** without owner-approved field values. Dec 14 evaluation below. |
+
+### Dec 14 EXT-06 evaluation — Clutch and GoodFirms (Muse daily run)
+
+Claim: EXT-06 evaluation only, branch `docs/specdest-ext06-eval-20261214`
+based on main `920457c`. Official public pages only; no account creation,
+submission, contact, or data supplied to either operator. The other daily
+bot's Dec 14 EXT-01 Qiita package (`docs/specdest-qiita-prep-20261214`,
+`f73ceca`, inbox zero qualified through Dec 14 07:00:01 JST) is untouched.
+
+- **Clutch** ([get-listed](https://clutch.co/get-listed),
+  [help](https://help.clutch.co/en/knowledge/get-listed-on-clutch),
+  checked 2026-12-14): Basic is free and includes basic company
+  information, basic analytics and limited case studies, but explicitly
+  **no link to your website from directory pages**, no verification, and
+  no placement above non-verified providers. The directory website link
+  is a Verified feature at **$499/year** — a paid decision, not a free
+  backlink. Profile setup requires sign-in (LinkedIn, Google, or company
+  email) and asks for company name, tagline, **number of employees,
+  minimum project size, average hourly rate**, website URL, location(s),
+  contact information, overview and service focus; submitted profiles go
+  to Clutch review before publishing.
+- **GoodFirms** ([get-listed](https://www.goodfirms.co/get-listed),
+  [help](https://help.goodfirms.co/how-can-my-business-get-listed-on-goodfirms/),
+  checked 2026-12-14): free listing with 4-step research verification,
+  public profile with portfolio/case studies/verified reviews, and
+  Leader Matrix ranking; PRO/sponsor tiers are paid. The official pages
+  checked do **not** publish which profile fields are mandatory, and the
+  help article warns service categories **cannot be edited later**, so
+  the exact public disclosure (address, employee count, hourly rate)
+  cannot be confirmed before creating an account and starting the form.
+  This supersedes the earlier note here that official help lists those
+  fields as required — that list was not found on the official pages
+  checked Dec 14.
+- A site search for an existing Specdest profile on either directory
+  returned no results on 2026-12-14; that is not proof no unclaimed
+  profile exists, so check again before any future submission.
+- **Decision: hold both, below EXT-01/EXT-02.** Neither is a
+  company-only, no-commercial-disclosure route: Clutch Basic publishes
+  employee/pricing/location fields for no directory website link, and
+  GoodFirms' mandatory disclosures are unpublished and category choices
+  are irreversible. Revisit only if the owner approves exact public
+  values or ranges for employee count, hourly rate, minimum project size
+  and location/contact, plus the account and (for Clutch Verified) the
+  $499/year spend. Qiita Organization and Zenn Publication remain the
+  eligible-in-principle channels, gated on authorized company accounts.
 
 ## 5. Approved-to-draft company-only profile (no personal identity data)
 
