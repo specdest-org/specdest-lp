@@ -102,6 +102,7 @@ function htmlFor(route) {
   const pageTemplate = route.path === '/' ? template.replace(stylesheetLink, `<style>${homeCss}</style>`) : template;
   return pageTemplate
     .replace('<!--app-html-->', render(route.path))
+    .replace('</head>', `${route.path === '/' ? '<meta name="business-profile-verification" content="egItgAnyfET4v_4JtTbLeefXMxPyXRyT8TZtV9lvWks">\n' : ''}</head>`)
     .replace('</head>', `${route.path === '/' ? '<link rel="preload" as="image" href="/images/home/hero-poster-mobile.webp" media="(max-width: 640px)" fetchpriority="high" />\n<link rel="preload" as="image" href="/images/home/hero-poster.webp" media="(min-width: 641px)" fetchpriority="high" />\n' : ''}${jsonLdFor(route)}\n</head>`)
     .replace(/<title>.*?<\/title>/, `<title>${route.title}</title>`)
     .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${route.description}" />`)
