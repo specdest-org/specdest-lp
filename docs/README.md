@@ -13,6 +13,7 @@ Use these documents as the source of truth for website work. For SEO status or n
 - `commercial-seo-keyword-map.md` — commercial keyword-to-URL ownership, GSC query signals, and measurement limitations.
 - `seo-authority-and-case-proof.md` — case-study evidence/approval gaps, vetted directory candidates, and off-site authority tracking.
 - `seo-anonymous-cases-and-listings.md` — anonymous case-study precedents, Japanese and international directory shortlist, profile copy, and personal-information publication safeguards.
+- [SEO and AI Search closeout (Dec 14, 2026)](seo-growth-closeout-20261214.md) — verified releases, daily and concurrent work, measurement findings and the resume checklist.
 - `../public/images/README.md` — image folder map, replacement workflow, and size policy.
 - `../public/images/reference-sources.json` — provenance/source metadata for temporary reference images.
 

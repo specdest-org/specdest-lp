@@ -112,6 +112,8 @@ Last reviewed: 2026-12-11. The Dec 4–7 sprint is closed. Maintain this shared 
 - Verification: draft-only metadata and tagged destination matched. The extracted article example passed all nine tests after replacing a fragile source-text count with the actual Node test result. Devkit readiness was blocked by four missing installed rules in this checkout. No Devkit validators ran. Owner approval for the repo rule sync is needed before retrying that gate.
 - Proposed slug: `manual-search-rag-baseline`. Use an authorized company-controlled author and the proposed **Specdest Tech** Publication if approved. The owner must identify the author and authorize that exact article before submission. Publication application and account actions require separate authorization if needed. Record the published URL before evaluating referral sessions, and keep mailbox qualification separate. [Zenn article format](https://zenn.dev/zenn/articles/zenn-cli-guide) · [Zenn Publication setup](https://zenn.dev/zenn/articles/how-to-use-publication)
 
+> [Dec 14 growth closeout](seo-growth-closeout-20261214.md) records the latest verified inbox cutoff, concurrent work, fixed checkpoints and external publishing hold.
+
 ## Backlog (in priority order)
 
 | ID | Priority | Owner | Action | Prerequisite / completion condition |
