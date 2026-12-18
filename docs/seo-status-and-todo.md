@@ -44,6 +44,13 @@ Last reviewed: 2026-12-11. The Dec 4–7 sprint is closed. Maintain this shared 
 - Verified in the Ubuntu Desktop worktree with frozen install, `pnpm run check` (65 SEO routes and 25 article metadata checks), a focused prerender check for all four lines before the Contact link, and `devkit rule check --run`. The current live guide returned HTTP 200 and lacks the sample. Hosting publication awaits exact owner approval.
 - Exact source diff: `git diff 54f5c0f..feat/specdest-quote-guide-20261211 -- src/content/resourceArticles.ts`.
 
+## Dec 14 authority work — Qiita Organization application package
+
+- Claim: EXT-01, `docs/specdest-qiita-prep-20261214`. Finished the [Qiita form draft and artwork](seo-qiita-organization-draft.md). The proposed profile uses existing company copy, a tagged website URL, and a 120 × 120 icon and 720 × 360 banner based on the live favicon. Both PNGs meet the official size limit. The first SVG export path lacked the Cairo Python binding. Artwork and package checks passed after retry using the installed Rsvg pixbuf renderer and separate PNG integrity and pixel checks. The application requires owner-approved accounts and explicit submission approval.
+- Inbox checkpoint: **2026-12-14 07:00:01 JST**, end excluded. Dec 13 07:00:13 JST through this cutoff returned zero matches and zero qualified inquiries under the established website-form and public-alias filters, including archive.
+- Reused recorded Japan evidence: GSC final Web Nov 11–Dec 8 Pacific Time, 125 impressions and 16 clicks. GA4 Japan + Organic Search Nov 11–Dec 10, 30 sessions and 21 engaged. No new indexing inspection. Retain Dec 21, Jan 5 and Jan 7 checkpoints.
+- Live spot checks confirmed source `332de71` / recorded Hosting `990ae3c552f7f7d7` content on the manual-search guide. The quote-guide example is still absent from production. The approved quote-guide `2f7d40f` and Zenn draft `80b9dcd` remain separate, awaiting Firebase credentials and the company Zenn author respectively. Muse's EXT-07 evaluation `da0126a` remains separate. The Devkit installed-rule manifest remains absent.
+
 ## Dec 8 verified measurement checkpoint
 
 - GSC final Web, worldwide, Pacific Time: Oct 11–Nov 7 = 15 clicks / 91 impressions / 16.48% CTR / position 22.07; Nov 8–Dec 5 = 16 / 105 / 15.24% / 24.09. Small samples and mixed-release periods do not demonstrate lift.
