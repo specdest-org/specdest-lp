@@ -114,6 +114,12 @@ Last reviewed: 2026-12-11. The Dec 4–7 sprint is closed. Maintain this shared 
 - **Existing site disclosure:** `company/profile` and Organization JSON-LD display a company office address. Do not assert it is a home address; confirm suitability if the company wishes to change it. Separate MyCone legal disclosures may be mandatory and require legal review before editing.
 - SEO improvements do not guarantee backlinks, Google indexing or rankings. No fabricated testimonials, rankings, citations or SEO metrics.
 
+## Dec 12 MEAS-01 preparation — checkpoint runbook (Muse daily run)
+
+- Claim: MEAS-01 preparation only, branch `docs/specdest-meas01-runbook-20261212` based on main `920457c`. Added [seo-checkpoint-runbook.md](seo-checkpoint-runbook.md): Japan + Organic Search reporting rules, UTM convention for external shares (matching the Dec 12 Zenn draft's `zenn / referral / manual_search_baseline`), internal-traffic exclusion proposal requiring owner-supplied IP ranges and approval, and exact Dec 21 / Jan 5 / Jan 7 checklists. No GA4 account change, indexing request, deployment or external publication.
+- Other-bot state checked first: EXT-02/EXT-03 Zenn draft on `docs/specdest-zenn-prep-20261212` (`80b9dcd`, Dec 12 07:03 JST, unpublished, inbox cutoff Dec 12 07:01:48 JST, zero qualified inquiries in its window); quote-guide candidate `2f7d40f` and Dec 11 measurement-hygiene `062f416` remain separate local branches. Main is clean and unchanged since Dec 11. This run did not re-pull GSC/GA4: one extra final day beyond the Dec 11 checkpoint does not close a decision window.
+- Next actionable item: owner decision on Zenn author/Publication approval and on the quote-guide candidate deployment; otherwise the Dec 21 indexing/crawl checkpoint is the next measurement action.
+
 ## Checkpoint during the sprint or when this workstream resumes
 
 1. Read this file first and verify Git, website deployment, GSC data date, and live listing URLs.
