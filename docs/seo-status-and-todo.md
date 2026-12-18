@@ -81,6 +81,16 @@ Last reviewed: 2026-12-11. The Dec 4–7 sprint is closed. Maintain this shared 
 - Desktop Qwen service confirmed inactive/disabled; private 8082 requests reset and loopback refused. No restart or unauthorized substitution with System 1. No full RAG measurement performed.
 - No further public website edit supported by these results. No repeat panel, analytics read, deployment or public outreach. Continue data collection at the planned cadence; obtain the explicit evidence/account/model prerequisites before additional publication or model testing.
 
+## Dec 12 authority work — Zenn article package
+
+- Claim: EXT-02/EXT-03, `docs/specdest-zenn-prep-20261212`. Convert the existing synthetic manual-search note into a standalone Zenn draft and record the publication decision. The quote-guide candidate `2f7d40f` and Muse's measurement-hygiene commit `062f416` remain on their separate local branches. Preserve their dated entries if integrating.
+- Inbox checkpoint: **2026-12-12 07:01:48 JST**. The read-only check from Dec 11 06:59:52 JST returned zero matching messages and zero qualified inquiries under the established form and public-alias filters, including archive. The cutoff excludes its ending second.
+- Used the Dec 11 measurement handoff. Final Japan Web GSC Nov 11–Dec 8 Pacific Time: 125 impressions and 16 clicks at property level, with 64 impressions and zero clicks in reported query × page rows. GA4 Nov 11–Dec 10 reported 30 Japan Organic Search sessions, 21 engaged. Commercial page positions remain roughly 38–66 in the handoff. The earlier indexing findings still apply. Keep Dec 21, Jan 5 and Jan 7 checkpoints.
+- Live public links rechecked: the manual-search demo is visible under recorded source `332de71` / Hosting `990ae3c552f7f7d7`. The quote-guide page lacks the proposed inquiry example. No public site changes.
+- Review [the Zenn draft](seo-external-technical-draft.md). Its Markdown separates internal notes from the article, uses `published: false`, and links to the live guide with `zenn / referral / manual_search_baseline` so future referral sessions can be counted separately. The nine fixtures use synthetic data and measure deterministic search behavior. The article makes no customer or production-performance claim.
+- Verification: draft-only metadata and tagged destination matched. The extracted article example passed all nine tests after replacing a fragile source-text count with the actual Node test result. Devkit readiness was blocked by four missing installed rules in this checkout. No Devkit validators ran. Owner approval for the repo rule sync is needed before retrying that gate.
+- Proposed slug: `manual-search-rag-baseline`. Use an authorized company-controlled author and the proposed **Specdest Tech** Publication if approved. The owner must identify the author and authorize that exact article before submission. Publication application and account actions require separate authorization if needed. Record the published URL before evaluating referral sessions, and keep mailbox qualification separate. [Zenn article format](https://zenn.dev/zenn/articles/zenn-cli-guide) · [Zenn Publication setup](https://zenn.dev/zenn/articles/how-to-use-publication)
+
 ## Backlog (in priority order)
 
 | ID | Priority | Owner | Action | Prerequisite / completion condition |
