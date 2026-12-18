@@ -43,6 +43,26 @@ To unlock the highest-priority case, obtain one internally authorized, non-ident
 
 The Japanese technical draft now contains the complete runnable synthetic baseline and was extracted and independently executed (9/9). It can be published without hosting a demo or making a new GitHub repository. Zenn Free publication requirements checked from the official site; author/account authorization and release permission remain open. A generative demonstration remains separate: existing Desktop model service is inactive and disabled, loopback 8082 connection refused, and private 8082 health/models requests reset. Existing 8081 returned 401; it is the separate System 1 extraction service, not a substitute. No service activation, credential change, third-party inference or expense. Use the existing reviewed model acceptance workflow only after authorization.
 
+## Dec 13 — LINE case acceptance evidence (EXT-04 / EXT-08)
+
+Use one existing acceptance record to verify what happened after the LINE intake. The [live case](https://specdest.com/cases/line-chat-automation) establishes the connection to downstream processing. The [design guide](https://specdest.com/insights/line-intake-automation-design) describes possible patterns. Its duplicate handling, exception handling and status examples cannot substantiate features of this project.
+
+The project lead can complete the fields below from one dated acceptance record or an already authorized redacted screen. Keep the evidence itself in the project’s authorized private location.
+
+| Field | Minimum evidence |
+| --- | --- |
+| Source and reviewer | Private record reference or revision, observation date, and who can confirm the record. |
+| LINE input | One representative event category or a synthetic test input linked to the actual acceptance record. |
+| Observable downstream result | One system action or state change, the expected result, and what the record actually shows. Identify any human approval step only when evidenced. |
+| Delivery stage | The environment or stage named by that record, such as acceptance testing or production. Leave the stage unspecified when the source does not establish it. |
+| Public wording | The exact anonymized sentence cleared by Matar or the relevant rights holder. Keep the record identifier, client identity, payloads and screenshots private unless separately cleared. |
+
+Internal copy scaffold for the approval review:
+
+> LINEで受け付けた［公開できる入力の種類］を［公開できる後続処理］につなぎました。［公開できる確認工程］で、［記録で確認できた結果］を確認しました。
+
+The first sentence can be approved independently if only the delivered integration has evidence. Reserve any new result sentence for a matching acceptance record. Keep metrics out until a separately approved measurement establishes them. A scope-limited Drive title/content metadata lookup for LINE acceptance terms found no matches on Dec 13. No source record, observation or public wording has been approved.
+
 ## Changes completed in this pass
 
 - Each of the 12 existing case-study pages now links back to one relevant, published service page. This reinforces the connection between actual work and commercial services without inventing results or customer identities.
