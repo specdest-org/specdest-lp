@@ -1043,11 +1043,70 @@ function TermsPage() {
   </main>;
 }
 
+declare global {
+  interface Window {
+    hcaptcha?: {
+      render: (container: HTMLElement, params: Record<string, unknown>) => string | number;
+      reset: (widgetId?: string | number) => void;
+      remove?: (widgetId?: string | number) => void;
+    };
+  }
+}
+
+const WEB3FORMS_HCAPTCHA_SITE_KEY = '50b2fe65-b00b-4b9e-ad62-3ba471098be2';
+
 function ContactPage() {
   const [form, setForm] = useState({ company:'', name:'', email:'', topic:'構想段階', message:'' });
   const [botcheck, setBotcheck] = useState('');
-  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+  const [captchaToken, setCaptchaToken] = useState('');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error' | 'captcha'>('idle');
   const pending = useRef(false);
+  const captchaContainerRef = useRef<HTMLDivElement | null>(null);
+  const captchaWidgetIdRef = useRef<string | number | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    const renderWidget = () => {
+      if (cancelled || !captchaContainerRef.current || !window.hcaptcha || captchaWidgetIdRef.current !== null) return;
+      captchaWidgetIdRef.current = window.hcaptcha.render(captchaContainerRef.current, {
+        sitekey: WEB3FORMS_HCAPTCHA_SITE_KEY,
+        callback: (token: string) => {
+          setCaptchaToken(token);
+          setStatus(current => (current === 'captcha' ? 'idle' : current));
+        },
+        'expired-callback': () => setCaptchaToken(''),
+        'error-callback': () => setCaptchaToken(''),
+      });
+    };
+    if (window.hcaptcha) {
+      renderWidget();
+    } else {
+      const scriptSrc = 'https://js.hcaptcha.com/1/api.js?render=explicit&hl=ja';
+      let script = document.querySelector(`script[src="${scriptSrc}"]`) as HTMLScriptElement | null;
+      if (!script) {
+        script = document.createElement('script');
+        script.src = scriptSrc;
+        script.async = true;
+        script.defer = true;
+        document.head.appendChild(script);
+      }
+      script.addEventListener('load', renderWidget);
+      return () => {
+        cancelled = true;
+        script?.removeEventListener('load', renderWidget);
+        if (captchaWidgetIdRef.current !== null && window.hcaptcha?.remove) {
+          window.hcaptcha.remove(captchaWidgetIdRef.current);
+          captchaWidgetIdRef.current = null;
+        }
+      };
+    }
+    return () => {
+      cancelled = true;
+      if (captchaWidgetIdRef.current !== null && window.hcaptcha?.remove) {
+        window.hcaptcha.remove(captchaWidgetIdRef.current);
+        captchaWidgetIdRef.current = null;
+      }
+    };
+  }, []);
   const update = (key:string, value:string) => {
     if (pending.current) return;
     setForm(current => ({ ...current, [key]: value }));
@@ -1056,6 +1115,10 @@ function ContactPage() {
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (pending.current || botcheck) return;
+    if (!captchaToken) {
+      setStatus('captcha');
+      return;
+    }
     pending.current = true;
     setStatus('sending');
     try {
@@ -1072,6 +1135,7 @@ function ContactPage() {
           topic: form.topic,
           message: form.message.trim(),
           botcheck,
+          'h-captcha-response': captchaToken,
         }),
       });
       const result = await response.json();
@@ -1083,9 +1147,11 @@ function ContactPage() {
       setStatus('error');
     } finally {
       pending.current = false;
+      setCaptchaToken('');
+      if (captchaWidgetIdRef.current !== null) window.hcaptcha?.reset(captchaWidgetIdRef.current);
     }
   };
-  return <main className="subpage"><section className="subhero"><div className="shell"><div className="eyebrow">Contact</div><h1>無料相談</h1><p>要件が固まっていない段階でも構いません。現在の課題、検討状況、実現したいことをお聞かせください。</p></div></section><section className="section contact-content"><div className="shell contact-form-layout"><div><div className="eyebrow">Project Inquiry</div><h2>お問い合わせ内容を、<br/>直接送信。</h2><p className="lead">フォームからお問い合わせを送信できます。メールアプリを開く必要はありません。</p><p>初回のご相談に、機密情報や個人情報を含む資料の原本は不要です。課題の概要だけでもご相談いただけます。</p><div className="contact-direct"><a href="mailto:info@specdest.com">info@specdest.com ↗</a><a href="tel:+815058965929">050-5896-5929</a></div></div><form className="inquiry-form" onSubmit={submit}><input className="form-botcheck" type="text" name="botcheck" value={botcheck} onChange={e=>setBotcheck(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" /><label>会社名<input disabled={status === 'sending'} value={form.company} onChange={e=>update('company',e.target.value)} autoComplete="organization" /></label><label><span className="field-label">お名前 <span className="required-badge">必須</span></span><input disabled={status === 'sending'} required value={form.name} onChange={e=>update('name',e.target.value)} autoComplete="name" /></label><label><span className="field-label">メールアドレス <span className="required-badge">必須</span></span><input disabled={status === 'sending'} required type="email" value={form.email} onChange={e=>update('email',e.target.value)} autoComplete="email" /></label><label>現在の検討状況<select disabled={status === 'sending'} value={form.topic} onChange={e=>update('topic',e.target.value)}><option>構想段階</option><option>要件を整理している</option><option>開発会社を探している</option><option>既存システムを改善したい</option><option>AI・自動化を検討している</option><option>その他</option></select></label><label><span className="field-label">相談内容 <span className="required-badge">必須</span></span><textarea disabled={status === 'sending'} required rows={7} value={form.message} onChange={e=>update('message',e.target.value)} placeholder="現在の課題、実現したいこと、希望時期など"></textarea></label><button type="submit" disabled={status === 'sending'}>{status === 'sending' ? '送信中...' : '相談内容を送信する ↗'}</button><div className="form-feedback" role="status" aria-live="polite">{status === 'success' && 'お問い合わせを送信しました。ありがとうございます。'}{status === 'error' && <>送信できませんでした。時間をおいて再度お試しいただくか、<a href="mailto:info@specdest.com">メールでお問い合わせ</a>ください。</>}</div><small>送信前に<Link to="/privacy">プライバシーポリシー</Link>をご確認ください。</small></form></div></section></main>;
+  return <main className="subpage"><section className="subhero"><div className="shell"><div className="eyebrow">Contact</div><h1>無料相談</h1><p>要件が固まっていない段階でも構いません。現在の課題、検討状況、実現したいことをお聞かせください。</p></div></section><section className="section contact-content"><div className="shell contact-form-layout"><div><div className="eyebrow">Project Inquiry</div><h2>お問い合わせ内容を、<br/>直接送信。</h2><p className="lead">フォームからお問い合わせを送信できます。メールアプリを開く必要はありません。</p><p>初回のご相談に、機密情報や個人情報を含む資料の原本は不要です。課題の概要だけでもご相談いただけます。</p><div className="contact-direct"><a href="mailto:info@specdest.com">info@specdest.com ↗</a><a href="tel:+815058965929">050-5896-5929</a></div></div><form className="inquiry-form" onSubmit={submit}><input className="form-botcheck" type="text" name="botcheck" value={botcheck} onChange={e=>setBotcheck(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" /><label>会社名<input disabled={status === 'sending'} value={form.company} onChange={e=>update('company',e.target.value)} autoComplete="organization" /></label><label><span className="field-label">お名前 <span className="required-badge">必須</span></span><input disabled={status === 'sending'} required value={form.name} onChange={e=>update('name',e.target.value)} autoComplete="name" /></label><label><span className="field-label">メールアドレス <span className="required-badge">必須</span></span><input disabled={status === 'sending'} required type="email" value={form.email} onChange={e=>update('email',e.target.value)} autoComplete="email" /></label><label>現在の検討状況<select disabled={status === 'sending'} value={form.topic} onChange={e=>update('topic',e.target.value)}><option>構想段階</option><option>要件を整理している</option><option>開発会社を探している</option><option>既存システムを改善したい</option><option>AI・自動化を検討している</option><option>その他</option></select></label><label><span className="field-label">相談内容 <span className="required-badge">必須</span></span><textarea disabled={status === 'sending'} required rows={7} value={form.message} onChange={e=>update('message',e.target.value)} placeholder="現在の課題、実現したいこと、希望時期など"></textarea></label><div className="form-captcha" ref={captchaContainerRef} /><button type="submit" disabled={status === 'sending'}>{status === 'sending' ? '送信中...' : '相談内容を送信する ↗'}</button><div className={`form-feedback${status === 'success' || status === 'error' || status === 'captcha' ? ` form-feedback--${status}` : ''}`} role={status === 'error' || status === 'captcha' ? 'alert' : 'status'} aria-live="polite">{status === 'captcha' && <><strong>認証が必要です</strong><span>送信前に上の hCaptcha 認証を完了してください。</span></>}{status === 'success' && <><strong>お問い合わせを送信しました</strong><span>ありがとうございます。内容を確認のうえ、担当者よりご連絡いたします。</span></>}{status === 'error' && <><strong>送信できませんでした</strong><span>時間をおいて再度お試しいただくか、<a href="mailto:info@specdest.com">info@specdest.com</a> まで直接メールでお問い合わせください。</span></>}</div><small>送信前に<Link to="/privacy">プライバシーポリシー</Link>をご確認ください。</small></form></div></section></main>;
 }
 
 export function App() {
